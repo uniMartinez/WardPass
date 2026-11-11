@@ -1,0 +1,23 @@
+{
+  "build_exit": 0,
+  "tests_started": true,
+  "hardware_accessed": false,
+  "expected_cases": 30,
+  "controller_timeout": "static constexpr std::uint32_t kSessionTimeoutMs = 120'000;",
+  "test_exit": 0,
+  "cases": 30,
+  "failures": 0,
+  "inputs_unchanged": true,
+  "artifacts": {
+    "build.log": "d05651964000f086d75609186a058928a38c4fa269172cffc72981803c73b509",
+    "compile.cmd": "2f189e6dadd27eb4d3c57a8773680dbea608bc2e59c10974e1ad576d90f48d45",
+    "compile.rsp": "49faa220e08b21c5e54de0d6f3b4b7531f24a8ef3a3e4e5c2acf64d317824d10",
+    "inputs-before.json": "d34024b007b0d1be010f59c39439c00879f2af0dba2ef490c5288ddb8aaaff52",
+    "product_functions.inc": "02d90db23c5ad8757dc02658ccef9579f5e6ed316516ecfe49525a0295a4f8bc",
+    "session_led_tests.exe": "c9f89f72c9f33547745c482940dc045671fa9099ab951323e0b11cf7e29745f1",
+    "session_led_tests.obj": "6384c250dedb9eddfb0ffb3a004c44626bc80a25b9229e5f18c972ac26c36648",
+    "session_timeout.inc": "9c2bcccc2296dc69c800fcc6138582164253b0f1d6b7815476fea09369e963c4",
+    "status_led.obj": "278e9c33e3bf5baab7bb35424be48f313c54c00b1e221151cfff45bb38e973f6",
+    "tests.log": "6db280c37dcb09f7647614af579b1b724f1e0e17dd194788ffdf3e05baed2c20"
+  }
+}

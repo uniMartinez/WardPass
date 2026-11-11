@@ -1,0 +1,34 @@
+{
+  "block": "B1",
+  "scope": "Legibilidad OLED y respuesta a giro del encoder en menú bloqueado, sin pulsar opciones",
+  "status": "COMPLETE_BY_DIRECT_OBSERVATION",
+  "expected": {
+    "display": "GESTOR BLOQUEADO con DESBLOQUEAR y RECUPERACION legibles",
+    "rotation": "Cada paso solicitado cambia la selección una vez y cada par opuesto permite regresar a la selección inicial",
+    "scope_limit": "Con dos opciones no se distingue el signo lógico del giro; se comprueba respuesta a movimientos en ambos sentidos y retorno. Clic, doble clic y pulsación larga no forman parte de este bloque."
+  },
+  "obtained": {
+    "screen_title": "GESTOR BLOQUEADO",
+    "options": [
+      "DESBLOQUEAR",
+      "RECUPERACION"
+    ],
+    "additional_text": "1 DE 2",
+    "initial_selection": "DESBLOQUEAR",
+    "selection_after_movement": {
+      "D1": "RECUPERACION",
+      "I1": "DESBLOQUEAR",
+      "D2": "RECUPERACION",
+      "I2": "DESBLOQUEAR",
+      "D3": "RECUPERACION",
+      "I3": "DESBLOQUEAR"
+    },
+    "legibility_observation": "Título, opciones e indicador registrados mediante observación directa en respuesta a la comprobación de legibilidad",
+    "visible_defects": "Ningún defecto visible, según observación directa"
+  },
+  "verdict": "PASS_BY_DIRECT_OBSERVATION",
+  "evidence_basis": "Observaciones y secuencia exacta registradas mediante observación directa; sin adquisición directa de pantalla ni señales del encoder",
+  "recorded_movements": 6,
+  "recorded_return_cycles": 3,
+  "scope_limit": "Evaluación de legibilidad y selección observable en menú de dos opciones. No mide señales, rebote ni temporización; no distingue signo lógico del giro en una lista de dos opciones y no incluye pulsaciones."
+}

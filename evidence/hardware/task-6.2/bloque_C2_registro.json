@@ -1,0 +1,50 @@
+{
+  "block": "C2",
+  "scope": "Consulta de las pantallas DIAGNOSTICO e INTERFACES del firmware cargado, con desbloqueo normal si hace falta",
+  "status": "COMPLETE_BY_DIRECT_OBSERVATION",
+  "expected_display_fields": {
+    "diagnostico": [
+      "DIAGNOSTICO",
+      "EEPROM P:<estado> R:<estado>",
+      "REPLICA SINCRONIZADA o REPLICA DEGRADADA",
+      "CTA:<valor> G:<valor> P:<valor>"
+    ],
+    "interfaces": [
+      "INTERFACES",
+      "Estado FPM10A",
+      "Estado USB",
+      "Mapa de teclado"
+    ]
+  },
+  "observations": {
+    "diagnostico_lines": [
+      "DIAGNOSTICO",
+      "EEPROM P:OK R:OK",
+      "REPLICA SINCRONIZADA",
+      "CTA 12 G 64 P: 0"
+    ],
+    "interfaces_lines": [
+      "INTERFACES",
+      "FPM10A CONECTADO",
+      "USB CONECTADO",
+      "TECLADO LATAM"
+    ],
+    "unexpected_screen": null
+  },
+  "verdict": "PASS_BY_DIRECT_OBSERVATION",
+  "scope_limit": "Estados informados por el firmware en esta sesión; no prueba exhaustiva de lectura/escritura, WP, transmisión HID o tramas de los buses",
+  "parsed_fields": {
+    "primary_eeprom_reported": "OK",
+    "backup_eeprom_reported": "OK",
+    "replica_reported": "SINCRONIZADA",
+    "account_count_reported": 12,
+    "audit_saved_count_reported": 64,
+    "audit_pending_count_reported": 0,
+    "fingerprint_reported": "CONECTADO",
+    "usb_reported": "CONECTADO",
+    "keyboard_layout_reported": "LATAM",
+    "counter_G_meaning": "audit_.saved_count(), no generación de bóveda",
+    "counter_P_meaning": "audit_.pending_count(); distinto de P:OK, que indica EEPROM Primary"
+  },
+  "evidence_basis": "Registro de las dos pantallas mediante observación directa; sin volcado de memorias"
+}

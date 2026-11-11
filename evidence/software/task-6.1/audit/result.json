@@ -1,0 +1,23 @@
+{
+  "build_exit": 0,
+  "tests_started": true,
+  "cases_prepared": 49,
+  "hardware_accessed": false,
+  "scope": "real_audit_and_extracted_UI_with_mocked_NVS_clock_and_peripherals",
+  "test_exit": 0,
+  "cases": 49,
+  "failures": 0,
+  "inputs_unchanged": true,
+  "artifacts": {
+    "audit_clock.obj": "3ff21e0e106ec3335faddddbeb0f388ace38e940ecf7d04caceac5017108e4d6",
+    "audit_log.obj": "a5c2168a42f23b5656ebe889c5463539207378b19f4f2afd22820bb850bd9a30",
+    "audit_tests.exe": "9a8d5e905eb51b2debba0e933a659cf7d60afe4837b3f14465ab49fefd3596f6",
+    "audit_tests.obj": "28c5d6f17ba187bc1921873f7564c52c4746e7885dce1d236769f23f066c5dd3",
+    "build.log": "d839baf816fb3825c9cb9846a5fc9ff7c9ef62512fdf11d3147a074ce08112da",
+    "compile.cmd": "24a2f2d4bf9090ef1806847c630ed75815d162a34688107117048290e0646b94",
+    "compile.rsp": "5ec1af2fd1be57bcfc1859b39b257dfa65a9be02f24b713158ac65e4797b9eff",
+    "inputs-before.json": "6122ec6ff40ccf72a9ed4608480c3cc37e026ff297f4bf8c59d069745979663a",
+    "product_audit.inc": "63b1d7221baf7f84645f9fb3f02bc2ac3129ebf3a0b6499db625e709427b5c25",
+    "tests.log": "cf1c956a9536a4916a06f8568963a32677712b2d4a2dac93594cce96c2b36e70"
+  }
+}

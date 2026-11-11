@@ -1,0 +1,28 @@
+{
+  "build_exit": 0,
+  "tests_started": true,
+  "hardware_accessed": false,
+  "expected_cases": 51,
+  "source_guards": {
+    "add_normal_account": true,
+    "add_quick_account": true,
+    "one_offer_at_session_entry": true
+  },
+  "test_exit": 0,
+  "cases": 51,
+  "failures": 0,
+  "inputs_unchanged": true,
+  "artifacts": {
+    "backup_reminder.obj": "a0a09a8f0cf25b192326701af6f1a0e8b08a531098aab8883bbe3ab4b6cbe83d",
+    "backup_reminder_tests.exe": "3eec42bce6704cae36f498bd0451c64c102fa5c00f586059818d94f00457ab13",
+    "build.log": "3c31b00dc8c00caec747a144d5b021d96a2f87d61fde000b4c595041fb04acd2",
+    "compile.cmd": "cfcb8c3ad18728c9fc0e5075ccaca6f9ac89dd76aecbe692984ca6d4cc1c0873",
+    "compile.rsp": "73158b3a7ede8820bccab727904b89f497d8a6383e7ac3a22649fa200a69122d",
+    "inputs-before.json": "29d0f2d98d57a16ab59b17ac6329dd69c45d0d31c5821630a20089059ec82c8f",
+    "product_functions.inc": "a7f45ec2dce3b73a1fc36371e202e76333cefa0c77fde57bd6080598dfac9456",
+    "reminder_tests.obj": "0d5ad5096e15992b48329bbea99adc350aaa8a6aa3df5a88ab506acd1b096280",
+    "source-guards.json": "04a9158f396379ef3dfad780551e75af3884846b3dd2ba7b50c9d503cf3e450d",
+    "status_led.obj": "e2922a407c369dfb508fbe98654bf2bdec004ff911540d29176d1ad1e225f082",
+    "tests.log": "ac5d14b34981ec3f3ad4de66cff8bc43ce6b8e8c9e483025b064eef3a47ea558"
+  }
+}

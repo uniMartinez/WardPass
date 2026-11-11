@@ -1,0 +1,94 @@
+{
+  "id": "IT-06B",
+  "scenario": "Bloqueo por inactividad y nueva solicitud de autenticación",
+  "verdict": "APROBADO",
+  "capture_sha256": "b7088ace53c976f29743f07ef43f646b3b8f2fbb693ea28d61109a50f53a082a",
+  "direct_observations": {
+    "ANADIR_seleccionado_antes_de_espera": true,
+    "sin_interaccion_hasta_bloqueo_automatico": true,
+    "solicitud_CLAVE_MAESTRA_al_acceder": true,
+    "LED_antes_del_bloqueo": "verde",
+    "LED_despues_del_bloqueo": "rojo",
+    "direct_observation": "Añadir quedo seleccionado antes de la espera; no hubo interacción hasta el bloqueo automático; solicitó la clave maestra, el color de led antes era verde y después del bloqueo era rojo"
+  },
+  "digital_checks": {
+    "ANADIR_selected_complete_line_exact": true,
+    "no_CLK_DT_SW_edges_during_idle_interval": true,
+    "idle_interval_edges": [],
+    "encoder_edges": {
+      "D1": [
+        {
+          "sample": 2551490,
+          "time_s": 1.275745,
+          "level_after": 1
+        }
+      ],
+      "D6": [
+        {
+          "sample": 2628554,
+          "time_s": 1.314277,
+          "level_after": 1
+        }
+      ],
+      "D7": [
+        {
+          "sample": 252493435,
+          "time_s": 126.2467175,
+          "level_after": 0
+        },
+        {
+          "sample": 252826439,
+          "time_s": 126.4132195,
+          "level_after": 1
+        }
+      ]
+    },
+    "two_black_frames_exact": true,
+    "GESTOR_BLOQUEADO_and_DESBLOQUEAR_selected": true,
+    "CLAVE_MAESTRA_after_postlock_press": true,
+    "master_password_entry_blank": true,
+    "EEPROM_transactions": 0,
+    "OLED_transactions": 15,
+    "timing": {
+      "reference": "Última transición física de CLK/DT antes del envío de ANADIR",
+      "last_encoder_transition_s": 1.314277,
+      "ANADIR_frame_completed_s": 1.327511,
+      "first_black_frame_started_s": 121.3338475,
+      "GESTOR_BLOQUEADO_frame_completed_s": 121.3712955,
+      "last_encoder_to_first_black_frame_s": 120.0195705,
+      "last_encoder_to_locked_frame_completed_s": 120.0570185,
+      "ANADIR_completed_to_locked_completed_s": 120.0437845,
+      "firmware_timeout_ms": 120000,
+      "event_receive_wait_ms": 100,
+      "configured_FreeRTOS_tick_hz": 100,
+      "sampling_interval_s": 5e-7,
+      "physical_clock_calibration_available": false,
+      "internal_expiry_tick_measured": false,
+      "interpretation": "Intervalos externos próximos a 120 s. Incluyen detección y transmisión de pantalla; no representan una lectura exacta del instante interno de vencimiento."
+    },
+    "LED_evidence_source": "observaciones directas"
+  },
+  "timing_result": {
+    "reference": "Última transición física de CLK/DT antes del envío de ANADIR",
+    "last_encoder_transition_s": 1.314277,
+    "ANADIR_frame_completed_s": 1.327511,
+    "first_black_frame_started_s": 121.3338475,
+    "GESTOR_BLOQUEADO_frame_completed_s": 121.3712955,
+    "last_encoder_to_first_black_frame_s": 120.0195705,
+    "last_encoder_to_locked_frame_completed_s": 120.0570185,
+    "ANADIR_completed_to_locked_completed_s": 120.0437845,
+    "firmware_timeout_ms": 120000,
+    "event_receive_wait_ms": 100,
+    "configured_FreeRTOS_tick_hz": 100,
+    "sampling_interval_s": 5e-7,
+    "physical_clock_calibration_available": false,
+    "internal_expiry_tick_measured": false,
+    "interpretation": "Intervalos externos próximos a 120 s. Incluyen detección y transmisión de pantalla; no representan una lectura exacta del instante interno de vencimiento."
+  },
+  "limitations": [
+    "El intervalo observado incluye procesamiento y actualización de pantalla.",
+    "No se mide el tick interno de vencimiento ni se dispone de calibración del reloj del analizador.",
+    "El LED se verifica mediante observaciones directas.",
+    "El archivo .sr no conserva el ajuste de disparo ni identifica el binario instalado."
+  ]
+}

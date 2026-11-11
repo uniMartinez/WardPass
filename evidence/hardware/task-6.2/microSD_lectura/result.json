@@ -1,0 +1,79 @@
+{
+  "action": "ejecutar",
+  "port": "COM6",
+  "hardware_accessed": true,
+  "result": "PASS",
+  "physical_cases_received": 5,
+  "cases": [
+    {
+      "type": "case",
+      "name": "INITIALIZE",
+      "result": "PASS",
+      "first_lba": 0,
+      "comparisons": 0,
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "CAPACITY",
+      "result": "PASS",
+      "first_lba": 0,
+      "comparisons": 0,
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "READ_START",
+      "result": "PASS",
+      "first_lba": 0,
+      "comparisons": 20,
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "READ_MIDDLE",
+      "result": "PASS",
+      "first_lba": 122876,
+      "comparisons": 20,
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "READ_END",
+      "result": "PASS",
+      "first_lba": 245752,
+      "comparisons": 20,
+      "error": 0
+    }
+  ],
+  "device_summary": {
+    "type": "done",
+    "result": "PASS",
+    "cases": 5,
+    "failures": 0,
+    "transport_ok": true,
+    "sectors": 245760,
+    "capacity_bytes": 125829120,
+    "successful_reads": 63,
+    "bytes_read": 258048,
+    "elapsed_us": 656323
+  },
+  "diagnostic_info": {
+    "type": "info",
+    "protocol": "T62_MICROSD_READONLY_V1",
+    "elf_sha256": "ce81785a49339ce70ed1504dfb4c9ff48b4eca1203165285a83902db043c0f9c",
+    "attempted": false,
+    "write_commands": false,
+    "sector_bytes": 512,
+    "region_sectors": 8,
+    "repetitions": 20,
+    "miso": 42,
+    "mosi": 41,
+    "sclk": 40,
+    "cs": 39
+  },
+  "production_restored": false,
+  "artifacts": {
+    "terminal.log": "66de41310fc9c5a71c1f2207e293766227f8b7a19d67861139625331312952a2"
+  }
+}

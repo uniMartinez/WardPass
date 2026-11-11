@@ -1,0 +1,61 @@
+menu "Gestor v1 -> sensor FPM10A"
+
+config VAULT_FPM10A_SESSION_COMPATIBILITY
+    bool "Compatibilidad de credencial UART por alimentacion"
+    default n
+    help
+        Politica explicita para sensores cuya contrasena no persiste.
+        Difiere la preparacion UART hasta aceptar la clave maestra. Permite
+        reaplicar la credencial conocida tras VerifyPwd de fabrica, sin borrar
+        bio_tpl ni afirmar persistencia o identidad fisica del sensor.
+        No cifra UART ni autentica criptograficamente sus respuestas.
+        Deshabilitado exige una credencial persistente y mantiene el flujo estricto.
+
+config VAULT_FPM10A_PRIMARY_BAUD
+    int "Baud inicial que se prueba"
+    range 9600 115200
+    default 57600
+    help
+        El firmware también prueba 57600, 9600 y 115200 baudios. Este valor
+        permite colocar primero la velocidad confirmada en el módulo físico.
+
+config VAULT_FPM10A_COMMAND_TIMEOUT_MS
+    int "Tiempo límite de una respuesta UART, en milisegundos"
+    range 100 5000
+    default 1000
+
+config VAULT_FPM10A_SET_PASSWORD_SETTLE_MS
+    int "Espera antes de verificar SetPwd, en milisegundos"
+    range 100 10000
+    default 2000
+    help
+        Después del ACK de SetPwd, el firmware espera este intervalo y ejecuta
+        VerifyPwd. El modo estricto conserva el bloqueo por clave pendiente.
+        En compatibilidad se verifica la sesion actual, no la persistencia.
+
+config VAULT_FPM10A_READ_ONLY_DIAGNOSTICS
+    bool "Habilitar sondas de contraseña de solo lectura"
+    depends on !VAULT_FPM10A_SESSION_COMPATIBILITY
+    default n
+    help
+        Expone una sonda que ejecuta VerifyPwd con la contraseña de fábrica y
+        restaura el baud activo. No cambia la contraseña ni las plantillas.
+        Debe permanecer deshabilitada en el firmware del producto.
+
+config VAULT_FPM10A_PASSWORD_PERSISTENCE_TEST
+    bool "Habilitar reaplicación controlada para probar persistencia"
+    depends on !VAULT_FPM10A_SESSION_COMPATIBILITY
+    default n
+    help
+        Expone una operación exclusiva de banco que ejecuta SetPwd con la clave
+        activa ya almacenada en NVS y la verifica después de una espera. No
+        borra ni enrola plantillas. Debe permanecer deshabilitada en el
+        firmware del producto.
+
+config VAULT_FPM10A_PASSWORD_SETTLE_MS
+    int "Espera después de SetPwd en la prueba de persistencia"
+    range 100 10000
+    default 2000
+    depends on VAULT_FPM10A_PASSWORD_PERSISTENCE_TEST
+
+endmenu

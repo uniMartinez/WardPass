@@ -1,0 +1,68 @@
+{
+  "id": "IT-05D",
+  "scenario": "Envío exclusivo de contraseña USB HID LATAM",
+  "verdict": "APROBADO",
+  "capture_sha256": "92bbcfb3aa5fdf7e3265147c10c58f03baf21d58a3ea5c88b0c704093298f1e2",
+  "receiver_result_file": "results/recepcion_IT05/IT-05D/20261104T230807.510512Z/resultado.json",
+  "receiver_result_sha256": "2bb1d4e80b0e77a58350d4e8d41f9f4301d8992f692375e597371c497b8f6ef2",
+  "test_account": "PRUEBA2",
+  "received_text": "WCP@9rV?mb$H9EVxnkmk",
+  "direct_observations": {
+    "comportamiento_esperado": true,
+    "regreso_menu_principal": true,
+    "direct_observation": "Se selecciono volver y regreso al menú principal",
+    "aclaracion_posterior": "Sí, pulsé para continuar desde ese aviso",
+    "referencia_aclarada": "Pulsación para continuar desde HID COMPLETADO / ESP_OK / PULSE PARA SEGUIR, sin seleccionar una opción llamada VOLVER.",
+    "receiver_result_file": "results/recepcion_IT05/IT-05D/20261104T230807.510512Z/resultado.json"
+  },
+  "digital_checks": {
+    "NO_then_SI_selected_complete_lines_exact": true,
+    "HID_COMPLETADO_ESP_OK_and_PULSE_PARA_SEGUIR": true,
+    "returned_to_main_menu": true,
+    "SW_edges": [
+      {
+        "time_s": 0.1610165,
+        "level_after": 1
+      },
+      {
+        "time_s": 3.2439145,
+        "level_after": 0
+      },
+      {
+        "time_s": 3.382204,
+        "level_after": 1
+      },
+      {
+        "time_s": 14.554002,
+        "level_after": 0
+      },
+      {
+        "time_s": 14.699956,
+        "level_after": 1
+      }
+    ],
+    "received_password_exact": true,
+    "characters": 20,
+    "tabs": 0,
+    "key_presses": 31,
+    "key_releases": 31,
+    "modifier_presses": 11,
+    "text_key_presses": 20,
+    "quiet_after_last_event_s": 6.02925859997049,
+    "receiver_window_s": 12.747928299941123,
+    "repeated_presses": 0,
+    "no_keys_retained": true,
+    "receiver_event_replay_matches": true,
+    "receiver_program_hashes_match": {
+      "receptor_it05.py": true,
+      "comparacion_hid.py": true
+    },
+    "EEPROM_transactions": 0,
+    "VOLVER_not_present_in_reconstructed_frames": true
+  },
+  "limitations": [
+    "La ausencia de texto adicional se limita a la ventana registrada por el receptor.",
+    "El perfil C no captura las líneas USB ni identifica el binario instalado.",
+    "Los relojes del receptor y de la adquisición no están sincronizados."
+  ]
+}

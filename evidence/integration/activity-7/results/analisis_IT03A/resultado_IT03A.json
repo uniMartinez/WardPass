@@ -1,0 +1,38 @@
+{
+  "id": "IT-03A",
+  "scenario": "Creación y consulta de cuenta normal ficticia",
+  "verdict": "APROBADO",
+  "capture_sha256": "6c89e794130c96cf3140e72b741d6e0c978a308e2b3292c0b7911c33f6e0ce47",
+  "test_data": {
+    "name": "IT7_NORMAL",
+    "username": "usuario_it7",
+    "password": "ClaveIT7@12345678",
+    "url": "ejemplo",
+    "note": "ejemplo",
+    "all_credentials_fictitious": true,
+    "url_note_source": "Valores introducidos durante la prueba"
+  },
+  "direct_observations": {
+    "account_count_before": 12,
+    "account_count_after": 13,
+    "expected_save_behavior": true,
+    "username_matches": true,
+    "password_matches": true,
+    "CLK_probe_connected": true,
+    "source": "Observaciones directas"
+  },
+  "digital_checks": {
+    "saved_notice_and_ESP_OK": true,
+    "expected_username_pixels": true,
+    "expected_password_pixels": true,
+    "four_block_readbacks_identical": true,
+    "new_record_identical_on_both_eeproms": true,
+    "new_index_identical_on_both_eeproms": true,
+    "new_index_count": 13
+  },
+  "instrumentation_observations": {
+    "CLK_D0": "Permanece alto en las muestras; conexión a CLK confirmada mediante observaciones directas.",
+    "DT_D1_transitions": 28,
+    "scope": "La captura no se utiliza para validar la cuadratura completa del encoder."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "firmware": {
+    "sha256": "a00c07def3e42903dddb85945e649f22e2f19e86750e0d0745f3f67f53d435f1",
+    "bytes": 524048,
+    "particion_aplicacion_bytes": 1048576,
+    "espacio_libre_bytes": 524528,
+    "elf_sha256": "3835195ad7cd93bfc0f0497115a7a787731640abb6da6395e9cfc3dfe70ecea1",
+    "cargado_en_hardware": false
+  },
+  "configuracion": {
+    "ESP_DEFAULT_CPU_FREQ_MHZ": 240,
+    "MBEDTLS_HARDWARE_SHA": true,
+    "COMPILER_OPTIMIZATION_PERF": true,
+    "MBEDTLS_COMPILER_OPTIMIZATION_PERF": true
+  },
+  "unidades_verificadas_en_compilacion": [
+    "firmware/esp-idf/components/crypto/crypto_service.cpp",
+    "firmware/esp-idf/components/auth/authentication_service.cpp",
+    "firmware/esp-idf/components/product/product_controller.cpp",
+    "<IDF_PATH>/components/mbedtls/mbedtls/tf-psa-crypto/core/psa_crypto.c"
+  ],
+  "simbolos_temporales_de_migracion_ausentes": true,
+  "avisos_temporales_de_actualizacion_ausentes": true
+}

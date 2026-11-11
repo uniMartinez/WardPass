@@ -1,0 +1,97 @@
+{
+  "id": "IT-08B",
+  "verdict": "APROBADO",
+  "capture": "logic-analyzer/IT_08B_clave_recuperacion_incorrecta.sr",
+  "capture_sha256": "56540f3470ae00600f24dfd82000d1ba552c5cad75f7bf8e18c161636d6a8840",
+  "initialization_capture": "logic-analyzer/IT_08B_inicio.sr",
+  "initialization_capture_sha256": "6b3157b58ebe1c217141e9b16ea3d512b67f9e12915ac7d641df9164f0a04eb5",
+  "sample_rate_hz": 8000000,
+  "samples": 615259136,
+  "duration_s": 76.907392,
+  "decoder": {
+    "lossless_transition_storage": true,
+    "stored_transitions": 2418890,
+    "compact_array_bytes": 21770010,
+    "self_checks": "PASS",
+    "addressing_context": "OCR de la captura auxiliar del mismo intento",
+    "block_addressing": false
+  },
+  "SPI": {
+    "commands": 514,
+    "command_counts": {
+      "13": 257,
+      "17": 256,
+      "18": 1
+    },
+    "embedded_CMD12": 1,
+    "read_blocks": 264,
+    "written_blocks": 0,
+    "compared_slot_blocks": 256
+  },
+  "EEPROM": {
+    "transactions": 0,
+    "data_written_bytes": 0
+  },
+  "checks": {
+    "all_command_crc7": true,
+    "all_data_crc16": true,
+    "no_SD_write_commands": true,
+    "no_SD_written_blocks": true,
+    "no_EEPROM_transactions": true,
+    "both_slot_headers_read": true,
+    "both_slot_commits_read": true,
+    "all_read_slot_blocks_match_verified_IT07": true,
+    "headers_generation_A26_B21": true,
+    "OLED_expected": true
+  },
+  "slot_headers": {
+    "A": {
+      "generation": 26,
+      "slot": "A",
+      "iterations": 370000,
+      "image_sha256": "3c443dd4e14596c95135b52552a9a5f36218733aaed376869ce2ac1372391897",
+      "wrapper_sha256": "2206430e7e80ac9576037b5c8585adcafc09bebfa1657c5ef8d5774603f9e1e3",
+      "header_sha256": "63086928604c2d6db6d66814332018d5ff8a4fd6e05e8ecfd39287801ba8c0ec",
+      "crc32_ok": true
+    },
+    "B": {
+      "generation": 21,
+      "slot": "B",
+      "iterations": 370000,
+      "image_sha256": "067a3b62efd8df0c6911124b33ba9662b43749e45daa159fcfbbdac65f428675",
+      "wrapper_sha256": "2206430e7e80ac9576037b5c8585adcafc09bebfa1657c5ef8d5774603f9e1e3",
+      "header_sha256": "1acef4fbf60bd26ddb565b23b0c36504f51ab8d2adeb04a13c991919d4ea427f",
+      "crc32_ok": true
+    }
+  },
+  "OLED_checks": {
+    "failure": true,
+    "error_invalid_crc": true,
+    "data_not_enabled": true,
+    "continue_notice": true
+  },
+  "milestones": {
+    "slot_A_read_start": 2.961088125,
+    "slot_A_read_end": 3.579772,
+    "slot_B_read_start": 35.181594875,
+    "slot_B_read_end": 35.8008425,
+    "request_frame_end": 2.925805125,
+    "rejection_frame_end": 67.45541
+  },
+  "inputs": {
+    "password": "Contrasena maestra correcta introducida segun el procedimiento; no publicada",
+    "recovery_groups": "Grupo 01 con el primer caracter cambiado; grupos 02 a 13 correctos segun el procedimiento confirmado",
+    "first_symbol_rule": "Si el simbolo original es 0, se introduce 1; en otro caso se introduce 0",
+    "correct_format_basis": "Inspeccion del decodificador actual: primer simbolo 0/1 admitido; relleno del ultimo grupo conservado"
+  },
+  "direct_observations": {
+    "type": "observaciones directas",
+    "confirmation": "La OLED mostró FALLO RESTAURAR, ESP_ERR_INVALID_CRC, DATOS NO HABILITADOS y PULSE PARA SEGUIR."
+  },
+  "limitations": [
+    "La captura externa no demuestra por si sola el valor completo de la contrasena y los 13 grupos introducidos fuera del intervalo; estos corresponden al procedimiento confirmado.",
+    "El codigo ESP_ERR_INVALID_CRC no identifica por si solo el punto interno del fallo criptografico. El diagnostico ampliado del firmware no estaba habilitado.",
+    "No se midio PBKDF2 aisladamente ni se verifico externamente el HMAC. Los intervalos sin trafico no se atribuyen a una unica funcion.",
+    "No se inspeccionaron escrituras internas de NVS por el analizador. La ausencia de escrituras de cuentas se comprobo en el bus de EEPROM."
+  ]
+}

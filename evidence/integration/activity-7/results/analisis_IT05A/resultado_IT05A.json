@@ -1,0 +1,49 @@
+{
+  "id": "IT-05A",
+  "scenario": "Cancelación del envío USB HID",
+  "verdict": "APROBADO",
+  "capture_sha256": "a7f0abba331d6c95d2ac0472aa16f5ba61963b80dea7a5e540ed7b29b1806a69",
+  "receiver_result_file": "results/recepcion_IT05/IT-05A/20261104T223714.085767Z/resultado.json",
+  "receiver_result_sha256": "837c3ebfb55bb5d20c8888ed6fcd86f5f3227438cf3bb7ab80494d35c86380ae",
+  "test_account": "PRUEBA2",
+  "direct_observations": {
+    "comportamiento_esperado": true,
+    "confirmacion_NO": true,
+    "regreso_menu_principal": true,
+    "direct_observation": "Luego de la confirmación NO y su regreso al menú principal",
+    "receiver_result_file": "results/recepcion_IT05/IT-05A/20261104T223714.085767Z/resultado.json"
+  },
+  "digital_checks": {
+    "NO_selected_complete_line_exact": true,
+    "question_before_second_press_and_return": true,
+    "receiver_no_keyboard_events": true,
+    "receiver_window_s": 20.03642530005891,
+    "eeprom_transactions": 0,
+    "oled_transactions": 6,
+    "oled_address_nacks": 0,
+    "oled_write_data_nacks": 0,
+    "receiver_program_hashes_match": {
+      "receptor_it05.py": true,
+      "comparacion_hid.py": true
+    },
+    "sw_edges": [
+      {
+        "time_s": 0.142742,
+        "level_after": 1
+      },
+      {
+        "time_s": 2.4991875,
+        "level_after": 0
+      },
+      {
+        "time_s": 2.6564305,
+        "level_after": 1
+      }
+    ]
+  },
+  "limitations": [
+    "El perfil C no captura las líneas USB.",
+    "Los relojes del receptor y de la adquisición no están sincronizados.",
+    "La captura no conserva la configuración del disparo ni identifica el binario instalado."
+  ]
+}

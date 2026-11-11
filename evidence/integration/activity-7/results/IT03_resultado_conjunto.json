@@ -1,0 +1,46 @@
+{
+  "id": "IT-03",
+  "state": "COMPLETED",
+  "verdict": "APROBADO",
+  "subcases": [
+    {
+      "id": "IT-03A",
+      "verdict": "APROBADO",
+      "capture_sha256": "6c89e794130c96cf3140e72b741d6e0c978a308e2b3292c0b7911c33f6e0ce47",
+      "result_file": "results/analisis_IT03A/resultado_IT03A.json"
+    },
+    {
+      "id": "IT-03B",
+      "verdict": "APROBADO",
+      "capture_sha256": "a35e89591abd830c85cc70242da498741e5563fbf78333d22a86358f27e278f3",
+      "result_file": "results/analisis_IT03B/resultado_IT03B.json"
+    },
+    {
+      "id": "IT-03C",
+      "verdict": "APROBADO",
+      "capture_sha256": "4fdb6d1866891ccb13402297acad959f815ff5397ed34edf6570e5f79d815cfd",
+      "result_file": "results/analisis_IT03C/resultado_IT03C.json"
+    },
+    {
+      "id": "IT-03D",
+      "verdict": "APROBADO",
+      "capture_sha256": "2259cbeb9cace220d4b79c12440f884aeee0dc7e0c6cba39cb35a3086ec261cb",
+      "result_file": "results/analisis_IT03D/resultado_IT03D.json"
+    },
+    {
+      "id": "IT-03E",
+      "verdict": "APROBADO",
+      "capture_sha256": "ec20e355c27f0a4aaff551d5020264f0f168622b318be0a43182a3daa29d195e",
+      "result_file": "results/analisis_IT03E/resultado_IT03E.json"
+    },
+    {
+      "id": "IT-03F",
+      "verdict": "APROBADO",
+      "capture_sha256": "d52a1343220d18ecbb869ef138f2e8a14cc9666d5b64b20722096d8d73e2b096",
+      "result_file": "results/analisis_IT03F/resultado_IT03F.json"
+    }
+  ],
+  "remaining_test_account": "IT7_NORMAL",
+  "account_count_after": 14,
+  "scope": "Creación normal y rápida, consulta, edición descartada y confirmada, cancelación de borrado y borrado confirmado."
+}

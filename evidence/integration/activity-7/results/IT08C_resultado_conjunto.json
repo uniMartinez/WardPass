@@ -1,0 +1,63 @@
+{
+  "id": "IT-08C",
+  "verdict": "APROBADO",
+  "state": "COMPLETED",
+  "restoration_result": "results/analisis_IT08C_restauracion/resultado_restauracion.json",
+  "verification_result": "results/analisis_IT08C_verificacion/resultado_verificacion.json",
+  "initialization_result": "results/analisis_IT08C_inicio/resultado_inicio.json",
+  "selected_slot": "A",
+  "generation": 26,
+  "account_count": 14,
+  "image_sha256": "3c443dd4e14596c95135b52552a9a5f36218733aaed376869ce2ac1372391897",
+  "both_EEPROM_full_image_write_and_readback_match": true,
+  "local_enrollment_observations": {
+    "type": "observaciones directas",
+    "primary_enrollment_completed": true,
+    "backup_enrollment_completed": true,
+    "keyboard_layout": "LatinAmericanSpanish",
+    "final_screen": "GESTOR BLOQUEADO",
+    "confirmation": "Ambos enrolamientos terminaron; se seleccionó LATAM y la pantalla final mostró GESTOR BLOQUEADO."
+  },
+  "full_OLED_field_line_checks": {
+    "username": {
+      "exact": true,
+      "x": 29,
+      "y": 9,
+      "inverted": true
+    },
+    "password": {
+      "exact": true,
+      "x": 14,
+      "y": 9,
+      "inverted": true
+    },
+    "url": {
+      "exact": true,
+      "x": 3,
+      "y": 9,
+      "inverted": true
+    },
+    "note": {
+      "exact": true,
+      "x": 3,
+      "y": 9,
+      "inverted": true
+    }
+  },
+  "diagnosis": {
+    "EEPROM_primary": "OK",
+    "EEPROM_backup": "OK",
+    "replica_synchronized": true,
+    "CTA": 14,
+    "G_saved_audit_entries": 12,
+    "P_pending_audit_entries": 0,
+    "footer": "CTA 14 G 12 P 0"
+  },
+  "interfaces": {
+    "FPM10A_connected": true,
+    "USB_connected": true,
+    "LATAM": true
+  },
+  "final_state": "GESTOR BLOQUEADO",
+  "reference_for_persistence": "results/analisis_IT08C_verificacion/referencia_IT08D.json"
+}

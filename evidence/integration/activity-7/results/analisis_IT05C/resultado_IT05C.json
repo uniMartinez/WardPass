@@ -1,0 +1,68 @@
+{
+  "id": "IT-05C",
+  "scenario": "Envío de usuario y VOLVER sin autorizar contraseña",
+  "verdict": "APROBADO",
+  "capture_sha256": "61255062204b68c673d902be922c7191d6d13878550daf54bb62e24a7ba9db80",
+  "receiver_result_file": "results/recepcion_IT05/IT-05C/20261104T225949.942429Z/resultado.json",
+  "receiver_result_sha256": "d8a6dae389ef257ddb534e22a8f385ea6a63fdcc4dc7f6a9cb6b39cdec9c5438",
+  "test_account": "PRUEBA2",
+  "received_text": "usuario2",
+  "direct_observations": {
+    "comportamiento_esperado": true,
+    "seleccion_VOLVER": true,
+    "regreso_menu_principal": true,
+    "direct_observation": "Se selecciono volver y regreso al menú principal",
+    "receiver_result_file": "results/recepcion_IT05/IT-05C/20261104T225949.942429Z/resultado.json"
+  },
+  "digital_checks": {
+    "selected_lines_exact": {
+      "initial_NO": true,
+      "authorized_SI": true,
+      "next_menu_password_option_initially_selected": true,
+      "VOLVER_selected": true
+    },
+    "returned_to_main_menu": true,
+    "SW_edges": [
+      {
+        "time_s": 0.165814,
+        "level_after": 1
+      },
+      {
+        "time_s": 3.025863,
+        "level_after": 0
+      },
+      {
+        "time_s": 3.1666325,
+        "level_after": 1
+      },
+      {
+        "time_s": 5.987009,
+        "level_after": 0
+      },
+      {
+        "time_s": 6.148217,
+        "level_after": 1
+      }
+    ],
+    "received_username_exact": true,
+    "characters": 8,
+    "tabs": 0,
+    "key_presses": 8,
+    "key_releases": 8,
+    "quiet_after_last_event_s": 6.012756900046952,
+    "receiver_window_s": 11.539316000067629,
+    "repeated_presses": 0,
+    "no_keys_retained": true,
+    "receiver_event_replay_matches": true,
+    "receiver_program_hashes_match": {
+      "receptor_it05.py": true,
+      "comparacion_hid.py": true
+    },
+    "EEPROM_transactions": 0
+  },
+  "limitations": [
+    "La ausencia de eventos adicionales se limita a la ventana registrada por el receptor.",
+    "El perfil C no captura las líneas USB ni identifica el binario instalado.",
+    "Los relojes del receptor y de la adquisición no están sincronizados."
+  ]
+}

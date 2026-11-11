@@ -1,0 +1,11 @@
+IT-05E | PRUEBA2
+Esperado: 'usuario2WCP@9rV?mb$H9EVxnkmk'
+Recibido: 'usuario2WCP@9rV?mb$H9EVxnkmk'
+ventana_completada: PASS
+texto_exacto: PASS
+teclado_latinoamericano: PASS
+teclas_liberadas: PASS
+sin_repeticion_de_tecla_retenida: PASS
+eventos_correspondientes_al_caso: PASS
+RESULTADO RECEPTOR=PASS
+Registro: results/recepcion_IT05/IT-05E/20261104T232315.175034Z/resultado.json

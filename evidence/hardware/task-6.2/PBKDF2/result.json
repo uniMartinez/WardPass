@@ -1,0 +1,14 @@
+{
+  "valid": true,
+  "samples": 3,
+  "seconds": [
+    31.547738,
+    31.551173,
+    31.544142
+  ],
+  "mean_seconds": 31.547684333333333,
+  "min_seconds": 31.544142,
+  "max_seconds": 31.551173,
+  "stdev_seconds": 0.00351580720935115,
+  "timing_acceptance_threshold": null
+}

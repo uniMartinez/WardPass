@@ -1,0 +1,26 @@
+{
+  "id": "IT-04B",
+  "stage": "AFTER_REBOOT",
+  "state": "COMPARED_WITH_BEFORE_REBOOT",
+  "persistence_verdict": "APROBADO",
+  "capture_sha256": "e09b897e9d465b599bfe7b7bcacea902d18490ac2c5583f5845b3414ea297cb0",
+  "direct_observations": {
+    "comportamiento_esperado": true,
+    "todo_coincide": true,
+    "direct_observation": "Todo coincide",
+    "procedimiento_comunicado": "Reinicio normal por desconexión y reconexión del USB con el gestor bloqueado, arranque bloqueado, desbloqueo, comparación de campos y recuento, consulta de diagnóstico y cierre de sesión."
+  },
+  "comparison_file": "results/analisis_IT04B/comparacion_antes_despues.json",
+  "checks": {
+    "four_fields_exact": true,
+    "account_count": 14,
+    "primary_records_identical": 14,
+    "index_blocks_identical": 4,
+    "start_locked": true,
+    "authentication_requested": true,
+    "diagnosis_both_EEPROM_OK": true,
+    "replica_synchronized": true,
+    "eeprom_data_bytes_written": 0,
+    "final_locked": true
+  }
+}

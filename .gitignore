@@ -1,0 +1,38 @@
+# Salidas de ESP-IDF
+firmware/esp-idf/build*/
+
+# Binarios y archivos intermedios
+*.obj
+*.a
+*.elf
+*.map
+*.bin
+*.ninja
+CMakeCache.txt
+cmake_install.cmake
+
+# Dependencias descargadas por el gestor de componentes
+firmware/esp-idf/managed_components/
+
+# Configuración generada localmente
+firmware/esp-idf/sdkconfig
+firmware/esp-idf/sdkconfig.old
+
+# Python
+**/__pycache__/
+*.py[cod]
+**/.venv/
+
+# Salidas temporales
+tmp/
+output/
+
+# Copias históricas locales
+backups/
+**/*-backups/
+
+# Archivos locales y caches de KiCad
+**/fp-info-cache
+*.kicad_prl
+*.lck
+

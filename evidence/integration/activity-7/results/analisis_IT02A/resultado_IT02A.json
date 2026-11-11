@@ -1,0 +1,24 @@
+{
+  "id": "IT-02A",
+  "scenario": "Cancelación de la entrada de contraseña",
+  "verdict": "APROBADO",
+  "scope": "Subcaso de cancelación; no incluye los subcasos de rechazo",
+  "capture_sha256": "a5661cac579068300e93751215d2b9c91035727cb06cb31e2af737560cfa22b4",
+  "direct_observations": {
+    "asterisk_visible": true,
+    "CAN_selected": true,
+    "returned_to_locked": true,
+    "source": "Observaciones directas",
+    "direct_observation": "Se observaron los tres resultados"
+  },
+  "digital_checks": {
+    "master_password_editor": true,
+    "masked_character": true,
+    "CAN_selected": true,
+    "locked_screen_transmitted": true,
+    "uart_inactive_in_capture": true,
+    "eeprom_bus_inactive_in_capture": true,
+    "oled_address_acknowledged": true
+  },
+  "capture_start_contains_partially_observed_first_pulse": true
+}

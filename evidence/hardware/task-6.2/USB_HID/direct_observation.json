@@ -1,0 +1,11 @@
+{
+  "direct_observation": "En la pantalla OLED se observó HID COMPLETADO, ESP_OK y PULSE PARA SEGUIR.",
+  "oled_lines_observed": [
+    "HID COMPLETADO",
+    "ESP_OK",
+    "PULSE PARA SEGUIR"
+  ],
+  "oled_evidence_basis": "Transcripcion de la observación directa; no fotografia de OLED",
+  "receiver_result": "PASS",
+  "source_result_sha256": "a62cd66e978a524b10fc283bafaa0ec58f52ab7a3edf11b0eb92ad5ee2f73a5c"
+}

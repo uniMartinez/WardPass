@@ -1,0 +1,9 @@
+PASS capture_01_detect_before_generate
+PASS capture_02_cancel_only_without_finger
+PASS capture_03_detection_ignores_cancel
+PASS capture_04_bad_image_still_detected
+PASS capture_05_absence_timeout
+PASS capture_06_uart_error_not_cancel
+PASS capture_07_missing_confirmation
+PASS capture_08_no_callback_legacy
+CAPTURE_CASES=8 FAILURES=0

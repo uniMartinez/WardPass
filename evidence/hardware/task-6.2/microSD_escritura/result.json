@@ -1,0 +1,103 @@
+{
+  "action": "ejecutar",
+  "port": "COM6",
+  "hardware_accessed": true,
+  "result": "PASS",
+  "cases": [
+    {
+      "type": "case",
+      "name": "INITIALIZE",
+      "result": "PASS",
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "CAPACITY",
+      "result": "PASS",
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "SNAPSHOT_SECTOR",
+      "result": "PASS",
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "SNAPSHOT_PROTECTED",
+      "result": "PASS",
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "PATTERN_A_ROUNDTRIP",
+      "result": "PASS",
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "PATTERN_B_ROUNDTRIP",
+      "result": "PASS",
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "RESTORE_ORIGINAL",
+      "result": "PASS",
+      "error": 0
+    },
+    {
+      "type": "case",
+      "name": "PROTECTED_UNCHANGED",
+      "result": "PASS",
+      "error": 0
+    }
+  ],
+  "device_summary": {
+    "type": "done",
+    "action": "test",
+    "result": "PASS",
+    "cases": 8,
+    "failures": 0,
+    "skipped": 0,
+    "transport_ok": true,
+    "writes_attempted": true,
+    "restored": true,
+    "protected_unchanged": true
+  },
+  "diagnostic_info": {
+    "type": "info",
+    "protocol": "T62_SD_WRITEBACK_V1",
+    "elf_sha256": "84da0edb293f852e5c26fe92928cab9f43fb4ad4fd29883e41b19e2f9d89b3c1",
+    "mac": "a0f262eca62c",
+    "attempted": false,
+    "test_lba": 1024,
+    "protected_blocks": 520,
+    "sector_bytes": 512,
+    "miso": 42,
+    "mosi": 41,
+    "sclk": 40,
+    "cs": 39
+  },
+  "backup_metadata": {
+    "type": "snapshot_ready",
+    "sectors": 245760,
+    "test_lba": 1024,
+    "protected_blocks": 520,
+    "original_sha256": "9f56cda75fefeab90f6fa5d5ddc9601544b121732c5ecccab32e631060453a5d",
+    "protected_sha256": "63d808c4428119707845fca931e39bbfd067d03d751a77430a1ff605935655d9",
+    "protocol": "T62_SD_WRITEBACK_V1",
+    "mac": "a0f262eca62c",
+    "elf_sha256": "84da0edb293f852e5c26fe92928cab9f43fb4ad4fd29883e41b19e2f9d89b3c1",
+    "original_file": "original_sector_1024.bin",
+    "protected_file": "protected_blocks_0_519.bin"
+  },
+  "physical_cases_received": 8,
+  "production_restored": false,
+  "artifacts": {
+    "original_sector_1024.bin": "9f56cda75fefeab90f6fa5d5ddc9601544b121732c5ecccab32e631060453a5d",
+    "protected_blocks_0_519.bin": "63d808c4428119707845fca931e39bbfd067d03d751a77430a1ff605935655d9",
+    "sector_backup.json": "62990997ce097de564b4d53fb092c54ad1e0309e1b1125fce32867e4a9d01209",
+    "terminal.log": "debd8210b0c37377c6dde8b05158359c65103f6f89fa8ae0640e97dc92792a0d"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "IT-07A",
+  "verdict": "APROBADO",
+  "capture": "logic-analyzer/IT_07A_respaldo_con_cambios.sr",
+  "capture_sha256": "7756620b8338b65555845320192f0bb350d2225ce1de0d4457c2cf6107dc38fa",
+  "sample_rate_hz": 8000000,
+  "samples": 245653504,
+  "duration_s": 30.706688,
+  "SPI": {
+    "mode": 0,
+    "bit_order": "MSB",
+    "CS": "D6 activo bajo",
+    "SCLK": "D0",
+    "MOSI": "D1",
+    "MISO": "D7",
+    "initialization_period_samples": 20,
+    "transfer_period_samples": 8,
+    "nominal_initialization_hz": 400000,
+    "nominal_transfer_hz": 1000000,
+    "timing_resolution_s": 1.25e-7,
+    "decoder_self_check": "PASS",
+    "commands": 1325,
+    "embedded_CMD12": 50,
+    "block_addressing": false,
+    "read_blocks": 785,
+    "written_blocks": 257,
+    "write_bytes": 131584,
+    "unique_written_LBAs": 256
+  },
+  "prior_slot_A": {
+    "metadata": {
+      "generation": 16,
+      "slot": "A",
+      "iterations": 370000,
+      "image_sha256": "59f8a52780720f91741de09a7fb20a0f47efd0fca3d4e2c0e2a3705d5edfb56b",
+      "wrapper_sha256": "2206430e7e80ac9576037b5c8585adcafc09bebfa1657c5ef8d5774603f9e1e3",
+      "header_sha256": "10ca21b1bcc0abccb0e41dfdbce123c18518decbca55ebd16f8774f4d4dd4719",
+      "crc32_ok": true
+    },
+    "checks": {
+      "header_crc32": true,
+      "image_hash": true,
+      "wrapper_hash": true,
+      "reserved_zero": true,
+      "commit_magic": true,
+      "commit_generation": true,
+      "commit_inverse": true,
+      "commit_slot": true,
+      "commit_header_hash": true,
+      "commit_image_hash": true,
+      "commit_crc32": true,
+      "commit_reserved_zero": true
+    },
+    "all_checks": true
+  },
+  "prior_slot_B": {
+    "metadata": {
+      "generation": 21,
+      "slot": "B",
+      "iterations": 370000,
+      "image_sha256": "067a3b62efd8df0c6911124b33ba9662b43749e45daa159fcfbbdac65f428675",
+      "wrapper_sha256": "2206430e7e80ac9576037b5c8585adcafc09bebfa1657c5ef8d5774603f9e1e3",
+      "header_sha256": "1acef4fbf60bd26ddb565b23b0c36504f51ab8d2adeb04a13c991919d4ea427f",
+      "crc32_ok": true
+    },
+    "checks": {
+      "header_crc32": true,
+      "image_hash": true,
+      "wrapper_hash": true,
+      "reserved_zero": true,
+      "commit_magic": true,
+      "commit_generation": true,
+      "commit_inverse": true,
+      "commit_slot": true,
+      "commit_header_hash": true,
+      "commit_image_hash": true,
+      "commit_crc32": true,
+      "commit_reserved_zero": true
+    },
+    "all_checks": true
+  },
+  "new_slot_A": {
+    "metadata": {
+      "generation": 26,
+      "slot": "A",
+      "iterations": 370000,
+      "image_sha256": "3c443dd4e14596c95135b52552a9a5f36218733aaed376869ce2ac1372391897",
+      "wrapper_sha256": "2206430e7e80ac9576037b5c8585adcafc09bebfa1657c5ef8d5774603f9e1e3",
+      "header_sha256": "63086928604c2d6db6d66814332018d5ff8a4fd6e05e8ecfd39287801ba8c0ec",
+      "crc32_ok": true
+    },
+    "checks": {
+      "header_crc32": true,
+      "image_hash": true,
+      "wrapper_hash": true,
+      "reserved_zero": true,
+      "commit_magic": true,
+      "commit_generation": true,
+      "commit_inverse": true,
+      "commit_slot": true,
+      "commit_header_hash": true,
+      "commit_image_hash": true,
+      "commit_crc32": true,
+      "commit_reserved_zero": true
+    },
+    "all_checks": true
+  },
+  "repository_indices": [
+    {
+      "offset_hex": "0x0000",
+      "generation": 26,
+      "account_count": 14,
+      "active_mask": 1,
+      "sha256": "6367256be9cc71d0fa691e1536c603d6755c7ffc8bc1f3ca4ee98b21f19702f8"
+    },
+    {
+      "offset_hex": "0x0200",
+      "generation": 25,
+      "account_count": 14,
+      "active_mask": 4097,
+      "sha256": "332b4aaa35137e7a38e48530ea8b2b6349aada766a94b3e10d3b2f28ab8e4953"
+    }
+  ],
+  "account_count": 14,
+  "image_sha256": "3c443dd4e14596c95135b52552a9a5f36218733aaed376869ce2ac1372391897",
+  "checks": {
+    "SPI_command_CRC7_all": true,
+    "SD_block_CRC16_all": true,
+    "SD_write_responses_accepted": true,
+    "readback_all_written_blocks": true,
+    "both_full_EEPROM_images_match_new_backup": true,
+    "prior_slot_A_structure": true,
+    "prior_slot_B_structure": true,
+    "new_slot_A_structure": true,
+    "new_generation_matches_repository": true,
+    "other_slot_not_written": true,
+    "commit_invalidated_first": true,
+    "commit_published_last": true,
+    "wrapper_unchanged": true,
+    "OLED_expected": true,
+    "EEPROM_no_data_writes": true
+  },
+  "OLED_checks": {
+    "synchronizing": true,
+    "updated": true,
+    "verified": true,
+    "continue_notice": true
+  },
+  "milestones": {
+    "SPI_first": 2.49914475,
+    "EEPROM_primary_start": 2.608250875,
+    "EEPROM_primary_end": 8.540295875,
+    "EEPROM_replica_start": 8.548482625,
+    "EEPROM_replica_end": 14.4805035,
+    "SD_first_write": 16.901223,
+    "SD_commit_write": 19.4619225,
+    "SD_payload_write_end": 18.27999775,
+    "SD_payload_readback_start": 18.2806245,
+    "SD_commit_readback": 19.47195575,
+    "OLED_success_complete": 19.556451125
+  },
+  "direct_observations": {
+    "type": "observaciones directas",
+    "confirmation": "El comportamiento y el resultado coincidieron con lo esperado.",
+    "procedure": "Cambio de nota de IT7_NORMAL de ejemplo a ejemploa, guardado y sincronizacion con microSD."
+  },
+  "limitations": [
+    "El analisis externo contrasta bytes, CRC, hashes y orden de operaciones. No verifica externamente el HMAC del manifiesto, porque no extrae claves del dispositivo.",
+    "La nota se modifico antes de iniciar esta captura. El contenido de cuentas permanece cifrado en EEPROM y en el respaldo.",
+    "No se incluye un corte de alimentacion ni se prueba restauracion de cuentas en este subcaso.",
+    "Las frecuencias se estiman sobre el muestreo de 8 MHz; no constituyen una calibracion del analizador."
+  ]
+}

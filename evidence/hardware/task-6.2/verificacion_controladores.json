@@ -1,0 +1,74 @@
+[
+  {
+    "ensayo": "tarea62_eeprom_preparada",
+    "path": "firmware/esp-idf/components/recovery_backup/raw_sdspi_block_device.cpp",
+    "sha256": "92c1cc4894133240cc6ceba442a658e7dfd02ef29c91361f799049ae215bc774",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_eeprom_preparada",
+    "path": "firmware/esp-idf/components/storage/eeprom24lc512.cpp",
+    "sha256": "6337e7784d69383790b4976199bb01d8e811419397de20885a3e70d8798ab552",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_eeprom_preparada",
+    "path": "firmware/esp-idf/components/recovery_backup/include/vault/backup/raw_sdspi_block_device.hpp",
+    "sha256": "5659621d9653c1ba011cf5bcbe3d3c8b26f7613c1c18d9639e41c82c0b009b45",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_eeprom_preparada",
+    "path": "firmware/esp-idf/components/storage/include/vault/storage/eeprom24lc512.hpp",
+    "sha256": "29eee5cc1f023e460ac05903f6e2d9033569b4d85a0004b430b17aaa162ee9d1",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_microsd_preparada",
+    "path": "firmware/esp-idf/components/recovery_backup/raw_sdspi_block_device.cpp",
+    "sha256": "92c1cc4894133240cc6ceba442a658e7dfd02ef29c91361f799049ae215bc774",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_microsd_preparada",
+    "path": "firmware/esp-idf/components/storage/eeprom24lc512.cpp",
+    "sha256": "6337e7784d69383790b4976199bb01d8e811419397de20885a3e70d8798ab552",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_microsd_preparada",
+    "path": "firmware/esp-idf/components/storage/include/vault/storage/eeprom24lc512.hpp",
+    "sha256": "29eee5cc1f023e460ac05903f6e2d9033569b4d85a0004b430b17aaa162ee9d1",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_microsd_preparada",
+    "path": "firmware/esp-idf/components/recovery_backup/include/vault/backup/raw_sdspi_block_device.hpp",
+    "sha256": "5659621d9653c1ba011cf5bcbe3d3c8b26f7613c1c18d9639e41c82c0b009b45",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_microsd_escritura_preparada",
+    "path": "firmware/esp-idf/components/recovery_backup/raw_sdspi_block_device.cpp",
+    "sha256": "92c1cc4894133240cc6ceba442a658e7dfd02ef29c91361f799049ae215bc774",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_microsd_escritura_preparada",
+    "path": "firmware/esp-idf/components/storage/eeprom24lc512.cpp",
+    "sha256": "6337e7784d69383790b4976199bb01d8e811419397de20885a3e70d8798ab552",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_microsd_escritura_preparada",
+    "path": "firmware/esp-idf/components/storage/include/vault/storage/eeprom24lc512.hpp",
+    "sha256": "29eee5cc1f023e460ac05903f6e2d9033569b4d85a0004b430b17aaa162ee9d1",
+    "coincide": true
+  },
+  {
+    "ensayo": "tarea62_microsd_escritura_preparada",
+    "path": "firmware/esp-idf/components/recovery_backup/include/vault/backup/raw_sdspi_block_device.hpp",
+    "sha256": "5659621d9653c1ba011cf5bcbe3d3c8b26f7613c1c18d9639e41c82c0b009b45",
+    "coincide": true
+  }
+]

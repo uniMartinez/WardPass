@@ -1,0 +1,31 @@
+{
+  "id": "IT-01",
+  "verdict": "APROBADO",
+  "state": "COMPLETED",
+  "capture": "logic-analyzer/IT-01.sr",
+  "capture_sha256": "6d9cfbc5c12fe0915f103090d41fc7df1e2c61d04d6b814210f8c4fd2a4411d7",
+  "sample_rate_hz": 4000000,
+  "duration_s": 25,
+  "digital_checks": {
+    "two_matches_accepted": true,
+    "uart_packet_checksums_valid": true,
+    "uart_framing_errors_zero": true,
+    "expected_OLED_pixel_checks": true,
+    "both_EEPROM_addresses_read": true,
+    "no_account_data_written": true,
+    "two_matches_before_EEPROM": true
+  },
+  "expected_OLED_text": [
+    "MENU PRINCIPAL",
+    "PRUEBA2",
+    "usuario2",
+    "WCP@9rV?mb$H9EVxnkmk"
+  ],
+  "report": "results/analisis_IT01/INFORME_IT01.md",
+  "scope": "Dos comparaciones biométricas aceptadas, acceso a ambas memorias, menú y consulta de credenciales ficticias.",
+  "limits": [
+    "La captura comienza con la comunicación UART; no registra la entrada previa de la contraseña maestra ni mide PBKDF2.",
+    "El LED no se captura en IT-01; sus estados se documentan mediante observaciones directas en IT-06A e IT-06B.",
+    "El archivo .sr no identifica por sí mismo el binario instalado."
+  ]
+}

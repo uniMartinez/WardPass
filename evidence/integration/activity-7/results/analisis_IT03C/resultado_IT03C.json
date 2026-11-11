@@ -1,0 +1,38 @@
+{
+  "id": "IT-03C",
+  "scenario": "Edición confirmada de usuario y conservación de otros campos",
+  "verdict": "APROBADO",
+  "capture_sha256": "4fdb6d1866891ccb13402297acad959f815ff5397ed34edf6570e5f79d815cfd",
+  "test_data": {
+    "account": "IT7_NORMAL",
+    "username": "usuario_it7a",
+    "password": "ClaveIT7@12345678",
+    "url": "ejemplo",
+    "note": "ejemplo",
+    "all_credentials_fictitious": true,
+    "account_count": 13,
+    "record_address_hex": "0x3600",
+    "record_sha256": "327d3e4363aa84c439d6769525a0850a39d267e325989e12a21befbde291921d",
+    "source_capture_sha256": "4fdb6d1866891ccb13402297acad959f815ff5397ed34edf6570e5f79d815cfd",
+    "source_result": "results/analisis_IT03C/resultado_IT03C.json"
+  },
+  "direct_observations": {
+    "save_behavior_expected": true,
+    "username_after_reopen_matches": true,
+    "unchanged_fields_preserved": true,
+    "intentional_suffix": "a",
+    "source": "Observaciones directas"
+  },
+  "digital_checks": {
+    "updated_notice_and_ESP_OK": true,
+    "new_username_complete_line_exact": true,
+    "password_complete_line_exact": true,
+    "url_complete_line_exact": true,
+    "note_complete_line_exact": true,
+    "counter_13_exact": true,
+    "four_readbacks_match": true,
+    "records_identical_on_both_eeproms": true,
+    "indices_identical_on_both_eeproms": true,
+    "reopened_record_matches_written": true
+  }
+}

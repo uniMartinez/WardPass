@@ -1,0 +1,19 @@
+{
+  "id": "IT-02B",
+  "scenario": "Rechazo de una contraseña incorrecta",
+  "verdict": "APROBADO",
+  "scope": "Un intento con contraseña incorrecta; no evalúa umbrales de penalización ni rechazo biométrico",
+  "capture_sha256": "5935ce4bb5fde641401b0903b0eaa50474e6c2f8a6095d2bae55acdd6fcf527f",
+  "digital_sequence": [
+    "VERIFICANDO",
+    "DERIVANDO CLAVE / 370000 ITERACIONES",
+    "ACCESO DENEGADO / CLAVE INVALIDA",
+    "GESTOR BLOQUEADO"
+  ],
+  "direct_observations": {
+    "expected_rejection": true,
+    "returned_to_locked": true,
+    "source": "Observaciones directas",
+    "direct_observation": "Se observó regreso al estado bloqueado"
+  }
+}

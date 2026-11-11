@@ -1,0 +1,96 @@
+{
+  "block": "C1",
+  "scope": "Flujo normal de acceso con contraseña local y dos capturas de una huella registrada, observando LED y pantalla",
+  "status": "COMPLETE_BY_DIRECT_OBSERVATION",
+  "expected_from_code": {
+    "blocked_led": "Rojo",
+    "authenticating_led": "Azul durante preparación/autenticación biométrica después de enviar la contraseña",
+    "biometric": "Dos muestras de un dedo registrado con retirada intermedia y acceso permitido",
+    "final_screen": "MENU PRINCIPAL, eventualmente después de aviso de respaldo",
+    "active_led": "Verde al inicio de sesión; el aviso de respaldo puede superponer destellos amarillos y el patrón cambia con la inactividad"
+  },
+  "observations": {
+    "blocked_screen": null,
+    "blocked_led": "Rojo",
+    "authentication_screen_messages": [
+      [
+        "VERIFICANDO",
+        "CLAVE MAESTRA"
+      ],
+      [
+        "PREPARANDO FPM10A",
+        "SESION UART",
+        "HUELLAS CONSERVADAS",
+        "ESPERE"
+      ],
+      [
+        "SEGUNDO FACTOR",
+        "PONGA EL DEDO",
+        "MUESTRA 1 DE 2",
+        "2X-CANCELAR"
+      ],
+      [
+        "SEGUNDO FACTOR",
+        "DEDO DETECTADO",
+        "CAPTURANDO",
+        "PERFIL PRINCIPAL"
+      ],
+      [
+        "SEGUNDO FACTOR",
+        "COMPARANDO",
+        "MUESTRA 1",
+        "PERFIL PRINCIPAL"
+      ],
+      [
+        "SEGUNDO FACTOR",
+        "RETIRE EL DEDO",
+        "Y REPITA",
+        "PERFIL PRINCIPAL"
+      ],
+      [
+        "SEGUNDO FACTOR",
+        "PONGA EL DEDO",
+        "MUESTRA 2 DE 2",
+        "PERFIL PRINCIPAL"
+      ],
+      [
+        "SEGUNDO FACTOR",
+        "COMPARANDO",
+        "MUESTRA 2",
+        "PERFIL PRINCIPAL"
+      ],
+      [
+        "HUELLA ACEPTADA",
+        "DOS MUESTRAS",
+        "COINCIDEN",
+        "PERFIL PRINCIPAL"
+      ]
+    ],
+    "authentication_led": "Azul",
+    "first_capture": "Primera lectura registrada",
+    "finger_withdrawal": [
+      "RETIRE EL DEDO",
+      "Y REPITA",
+      "PERFIL PRINCIPAL"
+    ],
+    "second_capture": "Segunda lectura registrada",
+    "biometric_acceptance": [
+      "HUELLA ACEPTADA",
+      "DOS MUESTRAS",
+      "COINCIDEN",
+      "PERFIL PRINCIPAL"
+    ],
+    "profile_observed": "PRINCIPAL",
+    "backup_prompt": false,
+    "final_screen": [
+      "MENU PRINCIPAL",
+      "CUENTAS",
+      "AÑADIR",
+      "1 DE 5"
+    ],
+    "initial_session_led": "Verde"
+  },
+  "verdict": "PASS_BY_DIRECT_OBSERVATION",
+  "evidence_basis": "Mensajes y colores transcritos mediante observación directa; no adquisición directa de pantalla, tramas UART o GPIO",
+  "scope_limit": "Acceso mediante el perfil principal y secuencia visible del LED. No se ensayó en este bloque el perfil de respaldo, rechazo de otra huella, persistencia tras corte, plazos, puntuaciones de coincidencia o niveles de UART. No se infiere el estado instantáneo posterior de la sesión."
+}

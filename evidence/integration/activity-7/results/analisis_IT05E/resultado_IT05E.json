@@ -1,0 +1,87 @@
+{
+  "id": "IT-05E",
+  "scenario": "Envío de usuario y contraseña con autorizaciones sucesivas",
+  "verdict": "APROBADO",
+  "capture_sha256": "1e4279ff6055d39dfb8b97a5f233d53f9f3b33612c487680a842ba00d7fca969",
+  "receiver_result_file": "results/recepcion_IT05/IT-05E/20261104T232315.175034Z/resultado.json",
+  "receiver_result_sha256": "d6c39a7b8362fb02a9e6c50c504a2211860289de131f4f01b043c54d35f6dfbd",
+  "test_account": "PRUEBA2",
+  "received_text": "usuario2WCP@9rV?mb$H9EVxnkmk",
+  "direct_observations": {
+    "comportamiento_esperado": true,
+    "regreso_menu_principal": true,
+    "direct_observation": "El regreso al menú principal",
+    "expected_sequence_observed": "Confirmar ESCRIBIR USUARIO, seleccionar ESCRIBIR CONTRASENA en USUARIO ENVIADO, observar HID COMPLETADO / ESP_OK / PULSE PARA SEGUIR y continuar al menú principal.",
+    "receiver_result_file": "results/recepcion_IT05/IT-05E/20261104T232315.175034Z/resultado.json"
+  },
+  "digital_checks": {
+    "selection_sequence_exact": [
+      "NO",
+      "SI",
+      "NO",
+      "SI"
+    ],
+    "password_option_selected_after_username": true,
+    "separate_SW_press_before_password_completion": true,
+    "HID_COMPLETADO_ESP_OK_and_PULSE_PARA_SEGUIR": true,
+    "returned_to_main_menu": true,
+    "SW_edges": [
+      {
+        "time_s": 0.1391955,
+        "level_after": 1
+      },
+      {
+        "time_s": 3.7902695,
+        "level_after": 0
+      },
+      {
+        "time_s": 3.941,
+        "level_after": 1
+      },
+      {
+        "time_s": 5.878312,
+        "level_after": 0
+      },
+      {
+        "time_s": 6.0383075,
+        "level_after": 1
+      },
+      {
+        "time_s": 14.598739,
+        "level_after": 0
+      },
+      {
+        "time_s": 14.7658705,
+        "level_after": 1
+      }
+    ],
+    "received_username_then_password_exact": true,
+    "characters": 28,
+    "tabs": 0,
+    "key_presses": 39,
+    "key_releases": 39,
+    "modifier_presses": 11,
+    "text_key_presses": 28,
+    "quiet_after_last_event_s": 6.026301600039005,
+    "receiver_window_s": 14.969286700012162,
+    "repeated_presses": 0,
+    "no_keys_retained": true,
+    "receiver_event_replay_matches": true,
+    "receiver_program_hashes_match": {
+      "receptor_it05.py": true,
+      "comparacion_hid.py": true
+    },
+    "EEPROM_transactions": 0,
+    "receiver_relative_character_times_s": {
+      "first_username": 6.447059700032696,
+      "last_username": 6.590683900052682,
+      "first_password": 8.551124699995853,
+      "last_password": 8.927096400060691
+    }
+  },
+  "limitations": [
+    "El perfil C no captura las líneas USB ni identifica el binario instalado.",
+    "Los relojes del receptor y de la adquisición no están sincronizados.",
+    "La ausencia de eventos adicionales se limita a la ventana registrada."
+  ]
+}

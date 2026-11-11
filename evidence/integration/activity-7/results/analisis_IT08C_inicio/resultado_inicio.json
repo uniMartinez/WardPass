@@ -1,0 +1,32 @@
+{
+  "id": "IT-08C",
+  "capture_role": "INITIALIZATION_ONLY",
+  "status": "INITIALIZATION_VERIFIED_MAIN_RESTORATION_NOT_EXECUTED",
+  "capture": "logic-analyzer/IT_08C_inicio.sr",
+  "capture_sha256": "90504ed691e86e99506c6adf7f71d01a3641efa9df57d3367195f130995c9347",
+  "sample_rate_hz": 8000000,
+  "samples": 100000000,
+  "duration_s": 12.5,
+  "commands": 22,
+  "read_blocks": 8,
+  "SD_written_blocks": 0,
+  "checks": {
+    "all_commands_crc7": true,
+    "all_blocks_crc16": true,
+    "superblock_size": true,
+    "superblock_magic": true,
+    "superblock_crc32": true,
+    "read_blocks_0_to_7": true,
+    "no_SD_write": true,
+    "no_EEPROM_activity": true,
+    "OLED_password_prompt": true
+  },
+  "card_addressing": "byte",
+  "OLED_prompt_complete_s": 3.20708275,
+  "direct_observations": {
+    "type": "observaciones directas",
+    "screen": "CLAVE DEL RESPALDO",
+    "confirmation": "La OLED mostró CLAVE DEL RESPALDO."
+  },
+  "main_test_verdict": null
+}

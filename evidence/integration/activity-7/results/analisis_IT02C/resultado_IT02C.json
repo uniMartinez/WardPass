@@ -1,0 +1,22 @@
+{
+  "id": "IT-02C",
+  "scenario": "Rechazo de una huella no registrada",
+  "verdict": "APROBADO",
+  "capture_sha256": "bf3ad70d5a0360679763a729dd5946854a461ffcb6458d67fd5e7ef111a9df3d",
+  "digital_checks": {
+    "two_nonmatches_0x08": true,
+    "backup_transition": true,
+    "invalid_fingerprint_notice": true,
+    "locked_screen": true,
+    "no_main_menu_or_acceptance_screen": true,
+    "uart_packets_checksum_ok": 328,
+    "eeprom_bus_inactive_in_capture": true
+  },
+  "direct_observations": {
+    "expected_rejection": true,
+    "backup_profile_attempted": true,
+    "returned_to_locked": true,
+    "source": "Observaciones directas",
+    "direct_observation": "Pasando al perfil de respaldo y regresando al estado bloqueado"
+  }
+}

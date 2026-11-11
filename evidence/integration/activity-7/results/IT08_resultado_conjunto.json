@@ -1,0 +1,45 @@
+{
+  "id": "IT-08",
+  "state": "COMPLETED",
+  "verdict": "APROBADO",
+  "cases_executed": 4,
+  "cases_passed": 4,
+  "cases_failed": 0,
+  "subcases": [
+    {
+      "id": "IT-08A",
+      "verdict": "APROBADO",
+      "result_file": "results/analisis_IT08A/resultado_IT08A.json"
+    },
+    {
+      "id": "IT-08B",
+      "verdict": "APROBADO",
+      "result_file": "results/analisis_IT08B/resultado_IT08B.json"
+    },
+    {
+      "id": "IT-08C",
+      "verdict": "APROBADO",
+      "result_file": "results/IT08C_resultado_conjunto.json"
+    },
+    {
+      "id": "IT-08D",
+      "verdict": "APROBADO",
+      "result_file": "results/analisis_IT08D/resultado_verificacion.json"
+    }
+  ],
+  "selected_slot": "A",
+  "generation": 26,
+  "account_count": 14,
+  "final_application_restored": true,
+  "final_application_sha256": "a00c07def3e42903dddb85945e649f22e2f19e86750e0d0745f3f67f53d435f1",
+  "final_observations": {
+    "type": "observaciones directas",
+    "confirmation": "Arranque, desbloqueo y cierre correctos.",
+    "startup_screen": "GESTOR BLOQUEADO",
+    "authentication": "contraseña maestra y huella",
+    "unlocked_screen": "MENU PRINCIPAL",
+    "final_screen": "GESTOR BLOQUEADO",
+    "errors_observed": false
+  },
+  "physical_block_status": "CLOSED"
+}

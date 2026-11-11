@@ -1,0 +1,21 @@
+menu "Gestor de contrasenas: secreto del dispositivo"
+
+choice VAULT_DEVICE_SECRET_PROVIDER
+    prompt "Proveedor del secreto del dispositivo"
+    default VAULT_DEVICE_SECRET_NVS_DEVELOPMENT
+
+    config VAULT_DEVICE_SECRET_NVS_DEVELOPMENT
+        bool "NVS, solo desarrollo"
+        help
+            Guarda un secreto aleatorio en NVS. Es reversible y no ofrece la
+            protección física del periférico HMAC.
+
+    config VAULT_DEVICE_SECRET_EFUSE_HMAC_PRODUCTION
+        bool "HMAC eFuse KEY0, producción"
+        help
+            Deriva el secreto mediante el periférico HMAC y una clave ya
+            provisionada en eFuse KEY0. Este firmware nunca programa eFuses.
+
+endchoice
+
+endmenu

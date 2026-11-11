@@ -1,0 +1,445 @@
+{
+  "sample_count": 48,
+  "profiles": {
+    "A": {
+      "study_valid": true,
+      "route": "PSA",
+      "cpu_mhz": 240,
+      "sample_count": 12,
+      "known_vectors_passed": 1,
+      "its_calls": 0,
+      "crypto_result": "PASS",
+      "configurations": [
+        {
+          "iterations": 100000,
+          "sample_count": 3,
+          "samples_ms": [
+            8804.511,
+            8806.509,
+            8806.597
+          ],
+          "minimum_ms": 8804.511,
+          "maximum_ms": 8806.597,
+          "mean_ms": 8805.872333333333,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 175000,
+          "sample_count": 3,
+          "samples_ms": [
+            15408.893,
+            15409.767,
+            15412.332
+          ],
+          "minimum_ms": 15408.893,
+          "maximum_ms": 15412.332,
+          "mean_ms": 15410.330666666667,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 300000,
+          "sample_count": 3,
+          "samples_ms": [
+            26411.355,
+            26411.695,
+            26419.846
+          ],
+          "minimum_ms": 26411.355,
+          "maximum_ms": 26419.846,
+          "mean_ms": 26414.298666666666,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 600000,
+          "sample_count": 3,
+          "samples_ms": [
+            52832.697,
+            52820.847,
+            52841.44
+          ],
+          "minimum_ms": 52820.847,
+          "maximum_ms": 52841.44,
+          "mean_ms": 52831.66133333334,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        }
+      ],
+      "usability_limit_ms": null,
+      "usability_result": "NOT_EVALUATED_NO_LIMIT_SELECTED",
+      "selected_iterations": null,
+      "security_level_certified": false,
+      "profile": "A",
+      "profile_configuration": {
+        "sha_hw": true,
+        "app_opt": "-Og",
+        "crypto_opt": "-Os"
+      }
+    },
+    "B": {
+      "study_valid": true,
+      "route": "PSA",
+      "cpu_mhz": 240,
+      "sample_count": 12,
+      "known_vectors_passed": 1,
+      "its_calls": 0,
+      "crypto_result": "PASS",
+      "configurations": [
+        {
+          "iterations": 100000,
+          "sample_count": 3,
+          "samples_ms": [
+            9611.58,
+            9611.624,
+            9611.621
+          ],
+          "minimum_ms": 9611.58,
+          "maximum_ms": 9611.624,
+          "mean_ms": 9611.608333333334,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 175000,
+          "sample_count": 3,
+          "samples_ms": [
+            16820.158,
+            16820.152,
+            16820.151
+          ],
+          "minimum_ms": 16820.151,
+          "maximum_ms": 16820.158,
+          "mean_ms": 16820.153666666665,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 300000,
+          "sample_count": 3,
+          "samples_ms": [
+            28834.35,
+            28834.356,
+            28834.357
+          ],
+          "minimum_ms": 28834.35,
+          "maximum_ms": 28834.357,
+          "mean_ms": 28834.354333333333,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 600000,
+          "sample_count": 3,
+          "samples_ms": [
+            57668.462,
+            57668.459,
+            57668.46
+          ],
+          "minimum_ms": 57668.459,
+          "maximum_ms": 57668.462,
+          "mean_ms": 57668.460333333336,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        }
+      ],
+      "usability_limit_ms": null,
+      "usability_result": "NOT_EVALUATED_NO_LIMIT_SELECTED",
+      "selected_iterations": null,
+      "security_level_certified": false,
+      "profile": "B",
+      "profile_configuration": {
+        "sha_hw": false,
+        "app_opt": "-Og",
+        "crypto_opt": "-Os"
+      }
+    },
+    "C": {
+      "study_valid": true,
+      "route": "PSA",
+      "cpu_mhz": 240,
+      "sample_count": 12,
+      "known_vectors_passed": 1,
+      "its_calls": 0,
+      "crypto_result": "PASS",
+      "configurations": [
+        {
+          "iterations": 100000,
+          "sample_count": 3,
+          "samples_ms": [
+            8132.432,
+            8130.254,
+            8130.347
+          ],
+          "minimum_ms": 8130.254,
+          "maximum_ms": 8132.432,
+          "mean_ms": 8131.0109999999995,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 175000,
+          "sample_count": 3,
+          "samples_ms": [
+            14227.958,
+            14227.776,
+            14227.766
+          ],
+          "minimum_ms": 14227.766,
+          "maximum_ms": 14227.958,
+          "mean_ms": 14227.833333333334,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 300000,
+          "sample_count": 3,
+          "samples_ms": [
+            24390.417,
+            24390.332,
+            24390.465
+          ],
+          "minimum_ms": 24390.332,
+          "maximum_ms": 24390.465,
+          "mean_ms": 24390.404666666665,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 600000,
+          "sample_count": 3,
+          "samples_ms": [
+            48781.282,
+            48780.948,
+            48783.368
+          ],
+          "minimum_ms": 48780.948,
+          "maximum_ms": 48783.368,
+          "mean_ms": 48781.866,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        }
+      ],
+      "usability_limit_ms": null,
+      "usability_result": "NOT_EVALUATED_NO_LIMIT_SELECTED",
+      "selected_iterations": null,
+      "security_level_certified": false,
+      "profile": "C",
+      "profile_configuration": {
+        "sha_hw": true,
+        "app_opt": "-O2",
+        "crypto_opt": "-O2"
+      }
+    },
+    "D": {
+      "study_valid": true,
+      "route": "PSA",
+      "cpu_mhz": 240,
+      "sample_count": 12,
+      "known_vectors_passed": 1,
+      "its_calls": 0,
+      "crypto_result": "PASS",
+      "configurations": [
+        {
+          "iterations": 100000,
+          "sample_count": 3,
+          "samples_ms": [
+            9555.135,
+            9555.181,
+            9555.185
+          ],
+          "minimum_ms": 9555.135,
+          "maximum_ms": 9555.185,
+          "mean_ms": 9555.167,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 175000,
+          "sample_count": 3,
+          "samples_ms": [
+            16721.324,
+            16721.33,
+            16721.322
+          ],
+          "minimum_ms": 16721.322,
+          "maximum_ms": 16721.33,
+          "mean_ms": 16721.325333333334,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 300000,
+          "sample_count": 3,
+          "samples_ms": [
+            28664.849,
+            28664.849,
+            28664.842
+          ],
+          "minimum_ms": 28664.842,
+          "maximum_ms": 28664.849,
+          "mean_ms": 28664.846666666665,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        },
+        {
+          "iterations": 600000,
+          "sample_count": 3,
+          "samples_ms": [
+            57329.361,
+            57329.363,
+            57329.364
+          ],
+          "minimum_ms": 57329.361,
+          "maximum_ms": 57329.364,
+          "mean_ms": 57329.36266666667,
+          "correct_outputs": 3,
+          "crypto_result": "PASS"
+        }
+      ],
+      "usability_limit_ms": null,
+      "usability_result": "NOT_EVALUATED_NO_LIMIT_SELECTED",
+      "selected_iterations": null,
+      "security_level_certified": false,
+      "profile": "D",
+      "profile_configuration": {
+        "sha_hw": false,
+        "app_opt": "-O2",
+        "crypto_opt": "-O2"
+      }
+    }
+  },
+  "inputs": {
+    "A": {
+      "sha256": "e3d0546d1664ce69ec4f6a1bb8a1e0038448b550519266b436c445c574e3812d"
+    },
+    "B": {
+      "sha256": "a6e5d91425cbab9cd49755d77b25b3e3fe0af9443e63f0bc4ed180208f25365a"
+    },
+    "C": {
+      "sha256": "10c16f3abd764024d4b13a94627450b9bddba9e86ae50960e3024c633bd08ad7"
+    },
+    "D": {
+      "sha256": "683a64d9ffff844394d33ef47cbb7391e55df839bce8f2bd7ac6ca00cf2b1f3c"
+    }
+  },
+  "comparisons": [
+    {
+      "iterations": 100000,
+      "comparison": "SHA con optimizacion actual",
+      "reference": "A",
+      "candidate": "B",
+      "elapsed_reduction_percent": -9.149985027037081
+    },
+    {
+      "iterations": 100000,
+      "comparison": "SHA con optimizacion O2",
+      "reference": "C",
+      "candidate": "D",
+      "elapsed_reduction_percent": -17.515115893952178
+    },
+    {
+      "iterations": 100000,
+      "comparison": "Optimizacion con SHA hardware",
+      "reference": "A",
+      "candidate": "C",
+      "elapsed_reduction_percent": 7.663764676427855
+    },
+    {
+      "iterations": 100000,
+      "comparison": "Optimizacion con SHA software",
+      "reference": "B",
+      "candidate": "D",
+      "elapsed_reduction_percent": 0.5872204877262212
+    },
+    {
+      "iterations": 175000,
+      "comparison": "SHA con optimizacion actual",
+      "reference": "A",
+      "candidate": "B",
+      "elapsed_reduction_percent": -9.148557746716738
+    },
+    {
+      "iterations": 175000,
+      "comparison": "SHA con optimizacion O2",
+      "reference": "C",
+      "candidate": "D",
+      "elapsed_reduction_percent": -17.525451286797004
+    },
+    {
+      "iterations": 175000,
+      "comparison": "Optimizacion con SHA hardware",
+      "reference": "A",
+      "candidate": "C",
+      "elapsed_reduction_percent": 7.673406618659618
+    },
+    {
+      "iterations": 175000,
+      "comparison": "Optimizacion con SHA software",
+      "reference": "B",
+      "candidate": "D",
+      "elapsed_reduction_percent": 0.5875590395418571
+    },
+    {
+      "iterations": 300000,
+      "comparison": "SHA con optimizacion actual",
+      "reference": "A",
+      "candidate": "B",
+      "elapsed_reduction_percent": -9.161915283863427
+    },
+    {
+      "iterations": 300000,
+      "comparison": "SHA con optimizacion O2",
+      "reference": "C",
+      "candidate": "D",
+      "elapsed_reduction_percent": -17.525096686246037
+    },
+    {
+      "iterations": 300000,
+      "comparison": "Optimizacion con SHA hardware",
+      "reference": "A",
+      "candidate": "C",
+      "elapsed_reduction_percent": 7.662115226076545
+    },
+    {
+      "iterations": 300000,
+      "comparison": "Optimizacion con SHA software",
+      "reference": "B",
+      "candidate": "D",
+      "elapsed_reduction_percent": 0.587867044661765
+    },
+    {
+      "iterations": 600000,
+      "comparison": "SHA con optimizacion actual",
+      "reference": "A",
+      "candidate": "B",
+      "elapsed_reduction_percent": -9.155114334722414
+    },
+    {
+      "iterations": 600000,
+      "comparison": "SHA con optimizacion O2",
+      "reference": "C",
+      "candidate": "D",
+      "elapsed_reduction_percent": -17.521873121185372
+    },
+    {
+      "iterations": 600000,
+      "comparison": "Optimizacion con SHA hardware",
+      "reference": "A",
+      "candidate": "C",
+      "elapsed_reduction_percent": 7.665470346998493
+    },
+    {
+      "iterations": 600000,
+      "comparison": "Optimizacion con SHA software",
+      "reference": "B",
+      "candidate": "D",
+      "elapsed_reduction_percent": 0.5880123462749434
+    }
+  ],
+  "restored_image": "PRODUCTO",
+  "usability_limit_ms": null,
+  "selected_iterations": null,
+  "security_level_certified": false
+}

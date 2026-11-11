@@ -1,0 +1,27 @@
+{
+  "id": "IT-03B",
+  "scenario": "Edición del usuario en borrador y descarte",
+  "verdict": "APROBADO",
+  "capture_sha256": "a35e89591abd830c85cc70242da498741e5563fbf78333d22a86358f27e278f3",
+  "test_data": {
+    "account": "IT7_NORMAL",
+    "stored_username": "usuario_it7",
+    "draft_username": "usuario_it7b"
+  },
+  "direct_observations": {
+    "draft_username_seen": true,
+    "original_username_seen_after_reopen": true,
+    "source": "Observaciones directas",
+    "direct_observation": "Se observó usuario_it7b durante la edición y usuario_it7 despues de reabrir la cuenta"
+  },
+  "digital_checks": {
+    "discard_option_selected": true,
+    "original_username_pixels": true,
+    "counter_13_exact_pixels": true,
+    "eeprom_data_written_bytes": 0,
+    "reopened_record_same_sha256_as_creation": true,
+    "matching_record_reads": 2
+  },
+  "draft_value_evidence": "Observaciones directas; las primeras pantallas reconstruidas corresponden a ACCIONES.",
+  "baseline_record_sha256": "decc4cf3c368ae6ce96454a724792d5e1b85230a08bad4f6b5395eb8d114e51a"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "IT-07",
+  "verdict": "APROBADO",
+  "subcases": [
+    {
+      "id": "IT-07A",
+      "verdict": "APROBADO",
+      "result_file": "results/analisis_IT07A/resultado_IT07A.json"
+    },
+    {
+      "id": "IT-07B",
+      "verdict": "APROBADO",
+      "result_file": "results/analisis_IT07B/resultado_IT07B.json"
+    }
+  ],
+  "description": "Sincronización con cambios y repetición sin cambios, comprobadas mediante SPI, I2C y observaciones directas.",
+  "with_changes": {
+    "generation": 26,
+    "target_slot": "A",
+    "SD_blocks_written": 257,
+    "all_written_blocks_readback_match": true
+  },
+  "without_changes": {
+    "generation": 26,
+    "SD_blocks_written": 0,
+    "unchanged_slot_blocks": 512
+  },
+  "final_firmware_restitution_status": "RESTORED_HASH_VERIFIED_BOOT_OBSERVED",
+  "final_firmware_sha256": "a00c07def3e42903dddb85945e649f22e2f19e86750e0d0745f3f67f53d435f1",
+  "final_boot_observation": {
+    "type": "observaciones directas",
+    "screen": "GESTOR BLOQUEADO",
+    "source": "Observación directa tras desconexión y reconexión USB sin BOOT ni encoder"
+  },
+  "physical_block_status": "CLOSED"
+}

@@ -1,0 +1,408 @@
+{
+  "block": "A",
+  "scope": "Inspección visual y tensión continua, registradas mediante observación directa",
+  "status": "ACCESSIBLE_DC_MEASUREMENTS_RECORDED",
+  "direct_observations": [
+    "Esta apagado, solo se alimenta por usb, no se observa ninguna anomalía, los puntos de tierra y voltaje/corriente es posible identificarlos a través del diseño de placa en kicad",
+    "USB desconectado",
+    "3.26,3.25,3.25, 3.25,3.25 y texto en pantalla GESTOR BLOQUEADO",
+    "5.03, 5.03, 5.03, 5.03, 5.03",
+    "3.55, 3.56, 3.56, 3.55, 3.57",
+    "3.58, 3.54, 3.55, 3.54, 3.55",
+    "no es posible analizar la placa del reloj por su ubicación dentro de la carcasa",
+    "3.24, 3.25, 3.24, 3.25, 3.25",
+    "el conector no es accesible, pero si son accesibles los puntos de la pantalla oled y el sensor FPM10A alimentados por este regulador",
+    "3.28, 3.28, 3.28, 3.28, 3.28",
+    "3.27, 3.27, 3.27, 3.28, 3.28",
+    "3.26, 3.26, 3.26, 3.26, 3.26",
+    "3.36, 3.36, 3.37, 3.37, 3.37"
+  ],
+  "design_source": "pcb/Esp32-S3-Zero-EEproms/Esp32-S3-Zero-EEproms.kicad_pcb",
+  "design_sha256": "44fde0a11b7e341bde0840ffa6ff4f71d29ddc84d6cf3b0423f2b81fe7ba8e21",
+  "measurement_1": {
+    "quantity": "DC voltage",
+    "unit": "V",
+    "black_probe": {
+      "reference": "TP15",
+      "net": "GND",
+      "board_coordinates_mm": [
+        90,
+        57.8
+      ]
+    },
+    "red_probe": {
+      "reference": "TP14",
+      "net": "+3.3V",
+      "board_coordinates_mm": [
+        87.4,
+        60.1
+      ]
+    },
+    "direct_physical_point_observation": null,
+    "power_condition": "USB únicamente, arranque normal del producto",
+    "requested_samples": 5,
+    "readings": [
+      3.26,
+      3.25,
+      3.25,
+      3.25,
+      3.25
+    ],
+    "screen_observed": "GESTOR BLOQUEADO",
+    "verdict": "PASS_DIRECTLY_RECORDED_DC_SAMPLES",
+    "minimum_v": 3.25,
+    "maximum_v": 3.26,
+    "mean_v": 3.252,
+    "observed_range_v": 0.01,
+    "evidence_basis": "Lecturas y texto de pantalla registrados mediante observación directa, ",
+    "direct_observation": "3.26,3.25,3.25, 3.25,3.25 y texto en pantalla GESTOR BLOQUEADO",
+    "acceptance_reference": {
+      "source": "Datasheets/ESP32-S3/esp32-s3_datasheet_en.pdf",
+      "page": 64,
+      "table": "5-2",
+      "minimum_v": 3,
+      "maximum_v": 3.6
+    },
+    "scope": "Cinco muestras DC de +3.3V respecto a GND en los puntos indicados; no caracteriza transitorios, rizado o todas las condiciones de carga"
+  },
+  "measurement_2": {
+    "quantity": "DC voltage",
+    "unit": "V",
+    "black_probe": {
+      "reference": "TP15",
+      "net": "GND"
+    },
+    "red_probe": {
+      "reference": "J4",
+      "pad": "1",
+      "net": "+5V"
+    },
+    "requested_samples": 5,
+    "readings": [
+      5.03,
+      5.03,
+      5.03,
+      5.03,
+      5.03
+    ],
+    "verdict": "RECORDED_DC_SAMPLES",
+    "status": "RECORDED",
+    "minimum_v": 5.03,
+    "maximum_v": 5.03,
+    "mean_v": 5.03,
+    "observed_range_v": 0,
+    "evidence_basis": "Cinco lecturas registradas mediante observación directa en respuesta a J4 pin 1 respecto a TP15",
+    "direct_observation": "5.03, 5.03, 5.03, 5.03, 5.03",
+    "nominal_reference_v": 5,
+    "acceptance_reference": null,
+    "scope": "Serie de muestras DC del riel +5V; no caracteriza transitorios, rizado ni comportamiento bajo otras cargas"
+  },
+  "measurement_3": {
+    "quantity": "DC voltage",
+    "unit": "V",
+    "component": "U1, 24LC512",
+    "black_probe": {
+      "reference": "U1",
+      "pad": "4",
+      "net": "GND"
+    },
+    "red_probe": {
+      "reference": "U1",
+      "pad": "8",
+      "net": "+3.3V"
+    },
+    "requested_samples": 5,
+    "readings": [
+      3.55,
+      3.56,
+      3.56,
+      3.55,
+      3.57
+    ],
+    "verdict": "RECORDED_DIRECT_RESULT",
+    "status": "RECORDED_ORIGINAL_SERIES_NO_REPEAT",
+    "minimum_v": 3.55,
+    "maximum_v": 3.57,
+    "mean_v": 3.558,
+    "observed_range_v": 0.02,
+    "direct_observation": "3.55, 3.56, 3.56, 3.55, 3.57",
+    "evidence_basis": "Lecturas registradas mediante observación directa en respuesta a U1 pin 8 respecto a U1 pin 4",
+    "scope": "Serie original DC comunicada mediante observación directa para U1; sin repetición y sin atribuir una causa a la diferencia entre series"
+  },
+  "measurement_point_review": {
+    "reason": "TP14/TP15 y U1.8/U1.4 pertenecen a +3.3V/GND en el diseño, pero las series comunicadas difieren",
+    "first_mean_v": 3.252,
+    "u1_mean_v": 3.558,
+    "mean_difference_v": 0.306,
+    "cause": null,
+    "requested_action": null,
+    "new_fault_confirmed": false,
+    "previous_requested_action": "Retirar puntas; confirmar numeración y repetir TP14/TP15 antes de más puntos",
+    "repetition_status": "CANCELLED_DURING_OBSERVATION"
+  },
+  "measurement_4": {
+    "quantity": "DC voltage",
+    "unit": "V",
+    "component": "U2, 24LC512",
+    "black_probe": {
+      "reference": "U2",
+      "pad": "4",
+      "net": "GND"
+    },
+    "red_probe": {
+      "reference": "U2",
+      "pad": "8",
+      "net": "+3.3V"
+    },
+    "requested_samples": 5,
+    "readings": [
+      3.58,
+      3.54,
+      3.55,
+      3.54,
+      3.55
+    ],
+    "minimum_v": 3.54,
+    "maximum_v": 3.58,
+    "mean_v": 3.552,
+    "observed_range_v": 0.04,
+    "direct_observation": "3.58, 3.54, 3.55, 3.54, 3.55",
+    "evidence_basis": "Lecturas registradas mediante observación directa en respuesta a U2 pin 8 respecto a U2 pin 4",
+    "status": "RECORDED_ORIGINAL_SERIES_NO_REPEAT",
+    "verdict": "RECORDED_DIRECT_RESULT",
+    "scope": "Serie DC original de la observación directa; no caracteriza transitorios ni permite atribuir una causa a diferencias entre puntos"
+  },
+  "measurement_5": {
+    "quantity": "DC voltage",
+    "unit": "V",
+    "component": "Alimentación de la placa RTC PCF8563",
+    "design_source": "pcb/Esp32-S3-Zero-Reloj/Esp32-S3-Zero-Reloj/Esp32-S3-Zero-Reloj.kicad_pcb",
+    "design_sha256": "20f063842b1e7062c934a2b7f5bb161995c465047ab606bc6fd5c95d5746352f",
+    "black_probe": {
+      "board": "Esp32-S3-Zero-Reloj",
+      "reference": "J2",
+      "pad": "2",
+      "net": "GND"
+    },
+    "red_probe": {
+      "board": "Esp32-S3-Zero-Reloj",
+      "reference": "J2",
+      "pad": "1",
+      "net": "3.3V_ZERO"
+    },
+    "requested_samples": 5,
+    "readings": [],
+    "verdict": "NOT_MEASURED",
+    "status": "NOT_ACCESSIBLE_IN_ENCLOSURE",
+    "direct_observation": "no es posible analizar la placa del reloj por su ubicación dentro de la carcasa",
+    "evidence_basis": "Limitación de acceso comunicada mediante observación directa",
+    "scope": "No se obtuvo medición directa en la placa RTC; no se atribuyen a este punto tensiones medidas en otros lugares"
+  },
+  "measurement_6": {
+    "quantity": "DC voltage",
+    "unit": "V",
+    "component": "Alimentación de la placa microSD",
+    "design_source": "pcb/Esp32-S3-Zero-Microsd/Esp32-S3-Zero-Microsd/Esp32-S3-Zero-Microsd.kicad_pcb",
+    "design_sha256": "e083bf322f7e23c6bb603dad82919bb48bfe8fcb1cbc2cf41e3f9bd850453a8f",
+    "black_probe": {
+      "board": "Esp32-S3-Zero-Microsd",
+      "reference": "J1",
+      "pad": "1",
+      "net": "GND"
+    },
+    "red_probe": {
+      "board": "Esp32-S3-Zero-Microsd",
+      "reference": "J1",
+      "pad": "2",
+      "net": "+3.3V"
+    },
+    "requested_samples": 5,
+    "readings": [
+      3.24,
+      3.25,
+      3.24,
+      3.25,
+      3.25
+    ],
+    "minimum_v": 3.24,
+    "maximum_v": 3.25,
+    "mean_v": 3.246,
+    "observed_range_v": 0.01,
+    "direct_observation": "3.24, 3.25, 3.24, 3.25, 3.25",
+    "evidence_basis": "Lecturas registradas mediante observación directa en respuesta al punto J1.2 respecto a J1.1 de la placa microSD",
+    "status": "RECORDED_ORIGINAL_SERIES_NO_REPEAT",
+    "verdict": "RECORDED_DIRECT_RESULT",
+    "scope": "Cinco muestras DC de alimentación en el conector indicado; no prueba lectura, escritura ni comunicación SPI de la tarjeta"
+  },
+  "measurement_7": {
+    "quantity": "DC voltage",
+    "unit": "V",
+    "component": "Conector J10 de placa regulador",
+    "design_source": "pcb/Esp32-S3-Zero-Regulador/Esp32-S3-Zero-Regulador/Esp32-S3-Zero-Regulador.kicad_pcb",
+    "design_sha256": "6727edf7de1add44e28f0aa090429d9b3bf1161ab9f1c5c22056cdfe87cc3ab9",
+    "black_probe": {
+      "reference": "J10",
+      "pad": "2",
+      "net": "GND"
+    },
+    "red_probe": {
+      "reference": "J10",
+      "pad": "1",
+      "net": "3.3V_EXT"
+    },
+    "readings": [],
+    "status": "NOT_ACCESSIBLE_IN_ENCLOSURE",
+    "verdict": "NOT_MEASURED",
+    "direct_observation": "el conector no es accesible, pero si son accesibles los puntos de la pantalla oled y el sensor FPM10A alimentados por este regulador",
+    "scope": "No se obtuvo medición directa en J10; el observación directa indica acceso a alimentación de OLED y FPM10A"
+  },
+  "module_access_reported": {
+    "OLED": true,
+    "FPM10A": true,
+    "supply_connection_basis": "Según comunicación de la observación directa, alimentados por el regulador",
+    "module_power_pin_identification_confirmed": false
+  },
+  "measurement_8": {
+    "quantity": "DC voltage",
+    "unit": "V",
+    "component": "Entrada de alimentación OLED",
+    "black_probe": {
+      "module": "OLED",
+      "terminal": "GND"
+    },
+    "red_probe": {
+      "module": "OLED",
+      "terminal": "VCC"
+    },
+    "requested_samples": 5,
+    "readings": [
+      3.28,
+      3.28,
+      3.28,
+      3.28,
+      3.28
+    ],
+    "minimum_v": 3.28,
+    "maximum_v": 3.28,
+    "mean_v": 3.28,
+    "observed_range_v": 0,
+    "direct_observation": "3.28, 3.28, 3.28, 3.28, 3.28",
+    "evidence_basis": "Lecturas registradas mediante observación directa en respuesta a VCC respecto a GND de la OLED",
+    "status": "RECORDED_ORIGINAL_SERIES_NO_REPEAT",
+    "verdict": "RECORDED_DIRECT_RESULT",
+    "scope": "Medición DC en la entrada de la OLED, no medición directa en J10 del regulador ni prueba de comunicación o visualización"
+  },
+  "measurement_9": {
+    "quantity": "DC voltage",
+    "unit": "V",
+    "component": "Entrada de alimentación FPM10A",
+    "black_probe": {
+      "module": "FPM10A",
+      "terminal": "GND"
+    },
+    "red_probe": {
+      "module": "FPM10A",
+      "terminal": "VCC"
+    },
+    "requested_samples": 5,
+    "readings": [
+      3.27,
+      3.27,
+      3.27,
+      3.28,
+      3.28
+    ],
+    "minimum_v": 3.27,
+    "maximum_v": 3.28,
+    "mean_v": 3.274,
+    "observed_range_v": 0.01,
+    "direct_observation": "3.27, 3.27, 3.27, 3.28, 3.28",
+    "evidence_basis": "Lecturas registradas mediante observación directa en respuesta a VCC respecto a GND del FPM10A",
+    "status": "RECORDED_ORIGINAL_SERIES_NO_REPEAT",
+    "verdict": "RECORDED_DIRECT_RESULT",
+    "scope": "Cinco muestras DC en la entrada del sensor; no prueba por sí sola captura biométrica ni conformidad eléctrica del módulo concreto"
+  },
+  "dc_series_received": 9,
+  "dc_samples_received": 45,
+  "new_physical_block_started": false,
+  "encoder_power_check": {
+    "readings": [
+      3.26,
+      3.26,
+      3.26,
+      3.26,
+      3.26
+    ],
+    "status": "RECORDED_ORIGINAL_SERIES_NO_REPEAT",
+    "verdict": "RECORDED_DIRECT_RESULT",
+    "design_signal_connector": {
+      "board": "Esp32-S3-Zero-EEproms",
+      "reference": "J1",
+      "pads": {
+        "1": "CLK",
+        "2": "DT",
+        "3": "SW"
+      }
+    },
+    "physical_module_type": "Módulo encoder con CLK, DT, SW, + y GND, confirmado por observación directa",
+    "supply_terminal": "+",
+    "ground_terminal": "GND",
+    "note": "No se deduce VCC del conector de señales. Las entradas GPIO del firmware tienen pull-up habilitado.",
+    "black_probe": {
+      "module": "Encoder",
+      "terminal": "GND"
+    },
+    "red_probe": {
+      "module": "Encoder",
+      "terminal": "+"
+    },
+    "requested_samples": 5,
+    "minimum_v": 3.26,
+    "maximum_v": 3.26,
+    "mean_v": 3.26,
+    "observed_range_v": 0,
+    "direct_observation": "3.26, 3.26, 3.26, 3.26, 3.26",
+    "evidence_basis": "Lecturas registradas mediante observación directa para + respecto a GND directamente en el módulo encoder",
+    "requested_condition": "Sin girar ni pulsar el encoder",
+    "scope": "Serie DC de alimentación del módulo; no prueba aún giros ni gestos del pulsador"
+  },
+  "measurement_10": {
+    "quantity": "DC voltage",
+    "unit": "V",
+    "component": "Alimentación común del LED RGB externo",
+    "black_probe": {
+      "board": "Esp32-S3-Zero-EEproms",
+      "reference": "TP2",
+      "net": "GND"
+    },
+    "red_probe": {
+      "board": "Esp32-S3-Zero-EEproms",
+      "reference": "J10",
+      "pad": "2",
+      "net": "+3.3V"
+    },
+    "requested_samples": 5,
+    "readings": [
+      3.36,
+      3.36,
+      3.37,
+      3.37,
+      3.37
+    ],
+    "verdict": "RECORDED_DIRECT_RESULT",
+    "status": "RECORDED_ORIGINAL_SERIES_NO_REPEAT",
+    "scope": "Alimentación común medida en el conector LED_RGB de la placa principal; no acredita encendido de cada canal ni patrones temporales",
+    "previously_proposed_black_probe": {
+      "board": "Esp32-S3-Zero-EEproms",
+      "reference": "TP15",
+      "net": "GND"
+    },
+    "requested_point_update": "Se indicó TP2 como alternativa GND después de la consulta de la observación directa sobre T2",
+    "minimum_v": 3.36,
+    "maximum_v": 3.37,
+    "mean_v": 3.366,
+    "observed_range_v": 0.01,
+    "direct_observation": "3.36, 3.36, 3.37, 3.37, 3.37",
+    "evidence_basis": "Lecturas registradas mediante observación directa tras indicar J10 pin 2 de placa principal respecto a TP2"
+  }
+}

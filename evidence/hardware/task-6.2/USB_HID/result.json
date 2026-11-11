@@ -1,0 +1,615 @@
+{
+  "result": "PASS",
+  "account_name": "PRUEBA2",
+  "firmware_layout": "LatinAmericanSpanish",
+  "start_windows_layout": "0000080A",
+  "final_windows_layout": "0000080A",
+  "expected": "usuario2\tWCP@9rV?mb$H9EVxnkmk",
+  "received": "usuario2\tWCP@9rV?mb$H9EVxnkmk",
+  "expected_characters": 29,
+  "received_characters": 29,
+  "checks": [
+    {
+      "name": "WINDOWS_LATAM_LAYOUT",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_TEXT",
+      "passed": true
+    },
+    {
+      "name": "NO_ADDITIONAL_CHARACTERS",
+      "passed": true
+    },
+    {
+      "name": "KEYS_RELEASED",
+      "passed": true
+    },
+    {
+      "name": "NO_REPEATED_KEYDOWN",
+      "passed": true
+    },
+    {
+      "name": "RECEIVER_FOCUS_MAINTAINED",
+      "passed": true
+    }
+  ],
+  "checks_passed": 6,
+  "checks_failed": 0,
+  "observation_seconds": 3.006436700001359,
+  "finish_reason": "OBSERVATION_COMPLETE",
+  "pending_keycodes": [],
+  "pressed_keys_at_finish": [],
+  "repeated_keydown_events": 0,
+  "unmatched_releases": 0,
+  "events": [
+    {
+      "kind": "press",
+      "keycode": 85,
+      "keysym": "u",
+      "text": "u",
+      "repeated": false,
+      "elapsed_s": 5.192150800023228
+    },
+    {
+      "kind": "release",
+      "keycode": 85,
+      "keysym": "u",
+      "elapsed_s": 5.199545399984345
+    },
+    {
+      "kind": "press",
+      "keycode": 83,
+      "keysym": "s",
+      "text": "s",
+      "repeated": false,
+      "elapsed_s": 5.207689599948935
+    },
+    {
+      "kind": "release",
+      "keycode": 83,
+      "keysym": "s",
+      "elapsed_s": 5.21549169998616
+    },
+    {
+      "kind": "press",
+      "keycode": 85,
+      "keysym": "u",
+      "text": "u",
+      "repeated": false,
+      "elapsed_s": 5.2315676000434905
+    },
+    {
+      "kind": "release",
+      "keycode": 85,
+      "keysym": "u",
+      "elapsed_s": 5.239524599979632
+    },
+    {
+      "kind": "press",
+      "keycode": 65,
+      "keysym": "a",
+      "text": "a",
+      "repeated": false,
+      "elapsed_s": 5.24751389992889
+    },
+    {
+      "kind": "release",
+      "keycode": 65,
+      "keysym": "a",
+      "elapsed_s": 5.255617799935862
+    },
+    {
+      "kind": "press",
+      "keycode": 82,
+      "keysym": "r",
+      "text": "r",
+      "repeated": false,
+      "elapsed_s": 5.271676099975593
+    },
+    {
+      "kind": "release",
+      "keycode": 82,
+      "keysym": "r",
+      "elapsed_s": 5.279574399930425
+    },
+    {
+      "kind": "press",
+      "keycode": 73,
+      "keysym": "i",
+      "text": "i",
+      "repeated": false,
+      "elapsed_s": 5.287430600030348
+    },
+    {
+      "kind": "release",
+      "keycode": 73,
+      "keysym": "i",
+      "elapsed_s": 5.295590199995786
+    },
+    {
+      "kind": "press",
+      "keycode": 79,
+      "keysym": "o",
+      "text": "o",
+      "repeated": false,
+      "elapsed_s": 5.3115171999670565
+    },
+    {
+      "kind": "release",
+      "keycode": 79,
+      "keysym": "o",
+      "elapsed_s": 5.319475800031796
+    },
+    {
+      "kind": "press",
+      "keycode": 50,
+      "keysym": "2",
+      "text": "2",
+      "repeated": false,
+      "elapsed_s": 5.327462199958973
+    },
+    {
+      "kind": "release",
+      "keycode": 50,
+      "keysym": "2",
+      "elapsed_s": 5.3354313999880105
+    },
+    {
+      "kind": "press",
+      "keycode": 9,
+      "keysym": "Tab",
+      "text": "\t",
+      "repeated": false,
+      "elapsed_s": 5.351600499940105
+    },
+    {
+      "kind": "release",
+      "keycode": 9,
+      "keysym": "Tab",
+      "elapsed_s": 5.3594741999404505
+    },
+    {
+      "kind": "press",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.367650300031528
+    },
+    {
+      "kind": "press",
+      "keycode": 87,
+      "keysym": "W",
+      "text": "W",
+      "repeated": false,
+      "elapsed_s": 5.367894500028342
+    },
+    {
+      "kind": "release",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "elapsed_s": 5.375754600041546
+    },
+    {
+      "kind": "release",
+      "keycode": 87,
+      "keysym": "w",
+      "elapsed_s": 5.375916499993764
+    },
+    {
+      "kind": "press",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.391764199943282
+    },
+    {
+      "kind": "press",
+      "keycode": 67,
+      "keysym": "C",
+      "text": "C",
+      "repeated": false,
+      "elapsed_s": 5.392026599962264
+    },
+    {
+      "kind": "release",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "elapsed_s": 5.399619000032544
+    },
+    {
+      "kind": "release",
+      "keycode": 67,
+      "keysym": "c",
+      "elapsed_s": 5.399767900002189
+    },
+    {
+      "kind": "press",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.407641099998727
+    },
+    {
+      "kind": "press",
+      "keycode": 80,
+      "keysym": "P",
+      "text": "P",
+      "repeated": false,
+      "elapsed_s": 5.407847099937499
+    },
+    {
+      "kind": "release",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "elapsed_s": 5.41572950000409
+    },
+    {
+      "kind": "release",
+      "keycode": 80,
+      "keysym": "p",
+      "elapsed_s": 5.415885700029321
+    },
+    {
+      "kind": "press",
+      "keycode": 17,
+      "keysym": "Control_L",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.432148199994117
+    },
+    {
+      "kind": "press",
+      "keycode": 18,
+      "keysym": "Alt_R",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.432333100005053
+    },
+    {
+      "kind": "press",
+      "keycode": 81,
+      "keysym": "q",
+      "text": "@",
+      "repeated": false,
+      "elapsed_s": 5.432518500019796
+    },
+    {
+      "kind": "release",
+      "keycode": 17,
+      "keysym": "Control_L",
+      "elapsed_s": 5.439589099958539
+    },
+    {
+      "kind": "release",
+      "keycode": 18,
+      "keysym": "Alt_R",
+      "elapsed_s": 5.439737000036985
+    },
+    {
+      "kind": "release",
+      "keycode": 81,
+      "keysym": "q",
+      "elapsed_s": 5.439877399941906
+    },
+    {
+      "kind": "press",
+      "keycode": 57,
+      "keysym": "9",
+      "text": "9",
+      "repeated": false,
+      "elapsed_s": 5.447503500035964
+    },
+    {
+      "kind": "release",
+      "keycode": 57,
+      "keysym": "9",
+      "elapsed_s": 5.455523999989964
+    },
+    {
+      "kind": "press",
+      "keycode": 82,
+      "keysym": "r",
+      "text": "r",
+      "repeated": false,
+      "elapsed_s": 5.471605799975805
+    },
+    {
+      "kind": "release",
+      "keycode": 82,
+      "keysym": "r",
+      "elapsed_s": 5.479501600028016
+    },
+    {
+      "kind": "press",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.487578699947335
+    },
+    {
+      "kind": "press",
+      "keycode": 86,
+      "keysym": "V",
+      "text": "V",
+      "repeated": false,
+      "elapsed_s": 5.4877881000284106
+    },
+    {
+      "kind": "release",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "elapsed_s": 5.495613600010984
+    },
+    {
+      "kind": "release",
+      "keycode": 86,
+      "keysym": "v",
+      "elapsed_s": 5.495761499973014
+    },
+    {
+      "kind": "press",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.511568299960345
+    },
+    {
+      "kind": "press",
+      "keycode": 219,
+      "keysym": "question",
+      "text": "?",
+      "repeated": false,
+      "elapsed_s": 5.511751699959859
+    },
+    {
+      "kind": "release",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "elapsed_s": 5.51974669995252
+    },
+    {
+      "kind": "release",
+      "keycode": 219,
+      "keysym": "apostrophe",
+      "elapsed_s": 5.519895300036296
+    },
+    {
+      "kind": "press",
+      "keycode": 77,
+      "keysym": "m",
+      "text": "m",
+      "repeated": false,
+      "elapsed_s": 5.527421499951743
+    },
+    {
+      "kind": "release",
+      "keycode": 77,
+      "keysym": "m",
+      "elapsed_s": 5.535389399970882
+    },
+    {
+      "kind": "press",
+      "keycode": 66,
+      "keysym": "b",
+      "text": "b",
+      "repeated": false,
+      "elapsed_s": 5.5515641999663785
+    },
+    {
+      "kind": "release",
+      "keycode": 66,
+      "keysym": "b",
+      "elapsed_s": 5.559519800008275
+    },
+    {
+      "kind": "press",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.567652300000191
+    },
+    {
+      "kind": "press",
+      "keycode": 52,
+      "keysym": "dollar",
+      "text": "$",
+      "repeated": false,
+      "elapsed_s": 5.567832299973816
+    },
+    {
+      "kind": "release",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "elapsed_s": 5.57553969998844
+    },
+    {
+      "kind": "release",
+      "keycode": 52,
+      "keysym": "4",
+      "elapsed_s": 5.575667600031011
+    },
+    {
+      "kind": "press",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.591707699932158
+    },
+    {
+      "kind": "press",
+      "keycode": 72,
+      "keysym": "H",
+      "text": "H",
+      "repeated": false,
+      "elapsed_s": 5.591939299949445
+    },
+    {
+      "kind": "release",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "elapsed_s": 5.599562800023705
+    },
+    {
+      "kind": "release",
+      "keycode": 72,
+      "keysym": "h",
+      "elapsed_s": 5.599700500024483
+    },
+    {
+      "kind": "press",
+      "keycode": 57,
+      "keysym": "9",
+      "text": "9",
+      "repeated": false,
+      "elapsed_s": 5.6074222000315785
+    },
+    {
+      "kind": "release",
+      "keycode": 57,
+      "keysym": "9",
+      "elapsed_s": 5.615371400024742
+    },
+    {
+      "kind": "press",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.631724899983965
+    },
+    {
+      "kind": "press",
+      "keycode": 69,
+      "keysym": "E",
+      "text": "E",
+      "repeated": false,
+      "elapsed_s": 5.63194879994262
+    },
+    {
+      "kind": "release",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "elapsed_s": 5.640583600034006
+    },
+    {
+      "kind": "release",
+      "keycode": 69,
+      "keysym": "e",
+      "elapsed_s": 5.640801599947736
+    },
+    {
+      "kind": "press",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "text": "",
+      "repeated": false,
+      "elapsed_s": 5.648703499929979
+    },
+    {
+      "kind": "press",
+      "keycode": 86,
+      "keysym": "V",
+      "text": "V",
+      "repeated": false,
+      "elapsed_s": 5.648960200021975
+    },
+    {
+      "kind": "release",
+      "keycode": 16,
+      "keysym": "Shift_L",
+      "elapsed_s": 5.6566812000237405
+    },
+    {
+      "kind": "release",
+      "keycode": 86,
+      "keysym": "v",
+      "elapsed_s": 5.657059899996966
+    },
+    {
+      "kind": "press",
+      "keycode": 88,
+      "keysym": "x",
+      "text": "x",
+      "repeated": false,
+      "elapsed_s": 5.671736599993892
+    },
+    {
+      "kind": "release",
+      "keycode": 88,
+      "keysym": "x",
+      "elapsed_s": 5.679840600001626
+    },
+    {
+      "kind": "press",
+      "keycode": 78,
+      "keysym": "n",
+      "text": "n",
+      "repeated": false,
+      "elapsed_s": 5.687544099986553
+    },
+    {
+      "kind": "release",
+      "keycode": 78,
+      "keysym": "n",
+      "elapsed_s": 5.695521499961615
+    },
+    {
+      "kind": "press",
+      "keycode": 75,
+      "keysym": "k",
+      "text": "k",
+      "repeated": false,
+      "elapsed_s": 5.711597400018945
+    },
+    {
+      "kind": "release",
+      "keycode": 75,
+      "keysym": "k",
+      "elapsed_s": 5.719548900029622
+    },
+    {
+      "kind": "press",
+      "keycode": 77,
+      "keysym": "m",
+      "text": "m",
+      "repeated": false,
+      "elapsed_s": 5.727528300019912
+    },
+    {
+      "kind": "release",
+      "keycode": 77,
+      "keysym": "m",
+      "elapsed_s": 5.735478400019929
+    },
+    {
+      "kind": "press",
+      "keycode": 75,
+      "keysym": "k",
+      "text": "k",
+      "repeated": false,
+      "elapsed_s": 5.751738799968734
+    },
+    {
+      "kind": "release",
+      "keycode": 75,
+      "keysym": "k",
+      "elapsed_s": 5.759495300007984
+    }
+  ],
+  "evidence_basis": "Eventos de teclado recibidos en la ventana enfocada; estado Win32 al finalizar",
+  "source_attribution": "El observación directa inicia desde el encoder y no usa el teclado del PC durante la captura; no se identifica el dispositivo origen de cada evento",
+  "hardware_claim": "USB HID funcional con firmware definitivo; sin captura de paquetes USB",
+  "secrets_are_test_data": true,
+  "configuration_sha256": "78651e7afccc10bae24cfcfadbc45d11ad3efa5e1d247954d3e3ea2b6d9d3e06",
+  "serial_ports_opened": false,
+  "keystrokes_generated_by_receiver": false,
+  "test_data_source": "Valores ficticios registrados mediante observación directa"
+}

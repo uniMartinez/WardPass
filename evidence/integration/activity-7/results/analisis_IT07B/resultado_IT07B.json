@@ -1,0 +1,141 @@
+{
+  "id": "IT-07B",
+  "verdict": "APROBADO",
+  "capture": "logic-analyzer/IT_07B_respaldo_sin_cambios.sr",
+  "capture_sha256": "1723b6e0ebbb34d913ca8014021be9b749c0a2aaeeb0bbe71f76ac8e6777cc4c",
+  "sample_rate_hz": 8000000,
+  "samples": 173950976,
+  "duration_s": 21.743872,
+  "SPI": {
+    "mode": 0,
+    "bit_order": "MSB",
+    "commands": 600,
+    "command_counts": {
+      "0": 2,
+      "5": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "13": 291,
+      "16": 1,
+      "17": 256,
+      "18": 34,
+      "41": 2,
+      "51": 2,
+      "52": 1,
+      "55": 5,
+      "58": 1,
+      "59": 1
+    },
+    "embedded_CMD12": 34,
+    "read_blocks": 528,
+    "written_blocks": 0,
+    "clock_period_sample_counts_most_frequent": {
+      "8": 2274796,
+      "9": 1150,
+      "20": 2982,
+      "188": 218,
+      "191": 226,
+      "608": 144
+    },
+    "decoder_self_check": "PASS"
+  },
+  "checks": {
+    "all_SD_command_CRC7": true,
+    "all_SD_data_CRC16": true,
+    "no_SD_write_commands": true,
+    "no_SD_write_blocks": true,
+    "both_slots_identical_to_IT07A": true,
+    "slot_A_format_and_commit": true,
+    "slot_B_format_and_commit": true,
+    "generation_unchanged": true,
+    "current_backup_image_unchanged": true,
+    "current_wrapper_unchanged": true,
+    "both_full_EEPROM_images_match_backup": true,
+    "EEPROM_no_data_write": true,
+    "OLED_expected": true
+  },
+  "OLED_checks": {
+    "synchronizing": true,
+    "unchanged": true,
+    "verified": true,
+    "continue_notice": true
+  },
+  "slot_A": {
+    "metadata": {
+      "generation": 26,
+      "slot": "A",
+      "iterations": 370000,
+      "image_sha256": "3c443dd4e14596c95135b52552a9a5f36218733aaed376869ce2ac1372391897",
+      "wrapper_sha256": "2206430e7e80ac9576037b5c8585adcafc09bebfa1657c5ef8d5774603f9e1e3",
+      "header_sha256": "63086928604c2d6db6d66814332018d5ff8a4fd6e05e8ecfd39287801ba8c0ec",
+      "crc32_ok": true
+    },
+    "checks": {
+      "header_crc32": true,
+      "image_hash": true,
+      "wrapper_hash": true,
+      "reserved_zero": true,
+      "commit_magic": true,
+      "commit_generation": true,
+      "commit_inverse": true,
+      "commit_slot": true,
+      "commit_header_hash": true,
+      "commit_image_hash": true,
+      "commit_crc32": true,
+      "commit_reserved_zero": true
+    },
+    "all_checks": true
+  },
+  "slot_B": {
+    "metadata": {
+      "generation": 21,
+      "slot": "B",
+      "iterations": 370000,
+      "image_sha256": "067a3b62efd8df0c6911124b33ba9662b43749e45daa159fcfbbdac65f428675",
+      "wrapper_sha256": "2206430e7e80ac9576037b5c8585adcafc09bebfa1657c5ef8d5774603f9e1e3",
+      "header_sha256": "1acef4fbf60bd26ddb565b23b0c36504f51ab8d2adeb04a13c991919d4ea427f",
+      "crc32_ok": true
+    },
+    "checks": {
+      "header_crc32": true,
+      "image_hash": true,
+      "wrapper_hash": true,
+      "reserved_zero": true,
+      "commit_magic": true,
+      "commit_generation": true,
+      "commit_inverse": true,
+      "commit_slot": true,
+      "commit_header_hash": true,
+      "commit_image_hash": true,
+      "commit_crc32": true,
+      "commit_reserved_zero": true
+    },
+    "all_checks": true
+  },
+  "compared_slot_blocks": 512,
+  "account_count": 14,
+  "generation": 26,
+  "image_sha256": "3c443dd4e14596c95135b52552a9a5f36218733aaed376869ce2ac1372391897",
+  "reference_capture_sha256": "7756620b8338b65555845320192f0bb350d2225ce1de0d4457c2cf6107dc38fa",
+  "milestones": {
+    "EEPROM_primary_start": 2.37192875,
+    "EEPROM_primary_end": 8.303945,
+    "EEPROM_replica_start": 8.312120875,
+    "EEPROM_replica_end": 14.24413575,
+    "SD_read_start": 14.301405125,
+    "SD_read_end": 16.65862925,
+    "OLED_result_start": 16.710677,
+    "OLED_result_end": 16.722494
+  },
+  "direct_observations": {
+    "type": "observaciones directas",
+    "confirmation": "El comportamiento y el resultado coincidieron con lo esperado.",
+    "procedure": "Sin modificar cuentas, sincronizacion explicita y resultado MICROSD SIN CAMBIOS / RESPALDO VERIFICADO."
+  },
+  "limitations": [
+    "El analisis externo no verifica el HMAC del manifiesto ni extrae claves.",
+    "No se incluye corte de alimentacion ni restauracion de cuentas.",
+    "La ausencia de escritura se refiere al trafico SPI de la captura completa del procedimiento, no a operaciones fuera de ella."
+  ]
+}

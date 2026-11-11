@@ -1,0 +1,20 @@
+{
+  "build_exit": 0,
+  "hardware_accessed": false,
+  "tests_started": true,
+  "test_exit": 0,
+  "cases": 24,
+  "failures": 0,
+  "inputs_unchanged": true,
+  "artifacts": {
+    "build.log": "9792c9a0f60f6e54af0b9cf158a806535c1d86051dee656c9d466f8057fa7ad4",
+    "compile.cmd": "88e03716f1eeec64a89a2d9dc54e1520d61403a8f604bf56ddaffd59a016f5ad",
+    "compile.rsp": "1627e4d1d4c682ef46fcad017654f98df72c5b7336ecf0908377cd7fc4814dc6",
+    "hid_transport_tests.exe": "678349735ad01c4b8a4c63d5d26df882bdbf74d236d0eebaa6aa7c524e65c757",
+    "hid_transport_tests.obj": "ad6e421479abf8c3d01bcbf072e4bc4174978476717d63384b3caeea9d20e508",
+    "inputs-before.json": "52b53111b73195ba9e53caab50edf6c6af25a27df7c227cf522918a37c9cbdb7",
+    "keyboard_map.obj": "27cef8cdb8a1dd11f1c2a84620fc9c5d1d1a79bd40ed8654d04d5ef7ac0b6286",
+    "tests.log": "4ac543579a5f590f1a2ebffce047aeec434dce2f707db56fe7a08d4cf50a0e0e",
+    "usb_composite.obj": "c813018e46003df9ff860e91e8219ad5d3ddc4462225140118bcb4e102e1d94b"
+  }
+}

@@ -1,0 +1,533 @@
+{
+  "caso": "IT-05E",
+  "cuenta": "PRUEBA2",
+  "esperado": "usuario2WCP@9rV?mb$H9EVxnkmk",
+  "recibido": "usuario2WCP@9rV?mb$H9EVxnkmk",
+  "duracion_s": 14.969286700012162,
+  "motivo_fin": "VENTANA_COMPLETA",
+  "layout_final": "0000080A",
+  "comprobaciones": {
+    "ventana_completada": true,
+    "texto_exacto": true,
+    "teclado_latinoamericano": true,
+    "teclas_liberadas": true,
+    "sin_repeticion_de_tecla_retenida": true,
+    "eventos_correspondientes_al_caso": true
+  },
+  "resultado_receptor": "PASS",
+  "eventos": [
+    {
+      "tipo": "pulsacion",
+      "codigo": 85,
+      "simbolo": "u",
+      "texto": "u",
+      "segundos": 6.447059700032696
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 85,
+      "simbolo": "u",
+      "segundos": 6.462757800007239
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 83,
+      "simbolo": "s",
+      "texto": "s",
+      "segundos": 6.470681700040586
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 83,
+      "simbolo": "s",
+      "segundos": 6.478676500031725
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 85,
+      "simbolo": "u",
+      "texto": "u",
+      "segundos": 6.4866318999556825
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 85,
+      "simbolo": "u",
+      "segundos": 6.502751599997282
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 65,
+      "simbolo": "a",
+      "texto": "a",
+      "segundos": 6.510661600041203
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 65,
+      "simbolo": "a",
+      "segundos": 6.518776800017804
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 82,
+      "simbolo": "r",
+      "texto": "r",
+      "segundos": 6.526662199990824
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 82,
+      "simbolo": "r",
+      "segundos": 6.542807799996808
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 73,
+      "simbolo": "i",
+      "texto": "i",
+      "segundos": 6.550850100000389
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 73,
+      "simbolo": "i",
+      "segundos": 6.558853500057012
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 79,
+      "simbolo": "o",
+      "texto": "o",
+      "segundos": 6.5667576000560075
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 79,
+      "simbolo": "o",
+      "segundos": 6.582741699996404
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 50,
+      "simbolo": "2",
+      "texto": "2",
+      "segundos": 6.590683900052682
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 50,
+      "simbolo": "2",
+      "segundos": 6.598623499972746
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "texto": "",
+      "segundos": 8.5508898999542
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 87,
+      "simbolo": "W",
+      "texto": "W",
+      "segundos": 8.551124699995853
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "segundos": 8.559028699994087
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 87,
+      "simbolo": "w",
+      "segundos": 8.559164499980398
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "texto": "",
+      "segundos": 8.566889100009575
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 67,
+      "simbolo": "C",
+      "texto": "C",
+      "segundos": 8.56707810005173
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "segundos": 8.58289269998204
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 67,
+      "simbolo": "c",
+      "segundos": 8.5830496000126
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "texto": "",
+      "segundos": 8.590691499994136
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 80,
+      "simbolo": "P",
+      "texto": "P",
+      "segundos": 8.590908600017428
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "segundos": 8.598786700051278
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 80,
+      "simbolo": "p",
+      "segundos": 8.598991099977866
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 17,
+      "simbolo": "Control_L",
+      "texto": "",
+      "segundos": 8.60695280006621
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 18,
+      "simbolo": "Alt_R",
+      "texto": "",
+      "segundos": 8.607082800008357
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 81,
+      "simbolo": "q",
+      "texto": "@",
+      "segundos": 8.60726620000787
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 17,
+      "simbolo": "Control_L",
+      "segundos": 8.622892600018531
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 18,
+      "simbolo": "Alt_R",
+      "segundos": 8.623208499979228
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 81,
+      "simbolo": "q",
+      "segundos": 8.623469399986789
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 57,
+      "simbolo": "9",
+      "texto": "9",
+      "segundos": 8.630704100010917
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 57,
+      "simbolo": "9",
+      "segundos": 8.63870340003632
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 82,
+      "simbolo": "r",
+      "texto": "r",
+      "segundos": 8.646602499997243
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 82,
+      "simbolo": "r",
+      "segundos": 8.662740100058727
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "texto": "",
+      "segundos": 8.670792200020514
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 86,
+      "simbolo": "V",
+      "texto": "V",
+      "segundos": 8.67103099997621
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "segundos": 8.678866700036451
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 86,
+      "simbolo": "v",
+      "segundos": 8.678976400056854
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "texto": "",
+      "segundos": 8.686817500041798
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 219,
+      "simbolo": "question",
+      "texto": "?",
+      "segundos": 8.68701970006805
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "segundos": 8.702890099957585
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 219,
+      "simbolo": "apostrophe",
+      "segundos": 8.70300410001073
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 77,
+      "simbolo": "m",
+      "texto": "m",
+      "segundos": 8.710525800008327
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 77,
+      "simbolo": "m",
+      "segundos": 8.718705600011162
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 66,
+      "simbolo": "b",
+      "texto": "b",
+      "segundos": 8.726674700039439
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 66,
+      "simbolo": "b",
+      "segundos": 8.742699500056915
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "texto": "",
+      "segundos": 8.751318300026469
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 52,
+      "simbolo": "dollar",
+      "texto": "$",
+      "segundos": 8.751524099963717
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "segundos": 8.75896820006892
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 52,
+      "simbolo": "4",
+      "segundos": 8.75911049998831
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "texto": "",
+      "segundos": 8.766928300028667
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 72,
+      "simbolo": "H",
+      "texto": "H",
+      "segundos": 8.767117999959737
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "segundos": 8.782774199964479
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 72,
+      "simbolo": "h",
+      "segundos": 8.78288039995823
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 57,
+      "simbolo": "9",
+      "texto": "9",
+      "segundos": 8.790658200043254
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 57,
+      "simbolo": "9",
+      "segundos": 8.798659299965948
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "texto": "",
+      "segundos": 8.806872899993323
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 69,
+      "simbolo": "E",
+      "texto": "E",
+      "segundos": 8.807055699988268
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "segundos": 8.823164600064047
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 69,
+      "simbolo": "e",
+      "segundos": 8.823395799961872
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "texto": "",
+      "segundos": 8.83157260005828
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 86,
+      "simbolo": "V",
+      "texto": "V",
+      "segundos": 8.8319574999623
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 16,
+      "simbolo": "Shift_L",
+      "segundos": 8.839023999986239
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 86,
+      "simbolo": "v",
+      "segundos": 8.83917539997492
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 88,
+      "simbolo": "x",
+      "texto": "x",
+      "segundos": 8.84704420005437
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 88,
+      "simbolo": "x",
+      "segundos": 8.863017500028946
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 78,
+      "simbolo": "n",
+      "texto": "n",
+      "segundos": 8.871260700048879
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 78,
+      "simbolo": "n",
+      "segundos": 8.878825700026937
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 75,
+      "simbolo": "k",
+      "texto": "k",
+      "segundos": 8.886975300032645
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 75,
+      "simbolo": "k",
+      "segundos": 8.903019699966535
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 77,
+      "simbolo": "m",
+      "texto": "m",
+      "segundos": 8.910826100036502
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 77,
+      "simbolo": "m",
+      "segundos": 8.918746300041676
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 75,
+      "simbolo": "k",
+      "texto": "k",
+      "segundos": 8.927096400060691
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 75,
+      "simbolo": "k",
+      "segundos": 8.942985099973157
+    }
+  ],
+  "teclas_sistema_al_final": [],
+  "alcance": "Eventos recibidos en este cuadro durante la ventana de observación. La acción del prototipo se contrasta con la captura .sr y las observaciones directas. Este programa no identifica el dispositivo USB que originó cada evento.",
+  "archivos_programa_sha256": {
+    "receptor_it05.py": "a80d78167d094ed24a39fecada83a2deec24da086a74643533043093e6d3c764",
+    "comparacion_hid.py": "88d2b9bb560e585d55e9bcac29fc46c8523eeae0cde5dcaa8ded07276c693173"
+  }
+}

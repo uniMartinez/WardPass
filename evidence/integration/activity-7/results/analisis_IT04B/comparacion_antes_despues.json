@@ -1,0 +1,189 @@
+{
+  "before_capture_sha256": "2e99d8dafb4edbb540e4d96b3f71c9bcb1755087707f32f13ed49ba973812d52",
+  "after_capture_sha256": "e09b897e9d465b599bfe7b7bcacea902d18490ac2c5583f5845b3414ea297cb0",
+  "four_fields_complete_lines": {
+    "username": {
+      "before": {
+        "exact": true,
+        "x": 29,
+        "y": 9,
+        "inverted": true
+      },
+      "after": {
+        "exact": true,
+        "x": 29,
+        "y": 9,
+        "inverted": true
+      }
+    },
+    "password": {
+      "before": {
+        "exact": true,
+        "x": 14,
+        "y": 9,
+        "inverted": true
+      },
+      "after": {
+        "exact": true,
+        "x": 14,
+        "y": 9,
+        "inverted": true
+      }
+    },
+    "url": {
+      "before": {
+        "exact": true,
+        "x": 3,
+        "y": 9,
+        "inverted": true
+      },
+      "after": {
+        "exact": true,
+        "x": 3,
+        "y": 9,
+        "inverted": true
+      }
+    },
+    "note": {
+      "before": {
+        "exact": true,
+        "x": 3,
+        "y": 9,
+        "inverted": true
+      },
+      "after": {
+        "exact": true,
+        "x": 3,
+        "y": 9,
+        "inverted": true
+      }
+    }
+  },
+  "account_count_before": 14,
+  "account_count_after": 14,
+  "index_blocks_before": {
+    "0x50/0x0000": {
+      "generation": 24,
+      "account_count": 15,
+      "occupied_slots_mask": 32767,
+      "active_slots_mask": 4097,
+      "sha256": "bdb0f7fd4736d09b6666a726176ba3823959726f881e9a49f7b1b209f42dedbf"
+    },
+    "0x50/0x0200": {
+      "generation": 25,
+      "account_count": 14,
+      "occupied_slots_mask": 16383,
+      "active_slots_mask": 4097,
+      "sha256": "332b4aaa35137e7a38e48530ea8b2b6349aada766a94b3e10d3b2f28ab8e4953"
+    },
+    "0x51/0x0000": {
+      "generation": 24,
+      "account_count": 15,
+      "occupied_slots_mask": 32767,
+      "active_slots_mask": 4097,
+      "sha256": "bdb0f7fd4736d09b6666a726176ba3823959726f881e9a49f7b1b209f42dedbf"
+    },
+    "0x51/0x0200": {
+      "generation": 25,
+      "account_count": 14,
+      "occupied_slots_mask": 16383,
+      "active_slots_mask": 4097,
+      "sha256": "332b4aaa35137e7a38e48530ea8b2b6349aada766a94b3e10d3b2f28ab8e4953"
+    }
+  },
+  "index_blocks_after": {
+    "0x50/0x0000": {
+      "generation": 24,
+      "account_count": 15,
+      "occupied_slots_mask": 32767,
+      "active_slots_mask": 4097,
+      "sha256": "bdb0f7fd4736d09b6666a726176ba3823959726f881e9a49f7b1b209f42dedbf"
+    },
+    "0x50/0x0200": {
+      "generation": 25,
+      "account_count": 14,
+      "occupied_slots_mask": 16383,
+      "active_slots_mask": 4097,
+      "sha256": "332b4aaa35137e7a38e48530ea8b2b6349aada766a94b3e10d3b2f28ab8e4953"
+    },
+    "0x51/0x0000": {
+      "generation": 24,
+      "account_count": 15,
+      "occupied_slots_mask": 32767,
+      "active_slots_mask": 4097,
+      "sha256": "bdb0f7fd4736d09b6666a726176ba3823959726f881e9a49f7b1b209f42dedbf"
+    },
+    "0x51/0x0200": {
+      "generation": 25,
+      "account_count": 14,
+      "occupied_slots_mask": 16383,
+      "active_slots_mask": 4097,
+      "sha256": "332b4aaa35137e7a38e48530ea8b2b6349aada766a94b3e10d3b2f28ab8e4953"
+    }
+  },
+  "all_four_index_blocks_identical": true,
+  "primary_record_hashes_before": {
+    "0x0600": "1133f905e6424ccbcf9b459638c3ecb174ba61d71d9b3ae6b0ea2970c9f04d7a",
+    "0x0800": "1a73ebcefc468bb3c134f6d9d6a1f49706a107d5a67094e022de31375ec1b8b9",
+    "0x0C00": "d3d82bfd4b9e1cec425dd4e7a9b4c4e7acd5935ffef87aa6f026ff95d087a4ff",
+    "0x1000": "e01cc5b8e17989ec97d12f359f0ff6ec0f134129f48625cf9a05562181245f32",
+    "0x1400": "a7b98c4c494076b917eb5e5cb7c4c568deb8737207b2aea3c0258b16cd889ce2",
+    "0x1800": "da5d215d503b34a4c8f66bb540f0a943fc16036b212e268674187de3d902cf83",
+    "0x1C00": "559723d4438ded65b20526780c6980b633d02d92611a7622a0a3962ab301e50b",
+    "0x2000": "e9670532a96b5dac60ab8dd5f45be1fae1f21ba44d0186d24106e2197abbebb3",
+    "0x2400": "0a069849a46c332b09d4dd8ca893f50e66248c8961e918cfb4dc87340759d95e",
+    "0x2800": "62827c9d9fdb52c2857af4e8227ba6fa021dce27e39151a751ec596504ac0899",
+    "0x2C00": "6d07d27c686a5354b42dafe6a981703a06c7509eff7483389c52a18c63d32434",
+    "0x3000": "e50a1da3778a25b7b4a6105970321e763816baed360b0e2d4e59a95bf0e12e9a",
+    "0x3600": "327d3e4363aa84c439d6769525a0850a39d267e325989e12a21befbde291921d",
+    "0x3800": "250336a8837917178d675778f2370bd78e23db3d195efa5389cd79b8cce3aec4"
+  },
+  "primary_record_hashes_after": {
+    "0x0600": "1133f905e6424ccbcf9b459638c3ecb174ba61d71d9b3ae6b0ea2970c9f04d7a",
+    "0x0800": "1a73ebcefc468bb3c134f6d9d6a1f49706a107d5a67094e022de31375ec1b8b9",
+    "0x0C00": "d3d82bfd4b9e1cec425dd4e7a9b4c4e7acd5935ffef87aa6f026ff95d087a4ff",
+    "0x1000": "e01cc5b8e17989ec97d12f359f0ff6ec0f134129f48625cf9a05562181245f32",
+    "0x1400": "a7b98c4c494076b917eb5e5cb7c4c568deb8737207b2aea3c0258b16cd889ce2",
+    "0x1800": "da5d215d503b34a4c8f66bb540f0a943fc16036b212e268674187de3d902cf83",
+    "0x1C00": "559723d4438ded65b20526780c6980b633d02d92611a7622a0a3962ab301e50b",
+    "0x2000": "e9670532a96b5dac60ab8dd5f45be1fae1f21ba44d0186d24106e2197abbebb3",
+    "0x2400": "0a069849a46c332b09d4dd8ca893f50e66248c8961e918cfb4dc87340759d95e",
+    "0x2800": "62827c9d9fdb52c2857af4e8227ba6fa021dce27e39151a751ec596504ac0899",
+    "0x2C00": "6d07d27c686a5354b42dafe6a981703a06c7509eff7483389c52a18c63d32434",
+    "0x3000": "e50a1da3778a25b7b4a6105970321e763816baed360b0e2d4e59a95bf0e12e9a",
+    "0x3600": "327d3e4363aa84c439d6769525a0850a39d267e325989e12a21befbde291921d",
+    "0x3800": "250336a8837917178d675778f2370bd78e23db3d195efa5389cd79b8cce3aec4"
+  },
+  "all_fourteen_primary_records_identical": true,
+  "record_read_counts_after": {
+    "0x0600": 3,
+    "0x0800": 2,
+    "0x0C00": 2,
+    "0x1000": 2,
+    "0x1400": 2,
+    "0x1800": 2,
+    "0x1C00": 2,
+    "0x2000": 2,
+    "0x2400": 2,
+    "0x2800": 2,
+    "0x2C00": 2,
+    "0x3000": 2,
+    "0x3600": 3,
+    "0x3800": 2
+  },
+  "index_generation_before_and_after": 25,
+  "normal_record_address": "0x3600",
+  "normal_record_sha256": "327d3e4363aa84c439d6769525a0850a39d267e325989e12a21befbde291921d",
+  "after_startup_locked": true,
+  "after_startup_master_requested": true,
+  "diagnosis_after": {
+    "EEPROM_primary": "OK",
+    "EEPROM_backup": "OK",
+    "replica": "sincronizada",
+    "CTA": 14,
+    "G": 64,
+    "P": 0
+  },
+  "eeprom_data_bytes_written_before": 0,
+  "eeprom_data_bytes_written_after": 0
+}

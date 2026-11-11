@@ -1,0 +1,42 @@
+{
+  "id": "IT-03D",
+  "scenario": "Creación y consulta de cuenta rápida",
+  "verdict": "APROBADO",
+  "capture_sha256": "2259cbeb9cace220d4b79c12440f884aeee0dc7e0c6cba39cb35a3086ec261cb",
+  "test_data": {
+    "account": "RAPIDA 04/11/26-02",
+    "username": "usuario rapido",
+    "password": "9jFf=_2s$o:3p9hK=JH-",
+    "all_credentials_fictitious": true,
+    "account_count_before": 14,
+    "account_count": 15,
+    "record_address_hex": "0x3C00",
+    "record_sha256": "148814ad9cd1805dd82b726142c9ec72bb415dee984730666aa21adb7fc6852c",
+    "source_capture_sha256": "2259cbeb9cace220d4b79c12440f884aeee0dc7e0c6cba39cb35a3086ec261cb",
+    "source_result": "results/analisis_IT03D/resultado_IT03D.json"
+  },
+  "direct_observations": {
+    "descripcion_nombre": "la fecha de hoy con -02 al final",
+    "usuario_comunicado": "usuario rápido",
+    "contrasena_ficticia": "9jFf=_2s$o:3p9hK=JH-",
+    "cuentas_antes_de_la_captura": 14,
+    "cuentas_despues": 15,
+    "contexto": "Una cuenta adicional se creó antes de iniciar PulseView; la cuenta 15 corresponde a esta captura."
+  },
+  "digital_checks": {
+    "name_matches_RTC_and_suffix_02": true,
+    "username_complete_line_exact": true,
+    "password_complete_line_exact": true,
+    "password_length_20_and_composition": true,
+    "four_readbacks_match": true,
+    "replicas_identical_for_new_blocks": true,
+    "new_index_count_15": true,
+    "counter_15_exact_pixels": true
+  },
+  "username_transcription": {
+    "communicated": "usuario rápido",
+    "captured_literal": "usuario rapido",
+    "note": "Se conservan por separado el texto comunicado y el literal reconstruido."
+  },
+  "excluded_execution": "La cuenta creada antes de iniciar PulseView no se presenta como ejecución capturada."
+}

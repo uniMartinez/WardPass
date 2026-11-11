@@ -1,0 +1,25 @@
+Resultados de software Tarea 6.1
+
+Grupo o banco | Casos | Resultado
+P44-01 | 6 | PASS
+P44-02 | 4 | PASS
+P44-06 | 15 | PASS
+P44-05 | 4 | PASS
+P44-04 | 12 | PASS
+P44-07 | 1 | PASS
+P44-03 | 6 | PASS
+P44-08 | 10 | PASS
+retry_lockout | 74 | PASS
+session_led | 30 | PASS
+account_edit | 30 | PASS
+account_view | 24 | PASS
+backup_reminder | 51 | PASS
+audit | 49 | PASS
+quick_account | 18 | PASS
+hid_account_flow | 14 | PASS
+hid_transport | 24 | PASS
+
+Comprobaciones del banco nativo: 1029
+Resultado conjunto: PASS_SOFTWARE
+Hardware evaluado: NO
+Los casos se cuentan por banco; no representan requisitos distintos ni cobertura de lineas.

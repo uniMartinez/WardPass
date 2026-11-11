@@ -1,0 +1,26 @@
+{
+  "id": "IT-02",
+  "state": "COMPLETED",
+  "verdict": "APROBADO",
+  "subcases": [
+    {
+      "id": "IT-02A",
+      "verdict": "APROBADO",
+      "capture_sha256": "a5661cac579068300e93751215d2b9c91035727cb06cb31e2af737560cfa22b4",
+      "result_file": "results/analisis_IT02A/resultado_IT02A.json"
+    },
+    {
+      "id": "IT-02B",
+      "verdict": "APROBADO",
+      "capture_sha256": "5935ce4bb5fde641401b0903b0eaa50474e6c2f8a6095d2bae55acdd6fcf527f",
+      "result_file": "results/analisis_IT02B/resultado_IT02B.json"
+    },
+    {
+      "id": "IT-02C",
+      "verdict": "APROBADO",
+      "capture_sha256": "bf3ad70d5a0360679763a729dd5946854a461ffcb6458d67fd5e7ef111a9df3d",
+      "result_file": "results/analisis_IT02C/resultado_IT02C.json"
+    }
+  ],
+  "scope": "Cancelación, contraseña incorrecta y huella no registrada; no incluye ensayos de umbrales de penalización"
+}

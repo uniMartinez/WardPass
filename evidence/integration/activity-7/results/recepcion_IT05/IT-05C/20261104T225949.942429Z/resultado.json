@@ -1,0 +1,130 @@
+{
+  "caso": "IT-05C",
+  "cuenta": "PRUEBA2",
+  "esperado": "usuario2",
+  "recibido": "usuario2",
+  "duracion_s": 11.539316000067629,
+  "motivo_fin": "VENTANA_COMPLETA",
+  "layout_final": "0000080A",
+  "comprobaciones": {
+    "ventana_completada": true,
+    "texto_exacto": true,
+    "teclado_latinoamericano": true,
+    "teclas_liberadas": true,
+    "sin_repeticion_de_tecla_retenida": true,
+    "eventos_correspondientes_al_caso": true
+  },
+  "resultado_receptor": "PASS",
+  "eventos": [
+    {
+      "tipo": "pulsacion",
+      "codigo": 85,
+      "simbolo": "u",
+      "texto": "u",
+      "segundos": 5.375135500100441
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 85,
+      "simbolo": "u",
+      "segundos": 5.382546900073066
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 83,
+      "simbolo": "s",
+      "texto": "s",
+      "segundos": 5.390556500060484
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 83,
+      "simbolo": "s",
+      "segundos": 5.4065560000017285
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 85,
+      "simbolo": "u",
+      "texto": "u",
+      "segundos": 5.41452820005361
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 85,
+      "simbolo": "u",
+      "segundos": 5.42264610005077
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 65,
+      "simbolo": "a",
+      "texto": "a",
+      "segundos": 5.4305025000358
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 65,
+      "simbolo": "a",
+      "segundos": 5.446783900028095
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 82,
+      "simbolo": "r",
+      "texto": "r",
+      "segundos": 5.454548400011845
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 82,
+      "simbolo": "r",
+      "segundos": 5.462496499996632
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 73,
+      "simbolo": "i",
+      "texto": "i",
+      "segundos": 5.470567899988964
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 73,
+      "simbolo": "i",
+      "segundos": 5.486605999991298
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 79,
+      "simbolo": "o",
+      "texto": "o",
+      "segundos": 5.494584200088866
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 79,
+      "simbolo": "o",
+      "segundos": 5.5026394000742584
+    },
+    {
+      "tipo": "pulsacion",
+      "codigo": 50,
+      "simbolo": "2",
+      "texto": "2",
+      "segundos": 5.510532299987972
+    },
+    {
+      "tipo": "liberacion",
+      "codigo": 50,
+      "simbolo": "2",
+      "segundos": 5.526559100020677
+    }
+  ],
+  "teclas_sistema_al_final": [],
+  "alcance": "Eventos recibidos en este cuadro durante la ventana de observación. La acción del prototipo se contrasta con la captura .sr y las observaciones directas. Este programa no identifica el dispositivo USB que originó cada evento.",
+  "archivos_programa_sha256": {
+    "receptor_it05.py": "a80d78167d094ed24a39fecada83a2deec24da086a74643533043093e6d3c764",
+    "comparacion_hid.py": "88d2b9bb560e585d55e9bcac29fc46c8523eeae0cde5dcaa8ded07276c693173"
+  }
+}

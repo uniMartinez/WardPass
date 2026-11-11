@@ -1,0 +1,5338 @@
+TAREA 4.4 | PRUEBAS DE SOFTWARE | EJECUCION HOST WINDOWS
+Fuentes C++ del proyecto + PSA Crypto real del SDK instalado.
+NVS/EEPROM/bloques y reloj de autenticacion: adaptadores en memoria.
+Esta ejecucion no aprueba mediciones o interfaces fisicas.
+
+
+P44-01 | CASO 1 | PBKDF2 HMAC SHA256 coincide con vector conocido
+
+  CHECK 0001 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0002 | crypto().pbkdf2_sha256( reinterpret_cast<const std::uint8_t*>("password"), 8, reinterpret_cast<const std::uint8_t*>("salt"), 4, 1, output.data(), output.size())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:184
+
+  CHECK 0003 | output.data()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:185
+CASO_RESULTADO=PASS
+
+P44-01 | CASO 2 | HKDF SHA256 coincide con RFC 5869 caso 1
+
+  CHECK 0004 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0005 | crypto().hkdf_sha256(ikm.data(), ikm.size(), salt.data(), salt.size(), info.data(), info.size(), output.data(), output.size())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:214
+
+  CHECK 0006 | output.data()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:215
+CASO_RESULTADO=PASS
+
+P44-02 | CASO 3 | AES GCM rechaza una etiqueta alterada
+
+  CHECK 0007 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0008 | crypto().aes256_gcm_encrypt(key.data(), nonce.data(), aad.data(), aad.size(), plaintext.data(), plaintext.size(), sealed.data(), sealed.size(), sealed_size)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:235
+
+  CHECK 0009 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0010 | crypto().aes256_gcm_decrypt(key.data(), nonce.data(), aad.data(), aad.size(), sealed.data(), sealed_size, opened.data(), opened.size(), opened_size)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:248
+CASO_RESULTADO=PASS
+
+P44-02 | CASO 4 | AES GCM recupera el texto y rechaza ciphertext y AAD alterados
+
+  CHECK 0011 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0012 | crypto().aes256_gcm_encrypt(key.data(), nonce.data(), aad.data(), aad.size(), plaintext.data(), plaintext.size(), sealed.data(), sealed.size(), sealed_size)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:271
+
+  CHECK 0013 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0014 | crypto().aes256_gcm_decrypt(key.data(), nonce.data(), aad.data(), aad.size(), sealed.data(), sealed_size, opened.data(), opened.size(), opened_size)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:284
+
+  CHECK 0015 | opened_size
+  Esperado: 7
+  Obtenido: 7
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:285
+
+  CHECK 0016 | opened.data()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:286
+
+  CHECK 0017 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0018 | crypto().aes256_gcm_decrypt(key.data(), nonce.data(), aad.data(), aad.size(), sealed.data(), sealed_size, opened.data(), opened.size(), opened_size)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:298
+
+  CHECK 0019 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0020 | crypto().aes256_gcm_decrypt(key.data(), nonce.data(), altered_aad.data(), altered_aad.size(), sealed.data(), sealed_size, opened.data(), opened.size(), opened_size)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:312
+CASO_RESULTADO=PASS
+
+P44-02 | CASO 5 | comparacion constante y borrado seguro manejan datos sensibles
+
+  CHECK 0021 | vault::crypto::CryptoService::constant_time_equal( left.data(), right.data(), left.size())
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:320
+
+  CHECK 0022 | vault::crypto::CryptoService::constant_time_equal( left.data(), right.data(), left.size())
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:323
+
+  CHECK 0023 | value
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:327
+
+  CHECK 0024 | value
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:327
+
+  CHECK 0025 | value
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:327
+
+  CHECK 0026 | value
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:327
+
+  CHECK 0027 | value
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:327
+
+  CHECK 0028 | value
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:327
+
+  CHECK 0029 | value
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:327
+
+  CHECK 0030 | value
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:327
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 6 | generador respeta limites y categorias
+
+  CHECK 0031 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0032 | generator.generate(length, password.data(), password.size())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:337
+
+  CHECK 0033 | std::strlen(password.data())
+  Esperado: 16
+  Obtenido: 16
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:338
+
+  CHECK 0034 | std::any_of(password.begin(), password.begin() + length, [](char value) { return std::islower(static_cast<unsigned char>(value)); })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:340
+
+  CHECK 0035 | std::any_of(password.begin(), password.begin() + length, [](char value) { return std::isupper(static_cast<unsigned char>(value)); })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:342
+
+  CHECK 0036 | std::any_of(password.begin(), password.begin() + length, [](char value) { return std::isdigit(static_cast<unsigned char>(value)); })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:344
+
+  CHECK 0037 | std::any_of(password.begin(), password.begin() + length, [](char value) { return std::strchr("!#$%&()*+-./:=?@_", value) != nullptr; })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:346
+
+  CHECK 0038 | generator.generate(length, password.data(), password.size())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:337
+
+  CHECK 0039 | std::strlen(password.data())
+  Esperado: 64
+  Obtenido: 64
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:338
+
+  CHECK 0040 | std::any_of(password.begin(), password.begin() + length, [](char value) { return std::islower(static_cast<unsigned char>(value)); })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:340
+
+  CHECK 0041 | std::any_of(password.begin(), password.begin() + length, [](char value) { return std::isupper(static_cast<unsigned char>(value)); })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:342
+
+  CHECK 0042 | std::any_of(password.begin(), password.begin() + length, [](char value) { return std::isdigit(static_cast<unsigned char>(value)); })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:344
+
+  CHECK 0043 | std::any_of(password.begin(), password.begin() + length, [](char value) { return std::strchr("!#$%&()*+-./:=?@_", value) != nullptr; })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:346
+
+  CHECK 0044 | generator.generate(15, password.data(), password.size())
+  Esperado: 258
+  Obtenido: 258
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:349
+
+  CHECK 0045 | generator.generate(65, password.data(), password.size())
+  Esperado: 258
+  Obtenido: 258
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:351
+
+  CHECK 0046 | generator.generate(16, password.data(), 16)
+  Esperado: 258
+  Obtenido: 258
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:353
+
+  CHECK 0047 | generator.generate(16, nullptr, password.size())
+  Esperado: 258
+  Obtenido: 258
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:355
+CASO_RESULTADO=PASS
+
+P44-05 | CASO 7 | paquete FPM10A codifica longitud y checksum
+
+  CHECK 0048 | vault::fingerprint::protocol::build_command( 0x13, parameters.data(), parameters.size(), packet.data(), packet.size(), packet_size)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:370
+
+  CHECK 0049 | packet_size
+  Esperado: 15
+  Obtenido: 15
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:375
+
+  CHECK 0050 | packet.data()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:376
+
+  CHECK 0051 | vault::fingerprint::protocol::build_command( 0x13, parameters.data(), 17, packet.data(), packet.size(), packet_size)
+  Esperado: 258
+  Obtenido: 258
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:379
+CASO_RESULTADO=PASS
+
+P44-05 | CASO 8 | FPM10A rechaza encabezado longitud y checksum invalidos
+
+  CHECK 0052 | vault::fingerprint::protocol::validate_ack_header( header.data(), 8, response_size)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:390
+
+  CHECK 0053 | response_size
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:391
+
+  CHECK 0054 | vault::fingerprint::protocol::validate_ack_checksum( header.data(), response.data(), response.size(), checksum.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:396
+
+  CHECK 0055 | vault::fingerprint::protocol::validate_ack_checksum( header.data(), response.data(), response.size(), invalid_checksum.data())
+  Esperado: 265
+  Obtenido: 265
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:401
+
+  CHECK 0056 | vault::fingerprint::protocol::validate_ack_header( header.data(), 8, response_size)
+  Esperado: 264
+  Obtenido: 264
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:405
+
+  CHECK 0057 | vault::fingerprint::protocol::validate_ack_header( header.data(), 8, response_size)
+  Esperado: 260
+  Obtenido: 260
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:410
+CASO_RESULTADO=PASS
+
+P44-05 | CASO 9 | FPM10A construye y valida paquetes DATA y END_DATA
+
+  CHECK 0058 | build_data_packet(kDataPacket, payload.data(), payload.size(), packet.data(), packet.size(), packet_size)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:425
+
+  CHECK 0059 | packet_size
+  Esperado: 15
+  Obtenido: 15
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:430
+
+  CHECK 0060 | packet.data()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:431
+
+  CHECK 0061 | validate_data_header(packet.data(), kMaximumDataPayload, decoded_size, is_end)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:439
+
+  CHECK 0062 | decoded_size
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:440
+
+  CHECK 0063 | is_end
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:441
+
+  CHECK 0064 | validate_data_checksum(packet.data(), packet.data() + 9, decoded_size, packet.data() + 9 + decoded_size)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:446
+
+  CHECK 0065 | build_data_packet(kEndDataPacket, payload.data(), payload.size(), packet.data(), packet.size(), packet_size)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:454
+
+  CHECK 0066 | validate_data_header(packet.data(), kMaximumDataPayload, decoded_size, is_end)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:459
+
+  CHECK 0067 | is_end
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:460
+
+  CHECK 0068 | validate_data_header(invalid_header.data(), kMaximumDataPayload, decoded_size, is_end)
+  Esperado: 264
+  Obtenido: 264
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:468
+
+  CHECK 0069 | validate_data_header(invalid_header.data(), kMaximumDataPayload, decoded_size, is_end)
+  Esperado: 264
+  Obtenido: 264
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:475
+
+  CHECK 0070 | validate_data_header(invalid_header.data(), kMaximumDataPayload, decoded_size, is_end)
+  Esperado: 260
+  Obtenido: 260
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:483
+
+  CHECK 0071 | validate_data_checksum(packet.data(), packet.data() + 9, payload.size(), packet.data() + 9 + payload.size())
+  Esperado: 265
+  Obtenido: 265
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:489
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 10 | geometria EEPROM respeta limites y paginas de 128 bytes
+
+  CHECK 0072 | range_valid(0, 65'536)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:496
+
+  CHECK 0073 | range_valid(65'535, 1)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:497
+
+  CHECK 0074 | range_valid(65'536, 0)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:498
+
+  CHECK 0075 | range_valid(65'536, 1)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:499
+
+  CHECK 0076 | range_valid(65'535, 2)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:500
+
+  CHECK 0077 | page_chunk_size(0, 200)
+  Esperado: 128
+  Obtenido: 128
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:501
+
+  CHECK 0078 | page_chunk_size(127, 200)
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:502
+
+  CHECK 0079 | page_chunk_size(64, 64)
+  Esperado: 64
+  Obtenido: 64
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:503
+CASO_RESULTADO=PASS
+
+P44-07 | CASO 11 | mapas HID distinguen US y espanol latinoamericano
+
+  CHECK 0080 | us_at.valid
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:511
+
+  CHECK 0081 | latam_at.valid
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:512
+
+  CHECK 0082 | latam_at.modifier
+  Esperado: distinto de 2
+  Obtenido: 64
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:513
+
+  CHECK 0083 | latam_at.keycode
+  Esperado: distinto de 31
+  Obtenido: 20
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:514
+
+  CHECK 0084 | vault::usb::text_supported( vault::usb::KeyboardLayout::UnitedStates, "Cuenta1!")
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:516
+
+  CHECK 0085 | vault::usb::text_supported( vault::usb::KeyboardLayout::LatinAmericanSpanish, "Cuenta1!")
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:518
+
+  CHECK 0086 | vault::usb::text_supported( vault::usb::KeyboardLayout::UnitedStates, "/xC3/xB1")
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:520
+
+  CHECK 0087 | vault::usb::text_supported( vault::usb::KeyboardLayout::UnitedStates, nullptr)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:522
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 12 | puntos de fallo se consumen en el impacto configurado
+
+  CHECK 0088 | vault::testing::should_fail(FaultPoint::BeforeEepromPageWrite)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:530
+
+  CHECK 0089 | vault::testing::should_fail(FaultPoint::BeforeEepromPageWrite)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:531
+
+  CHECK 0090 | vault::testing::should_fail(FaultPoint::BeforeEepromPageWrite)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:532
+CASO_RESULTADO=PASS
+
+P44-03 | CASO 13 | autenticacion exige dos coincidencias dentro de la ventana
+
+  CHECK 0091 | nvs_erase_all(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:36
+
+  CHECK 0092 | nvs_commit(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:37
+
+  CHECK 0093 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0094 | auth.initialize()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:541
+
+  CHECK 0095 | auth.create_master_password(password, sizeof(password) - 1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:543
+
+  CHECK 0096 | auth.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:544
+
+  CHECK 0097 | auth.submit_fingerprint_match(true)
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:545
+
+  CHECK 0098 | auth.submit_fingerprint_match(true)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:546
+
+  CHECK 0099 | static_cast<int>(auth.state())
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:548
+
+  CHECK 0100 | auth.copy_vault_key(vault_key.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:550
+
+  CHECK 0101 | auth.copy_vault_key(vault_key.data())
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:552
+CASO_RESULTADO=PASS
+
+P44-03 | CASO 14 | autenticacion exige el mismo template id
+
+  CHECK 0102 | nvs_erase_all(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:36
+
+  CHECK 0103 | nvs_commit(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:37
+
+  CHECK 0104 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0105 | auth.initialize()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:560
+
+  CHECK 0106 | auth.create_master_password(password, sizeof(password) - 1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:564
+
+  CHECK 0107 | auth.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:574
+
+  CHECK 0108 | auth.submit_fingerprint_match(true, primary_id.data())
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:577
+
+  CHECK 0109 | auth.submit_fingerprint_match(true, backup_id.data())
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:580
+
+  CHECK 0110 | static_cast<int>(auth.state())
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:583
+
+  CHECK 0111 | auth.failed_attempts()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:584
+
+  CHECK 0112 | auth.restart_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:586
+
+  CHECK 0113 | auth.submit_fingerprint_match(true, backup_id.data())
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:589
+
+  CHECK 0114 | auth.submit_fingerprint_match(true, backup_id.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:592
+
+  CHECK 0115 | static_cast<int>(auth.state())
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:594
+CASO_RESULTADO=PASS
+
+P44-01 | CASO 15 | clave biometrica permanece separada y estable antes del segundo factor
+
+  CHECK 0116 | nvs_erase_all(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:36
+
+  CHECK 0117 | nvs_commit(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:37
+
+  CHECK 0118 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0119 | auth.initialize()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:615
+
+  CHECK 0120 | auth.derive_biometric_key(invalid_output.data())
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:618
+
+  CHECK 0121 | std::all_of( invalid_output.begin(), invalid_output.end(), [](const std::uint8_t value) { return value == 0; })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:621
+
+  CHECK 0122 | auth.create_master_password(password, sizeof(password) - 1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:625
+
+  CHECK 0123 | auth.derive_biometric_key(first_key.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:627
+
+  CHECK 0124 | std::all_of( first_key.begin(), first_key.end(), [](const std::uint8_t value) { return value == 0; })
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:630
+
+  CHECK 0125 | auth.copy_vault_key(vault_key.data())
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:634
+
+  CHECK 0126 | auth.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:635
+
+  CHECK 0127 | auth.derive_biometric_key(second_key.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:637
+
+  CHECK 0128 | vault::crypto::CryptoService::constant_time_equal( first_key.data(), second_key.data(), first_key.size())
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:639
+
+  CHECK 0129 | auth.submit_fingerprint_match(true)
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:642
+
+  CHECK 0130 | auth.submit_fingerprint_match(true)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:643
+
+  CHECK 0131 | auth.derive_biometric_key(invalid_output.data())
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:646
+
+  CHECK 0132 | std::all_of( invalid_output.begin(), invalid_output.end(), [](const std::uint8_t value) { return value == 0; })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:649
+
+  CHECK 0133 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0134 | restored.initialize()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:654
+
+  CHECK 0135 | restored.verify_master_password(password, sizeof(password) - 1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:657
+
+  CHECK 0136 | restored.derive_biometric_key(second_key.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:660
+
+  CHECK 0137 | vault::crypto::CryptoService::constant_time_equal( first_key.data(), second_key.data(), first_key.size())
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:662
+CASO_RESULTADO=PASS
+
+P44-03 | CASO 16 | autenticacion rechaza coincidencia fuera de la ventana
+
+  CHECK 0138 | nvs_erase_all(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:36
+
+  CHECK 0139 | nvs_commit(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:37
+
+  CHECK 0140 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0141 | auth.initialize()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:675
+
+  CHECK 0142 | auth.create_master_password(password, sizeof(password) - 1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:677
+
+  CHECK 0143 | auth.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:678
+
+  CHECK 0144 | auth.submit_fingerprint_match(true)
+  Esperado: 263
+  Obtenido: 263
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:680
+
+  CHECK 0145 | static_cast<int>(auth.state())
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:682
+CASO_RESULTADO=PASS
+
+P44-03 | CASO 17 | intentos fallidos sobreviven reinicializacion y activan bloqueo
+
+  CHECK 0146 | nvs_erase_all(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:36
+
+  CHECK 0147 | nvs_commit(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:37
+
+  CHECK 0148 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0149 | auth.initialize()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:693
+
+  CHECK 0150 | auth.create_master_password(password, sizeof(password) - 1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:696
+
+  CHECK 0151 | auth.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:698
+
+  CHECK 0152 | auth.submit_fingerprint_match(false)
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:700
+
+  CHECK 0153 | auth.failed_attempts()
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:701
+
+  CHECK 0154 | auth.lockout_remaining_ms()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:702
+
+  CHECK 0155 | auth.verify_master_password(password, sizeof(password) - 1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:706
+
+  CHECK 0156 | auth.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:698
+
+  CHECK 0157 | auth.submit_fingerprint_match(false)
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:700
+
+  CHECK 0158 | auth.failed_attempts()
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:701
+
+  CHECK 0159 | auth.lockout_remaining_ms()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:702
+
+  CHECK 0160 | auth.verify_master_password(password, sizeof(password) - 1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:706
+
+  CHECK 0161 | auth.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:698
+
+  CHECK 0162 | auth.submit_fingerprint_match(false)
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:700
+
+  CHECK 0163 | auth.failed_attempts()
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:701
+
+  CHECK 0164 | auth.lockout_remaining_ms()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:702
+
+  CHECK 0165 | auth.verify_master_password(password, sizeof(password) - 1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:706
+
+  CHECK 0166 | auth.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:698
+
+  CHECK 0167 | auth.submit_fingerprint_match(false)
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:700
+
+  CHECK 0168 | auth.failed_attempts()
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:701
+
+  CHECK 0169 | auth.lockout_remaining_ms()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:702
+
+  CHECK 0170 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0171 | restored.initialize()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:712
+
+  CHECK 0172 | restored.failed_attempts()
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:713
+
+  CHECK 0173 | static_cast<int>(restored.state())
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:715
+
+  CHECK 0174 | restored.verify_master_password(password, sizeof(password) - 1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:718
+
+  CHECK 0175 | restored.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:719
+
+  CHECK 0176 | restored.submit_fingerprint_match(false)
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:721
+
+  CHECK 0177 | restored.failed_attempts()
+  Esperado: 5
+  Obtenido: 5
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:722
+
+  CHECK 0178 | restored.lockout_remaining_ms()
+  Esperado: mayor que 0
+  Obtenido: 30000
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:723
+
+  CHECK 0179 | static_cast<int>(restored.state())
+  Esperado: 5
+  Obtenido: 5
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:725
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 18 | boveda gestiona indices alternos y limite de 31 cuentas
+
+  CHECK 0180 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0181 | vault::repository::AccountRepository::kMaxAccounts
+  Esperado: 31
+  Obtenido: 31
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:733
+
+  CHECK 0182 | repository.format_new(key.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:734
+
+  CHECK 0183 | repository.write(0, first)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:738
+
+  CHECK 0184 | repository.write(30, last)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:739
+
+  CHECK 0185 | repository.count()
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:740
+
+  CHECK 0186 | repository.write(31, first)
+  Esperado: 258
+  Obtenido: 258
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:741
+
+  CHECK 0187 | repository.read(0, opened)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:744
+
+  CHECK 0188 | opened.name.data()
+  Esperado: correo
+  Obtenido: correo
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:745
+
+  CHECK 0189 | repository.write(0, updated)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:747
+
+  CHECK 0190 | repository.read(0, opened)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:748
+
+  CHECK 0191 | opened.name.data()
+  Esperado: correo-actualizado
+  Obtenido: correo-actualizado
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:749
+
+  CHECK 0192 | repository.erase(30)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:750
+
+  CHECK 0193 | repository.count()
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:751
+
+  CHECK 0194 | eeproms->block_equal(vault::storage::eeprom_map::kIndexA)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:752
+
+  CHECK 0195 | eeproms->block_equal(vault::storage::eeprom_map::kIndexB)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:753
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 19 | boveda recupera un indice A corrupto desde la replica
+
+  CHECK 0196 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0197 | repository.format_new(key.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:762
+
+  CHECK 0198 | repository.write(0, account)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:764
+
+  CHECK 0199 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0200 | reopened.mount(key.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:771
+
+  CHECK 0201 | reopened.health().synchronized
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:772
+
+  CHECK 0202 | eeproms->block_equal(vault::storage::eeprom_map::kIndexA)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:773
+
+  CHECK 0203 | reopened.read(0, opened)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:775
+
+  CHECK 0204 | opened.name.data()
+  Esperado: recuperable
+  Obtenido: recuperable
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:776
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 20 | boveda exige confirmacion antes de escribir en modo degradado
+
+  CHECK 0205 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0206 | repository.format_new(key.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:784
+
+  CHECK 0207 | repository.write(0, account)
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:787
+
+  CHECK 0208 | repository.confirm_degraded_writes()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:788
+
+  CHECK 0209 | repository.write(0, account)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:789
+
+  CHECK 0210 | repository.health().synchronized
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:790
+
+  CHECK 0211 | repository.health().degraded_write_confirmed
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:791
+CASO_RESULTADO=PASS
+
+P44-03 | CASO 21 | Autenticacion: contrasena incorrecta, bloqueo 5 y bloqueo 10
+
+  CHECK 0212 | nvs_erase_all(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:36
+
+  CHECK 0213 | nvs_commit(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:37
+
+  CHECK 0214 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0215 | auth.initialize()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:10
+
+  CHECK 0216 | auth.create_master_password(password,sizeof(password)-1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:12
+
+  CHECK 0217 | auth.verify_master_password(wrong,sizeof(wrong)-1)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:16
+
+  CHECK 0218 | auth.failed_attempts()
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:17
+  INTENTO=1 BLOQUEO_RESTANTE_MS=0
+
+  CHECK 0219 | auth.lockout_remaining_ms()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:19
+
+  CHECK 0220 | auth.verify_master_password(wrong,sizeof(wrong)-1)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:16
+
+  CHECK 0221 | auth.failed_attempts()
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:17
+  INTENTO=2 BLOQUEO_RESTANTE_MS=0
+
+  CHECK 0222 | auth.lockout_remaining_ms()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:19
+
+  CHECK 0223 | auth.verify_master_password(wrong,sizeof(wrong)-1)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:16
+
+  CHECK 0224 | auth.failed_attempts()
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:17
+  INTENTO=3 BLOQUEO_RESTANTE_MS=0
+
+  CHECK 0225 | auth.lockout_remaining_ms()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:19
+
+  CHECK 0226 | auth.verify_master_password(wrong,sizeof(wrong)-1)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:16
+
+  CHECK 0227 | auth.failed_attempts()
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:17
+  INTENTO=4 BLOQUEO_RESTANTE_MS=0
+
+  CHECK 0228 | auth.lockout_remaining_ms()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:19
+
+  CHECK 0229 | auth.verify_master_password(wrong,sizeof(wrong)-1)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:16
+
+  CHECK 0230 | auth.failed_attempts()
+  Esperado: 5
+  Obtenido: 5
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:17
+  INTENTO=5 BLOQUEO_RESTANTE_MS=30000
+
+  CHECK 0231 | auth.lockout_remaining_ms()
+  Esperado: 30000
+  Obtenido: 30000
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:21
+
+  CHECK 0232 | auth.verify_master_password(wrong,sizeof(wrong)-1)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:16
+
+  CHECK 0233 | auth.failed_attempts()
+  Esperado: 6
+  Obtenido: 6
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:17
+  INTENTO=6 BLOQUEO_RESTANTE_MS=30000
+
+  CHECK 0234 | auth.lockout_remaining_ms()
+  Esperado: 30000
+  Obtenido: 30000
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:21
+
+  CHECK 0235 | auth.verify_master_password(wrong,sizeof(wrong)-1)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:16
+
+  CHECK 0236 | auth.failed_attempts()
+  Esperado: 7
+  Obtenido: 7
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:17
+  INTENTO=7 BLOQUEO_RESTANTE_MS=30000
+
+  CHECK 0237 | auth.lockout_remaining_ms()
+  Esperado: 30000
+  Obtenido: 30000
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:21
+
+  CHECK 0238 | auth.verify_master_password(wrong,sizeof(wrong)-1)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:16
+
+  CHECK 0239 | auth.failed_attempts()
+  Esperado: 8
+  Obtenido: 8
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:17
+  INTENTO=8 BLOQUEO_RESTANTE_MS=30000
+
+  CHECK 0240 | auth.lockout_remaining_ms()
+  Esperado: 30000
+  Obtenido: 30000
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:21
+
+  CHECK 0241 | auth.verify_master_password(wrong,sizeof(wrong)-1)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:16
+
+  CHECK 0242 | auth.failed_attempts()
+  Esperado: 9
+  Obtenido: 9
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:17
+  INTENTO=9 BLOQUEO_RESTANTE_MS=30000
+
+  CHECK 0243 | auth.lockout_remaining_ms()
+  Esperado: 30000
+  Obtenido: 30000
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:21
+
+  CHECK 0244 | auth.verify_master_password(wrong,sizeof(wrong)-1)
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:16
+
+  CHECK 0245 | auth.failed_attempts()
+  Esperado: 10
+  Obtenido: 10
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:17
+  INTENTO=10 BLOQUEO_RESTANTE_MS=900000
+
+  CHECK 0246 | auth.lockout_remaining_ms()
+  Esperado: 900000
+  Obtenido: 900000
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:23
+CASO_RESULTADO=PASS
+
+P44-05 | CASO 22 | Biometria logica: dos coincidencias, mismo id y ventana de 120 s
+
+  CHECK 0247 | nvs_erase_all(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:36
+
+  CHECK 0248 | nvs_commit(handle)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:37
+
+  CHECK 0249 | result
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/security_core/main/test_security_core.cpp:28
+
+  CHECK 0250 | auth.initialize()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:31
+
+  CHECK 0251 | auth.create_master_password(password,sizeof(password)-1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:32
+
+  CHECK 0252 | auth.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:35
+
+  CHECK 0253 | auth.submit_fingerprint_match(true,primary.data())
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:36
+
+  CHECK 0254 | auth.copy_vault_key(key.data())
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:37
+
+  CHECK 0255 | auth.submit_fingerprint_match(true,other.data())
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:38
+
+  CHECK 0256 | auth.restart_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:39
+
+  CHECK 0257 | auth.submit_fingerprint_match(true,primary.data())
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:40
+
+  CHECK 0258 | auth.submit_fingerprint_match(true,primary.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:42
+
+  CHECK 0259 | auth.copy_vault_key(key.data())
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:43
+
+  CHECK 0260 | auth.verify_master_password(password,sizeof(password)-1)
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:44
+
+  CHECK 0261 | auth.begin_fingerprint_verification()
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:45
+
+  CHECK 0262 | auth.submit_fingerprint_match(true,primary.data())
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:46
+
+  CHECK 0263 | auth.submit_fingerprint_match(true,primary.data())
+  Esperado: 263
+  Obtenido: 263
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:48
+
+  CHECK 0264 | auth.copy_vault_key(key.data())
+  Esperado: distinto de 0
+  Obtenido: 259
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/security_suite.cpp:49
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 23 | canvas uses SSD1306 page order and clips coordinates
+
+  CHECK 0265 | framebuffer[0]
+  Esperado: 129
+  Obtenido: 129
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:44
+
+  CHECK 0266 | framebuffer[128]
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:45
+
+  CHECK 0267 | framebuffer[3 * 128 + 127]
+  Esperado: 128
+  Obtenido: 128
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:46
+
+  CHECK 0268 | set_pixel_count(framebuffer)
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:47
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 24 | renderer applies fixed grid and selected row
+
+  CHECK 0269 | canvas.pixel_is_set(127, 8)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:64
+
+  CHECK 0270 | canvas.pixel_is_set(127, 16)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:65
+
+  CHECK 0271 | canvas.pixel_is_set(127, 24)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:66
+
+  CHECK 0272 | canvas.pixel_is_set(127, 10)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:67
+
+  CHECK 0273 | canvas.pixel_is_set(127, 18)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:68
+
+  CHECK 0274 | canvas.pixel_is_set(127, 27)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:69
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 25 | text uses confirmed vertical origins
+
+  CHECK 0275 | framebuffer == normalized_footer
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:88
+
+  CHECK 0276 | canvas.pixel_is_set(62, 0)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:92
+
+  CHECK 0277 | canvas.pixel_is_set(4, 9)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:93
+
+  CHECK 0278 | canvas.pixel_is_set(4, 17)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:94
+
+  CHECK 0279 | canvas.pixel_is_set(53, 25)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:95
+
+  CHECK 0280 | canvas.pixel_is_set(53, 26)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:96
+
+  CHECK 0281 | canvas.pixel_is_set(52, 31)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:97
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 26 | font distinguishes lowercase and renders carousel brackets
+
+  CHECK 0282 | lowercase == uppercase
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:112
+
+  CHECK 0283 | set_pixel_count(lowercase)
+  Esperado: mayor que 0
+  Obtenido: 2099
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:113
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 27 | lowercase glyphs use the seventh raster row
+
+  CHECK 0284 | lowercase_canvas.pixel_is_set(4, 15)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:131
+
+  CHECK 0285 | uppercase_canvas.pixel_is_set(4, 15)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:132
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 28 | uppercase and digit glyphs use six rows
+
+  CHECK 0286 | uppercase_canvas.pixel_is_set(3, 14)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:141
+
+  CHECK 0287 | uppercase_canvas.pixel_is_set(3, 15)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:142
+
+  CHECK 0288 | digit_canvas.pixel_is_set(4, 14)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:143
+
+  CHECK 0289 | digit_canvas.pixel_is_set(4, 15)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:144
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 29 | symbol glyphs use the 5x7 cell and stay distinct
+
+  CHECK 0290 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0291 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0292 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0293 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0294 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0295 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0296 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0297 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0298 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0299 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0300 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0301 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0302 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0303 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0304 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0305 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0306 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0307 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0308 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0309 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0310 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0311 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0312 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0313 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0314 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0315 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0316 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0317 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0318 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0319 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0320 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0321 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0322 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0323 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0324 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0325 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0326 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0327 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0328 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0329 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0330 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0331 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0332 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0333 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0334 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0335 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0336 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0337 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0338 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0339 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0340 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0341 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0342 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0343 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0344 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0345 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0346 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0347 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0348 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0349 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0350 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0351 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0352 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0353 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0354 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0355 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0356 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0357 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0358 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0359 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0360 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0361 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0362 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0363 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0364 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0365 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0366 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0367 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0368 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0369 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0370 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0371 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0372 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0373 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0374 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0375 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0376 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0377 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0378 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0379 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0380 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0381 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0382 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0383 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0384 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0385 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0386 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0387 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0388 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0389 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0390 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0391 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0392 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0393 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0394 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0395 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0396 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0397 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0398 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0399 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0400 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0401 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0402 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0403 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0404 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0405 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0406 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0407 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0408 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0409 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0410 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0411 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0412 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0413 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0414 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0415 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0416 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0417 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0418 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0419 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0420 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0421 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0422 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0423 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0424 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0425 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0426 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0427 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0428 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0429 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0430 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0431 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0432 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0433 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0434 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0435 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0436 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0437 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0438 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0439 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0440 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0441 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0442 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0443 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0444 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0445 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0446 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0447 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0448 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0449 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0450 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0451 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0452 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0453 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0454 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0455 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0456 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0457 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0458 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0459 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0460 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0461 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0462 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0463 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0464 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0465 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0466 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0467 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0468 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0469 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0470 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0471 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0472 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0473 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0474 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0475 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0476 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0477 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0478 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0479 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0480 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0481 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0482 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0483 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0484 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0485 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0486 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0487 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0488 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0489 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0490 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0491 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0492 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0493 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0494 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0495 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0496 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0497 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0498 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0499 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0500 | rendered[index] == blank
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:155
+
+  CHECK 0501 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0502 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0503 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0504 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0505 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0506 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0507 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0508 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0509 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0510 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0511 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0512 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0513 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0514 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0515 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0516 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0517 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0518 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0519 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0520 | rendered[index] == rendered[previous]
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:157
+
+  CHECK 0521 | underscore_canvas.pixel_is_set(3, 15)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:165
+
+  CHECK 0522 | hyphen_canvas.pixel_is_set(3, 15)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:166
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 30 | progress footer maps zero half and full values
+
+  CHECK 0523 | canvas.pixel_is_set(3, 28)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:178
+
+  CHECK 0524 | canvas.pixel_is_set(63, 28)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:179
+
+  CHECK 0525 | canvas.pixel_is_set(64, 28)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:180
+
+  CHECK 0526 | canvas.pixel_is_set(124, 28)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:184
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 31 | fingerprint phases add procedural detail
+
+  CHECK 0527 | last_phase
+  Esperado: menor que 2158
+  Obtenido: 2120
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:200
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 32 | clear sensitive erases the complete framebuffer
+
+  CHECK 0528 | std::all_of(framebuffer.begin(), framebuffer.end(), [](const std::uint8_t value) { return value == 0; })
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:212
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 33 | animation advances without blocking between intervals
+
+  CHECK 0529 | animation.advance(50, 100, 4, 3)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:218
+
+  CHECK 0530 | animation.advance(100, 100, 4, 3)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:219
+
+  CHECK 0531 | animation.phase
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:220
+
+  CHECK 0532 | animation.displayed_progress
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:221
+
+  CHECK 0533 | animation.advance(150, 100, 4, 3)
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:222
+
+  CHECK 0534 | animation.advance(200, 100, 4, 3)
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:223
+
+  CHECK 0535 | animation.phase
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:224
+
+  CHECK 0536 | animation.displayed_progress
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS | firmware/esp-idf/tools/tests/tarea44/../../../test_apps/ui_renderer/main/test_ui_renderer.cpp:225
+CASO_RESULTADO=PASS
+
+P44-03 | CASO 34 | ProductController::next_event: limite real de 120 s aislado
+
+  CHECK 0537 | evento aceptado antes de 120 s
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0538 | actividad reinicia contador
+  Esperado: 119900
+  Obtenido: 119900
+  Resultado: PASS
+
+  CHECK 0539 | a los 120 s sin actividad termina la espera
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS
+
+  CHECK 0540 | sesion desactivada
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS
+
+  CHECK 0541 | Logout termina la espera
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS
+
+  CHECK 0542 | Logout desactiva sesion
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 35 | ProductController::edit_text: cancelar restaura y terminar conserva
+
+  CHECK 0543 | CAN devuelve Cancelled
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS
+
+  CHECK 0544 | CAN restaura texto anterior
+  Esperado: original
+  Obtenido: original
+  Resultado: PASS
+
+  CHECK 0545 | FIN devuelve Accepted
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0546 | FIN conserva edicion
+  Esperado: originala
+  Obtenido: originala
+  Resultado: PASS
+
+  CHECK 0547 | se solicitaron pantallas
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 36 | ProductController::confirm: NO inicial y SI explicito
+
+  CHECK 0548 | confirmacion inicial NO
+  Esperado: false
+  Obtenido: false
+  Resultado: PASS
+
+  CHECK 0549 | confirmacion SI seleccionada
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0550 | navegacion circular inversa
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS
+
+  CHECK 0551 | mensaje de opcion seleccionada
+  Esperado: TRES
+  Obtenido: TRES
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-06 | CASO 37 | ProductController::edit_text: argumentos invalidos y buffer lleno con centinelas
+
+  CHECK 0552 | capacidad cero rechazada
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS
+
+  CHECK 0553 | minimo sin espacio para terminador
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS
+
+  CHECK 0554 | cadena sin terminador rechazada
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS
+
+  CHECK 0555 | FIN acepta el contenido existente
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0556 | caracter adicional no se agrega
+  Esperado: abc
+  Obtenido: abc
+  Resultado: PASS
+
+  CHECK 0557 | centinela anterior intacto
+  Esperado: 165
+  Obtenido: 165
+  Resultado: PASS
+
+  CHECK 0558 | centinela posterior intacto
+  Esperado: 90
+  Obtenido: 90
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-08 | CASO 38 | RecoveryBackupStore: A/B, secretos, corrupcion y commit interrumpido
+
+  CHECK 0559 | inicializar criptografia real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0560 | crear sobre con password y recovery key
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0561 | formatear medio en RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0562 | sincronizar generacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0563 | generacion escrita
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS
+
+  CHECK 0564 | sincronizar generacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0565 | generacion escrita
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS
+
+  CHECK 0566 | recuperar con ambos secretos correctos
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0567 | ultima generacion integra
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS
+
+  CHECK 0568 | ranura seleccionada B
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS
+
+  CHECK 0569 | imagen recuperada completa
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0570 | Vault key recuperada correcta
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0571 | rechazo de password incorrecta
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0572 | rechazo de recovery key incorrecta
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0573 | recuperar ante imagen B corrupta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0574 | selecciona A/1 ante B/2 corrupta
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS
+
+  CHECK 0575 | la publicacion incompleta de A/3 devuelve error
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0576 | reabrir tras interrupcion simulada
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0577 | A/3 sin commit no sustituye B/2
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS
+
+  CHECK 0578 | datos confirmados siguen siendo generacion 2
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+INTERRUPCION=INYECTADA_EN_RAM CORTE_ELECTRICO=NO
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 39 | Repositorio: llenar 31 cuentas, rechazar la 32 y releer campos
+
+  CHECK 0579 | inicializar criptografia real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0580 | formatear dos memorias RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0581 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0582 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0583 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0584 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0585 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0586 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0587 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0588 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0589 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0590 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0591 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0592 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0593 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0594 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0595 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0596 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0597 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0598 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0599 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0600 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0601 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0602 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0603 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0604 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0605 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0606 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0607 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0608 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0609 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0610 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0611 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0612 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0613 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0614 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0615 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0616 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0617 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0618 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0619 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0620 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0621 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0622 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0623 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0624 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0625 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0626 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0627 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0628 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0629 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0630 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0631 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0632 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0633 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0634 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0635 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0636 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0637 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0638 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0639 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0640 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0641 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0642 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0643 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0644 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0645 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0646 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0647 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0648 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0649 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0650 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0651 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0652 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0653 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0654 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0655 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0656 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0657 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0658 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0659 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0660 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0661 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0662 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0663 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0664 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0665 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0666 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0667 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0668 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0669 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0670 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0671 | guardar indice valido
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0672 | leer registro cifrado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0673 | todos los campos conservados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | capacidad
+
+  CHECK 0674 | numero de cuentas
+  Esperado: 31
+  Obtenido: 31
+  Resultado: PASS
+
+  CHECK 0675 | rechazar cuenta 32
+  Esperado: 258
+  Obtenido: 258
+  Resultado: PASS
+
+  CHECK 0676 | contador no cambia
+  Esperado: 31
+  Obtenido: 31
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 40 | Repositorio: actualizar, eliminar y reabrir conserva el estado
+
+  CHECK 0677 | inicializar criptografia real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0678 | formatear dos memorias RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0679 | guardar primera
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0680 | guardar segunda
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0681 | actualizar misma cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0682 | eliminar segunda
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0683 | reabrir con clave correcta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0684 | leer actualizacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0685 | registro actualizado completo
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | reapertura
+
+  CHECK 0686 | cuenta eliminada no disponible
+  Esperado: 261
+  Obtenido: 261
+  Resultado: PASS
+
+  CHECK 0687 | contador persistido
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 41 | Repositorio: ambos indices primarios corruptos se reparan desde Backup
+
+  CHECK 0688 | inicializar criptografia real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0689 | formatear dos memorias RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0690 | guardar dato recuperable
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0691 | montar usando indices de Backup
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0692 | Primary fue reparada
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0693 | copias sincronizadas
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0694 | leer despues de reparar
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0695 | contenido recuperado
+  Esperado: recuperable
+  Obtenido: recuperable
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 42 | Repositorio: lectura y escritura degradada con Primary ausente
+
+  CHECK 0696 | inicializar criptografia real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0697 | formatear dos memorias RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0698 | guardar dato
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0699 | montar con Backup
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0700 | leer copia disponible
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0701 | contenido de Backup
+  Esperado: respaldo
+  Obtenido: respaldo
+  Resultado: PASS
+
+  CHECK 0702 | sin confirmacion no escribir
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS
+
+  CHECK 0703 | confirmar modo degradado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0704 | escritura confirmada
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0705 | reintegrar Primary
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0706 | replica vuelve a estar sincronizada
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0707 | leer cambio conservado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0708 | dato actualizado
+  Esperado: nueva
+  Obtenido: nueva
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 43 | Repositorio: clave incorrecta no formatea ni modifica memorias
+
+  CHECK 0709 | inicializar criptografia real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0710 | formatear dos memorias RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0711 | guardar dato
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0712 | montaje rechazado
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0713 | sin escrituras al rechazar clave
+  Esperado: 6
+  Obtenido: 6
+  Resultado: PASS
+
+  CHECK 0714 | repositorio bloqueado
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 44 | Repositorio: fallo antes del indice conserva la cuenta confirmada
+
+  CHECK 0715 | inicializar criptografia real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0716 | formatear dos memorias RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0717 | guardar version confirmada
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0718 | devolver error de escritura
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0719 | generacion no publicada
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS
+
+  CHECK 0720 | WP queda protegido en ambas copias
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0721 | montar tras interrupcion en RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0722 | leer estado confirmado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0723 | conservar dato anterior
+  Esperado: anterior
+  Obtenido: anterior
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-02 | CASO 45 | AES GCM: el repositorio rechaza registro alterado y limpia su salida
+
+  CHECK 0724 | inicializar criptografia real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0725 | formatear dos memorias RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0726 | guardar registro autentico
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0727 | registro alterado rechazado
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0728 | no entregar contenido sin autenticar
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-04 | CASO 46 | Repositorio: indice Primary fallido recupera la generacion confirmada en Backup
+
+  CHECK 0729 | inicializar criptografia real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0730 | formatear dos memorias RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0731 | guardar estado inicial
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0732 | informar publicacion incompleta
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0733 | la interrupcion se activo exactamente una vez
+  Esperado: 1
+  Obtenido: 1
+  Resultado: PASS
+
+  CHECK 0734 | RAM no declara exito
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS
+
+  CHECK 0735 | reabrir y resolver generacion autenticada
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0736 | generacion confirmada en Backup
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0737 | leer sin mezclar estados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0738 | contenido integro
+  Esperado: confirmada-en-backup
+  Obtenido: confirmada-en-backup
+  Resultado: PASS
+
+  CHECK 0739 | replica reparada
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-08 | CASO 47 | Restauracion: cuentas completas, bloqueo biometrico y reapertura
+
+  CHECK 0740 | inicializar proveedor real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0741 | reiniciar solo NVS del adaptador RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0742 | inicializar autenticacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0743 | crear maestra sintetica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0744 | iniciar verificacion local
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0745 | primera coincidencia no abre
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 0746 | segunda coincidencia abre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0747 | obtener clave de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0748 | crear repositorio de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0749 | guardar cuenta de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0750 | guardar segunda cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0751 | preparar recuperacion real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0752 | copiar 13 grupos
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0753 | obtener grupos del reto
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0754 | confirmar y guardar sobre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0755 | formatear tarjeta RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0756 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0757 | generacion respaldada
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0758 | actualizar registro
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0759 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0760 | generacion respaldada
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS
+
+  CHECK 0761 | crear NVS vacia de destino en RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0762 | inicializar destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0763 | restaurar destino nuevo
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0764 | resultado confirmado
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0765 | ultima generacion restaurada
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS
+
+  CHECK 0766 | repositorio no queda abierto
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0767 | sin biometria local no entrega clave
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0768 | imagen temporal limpia
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0769 | comparacion temporal limpia
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0770 | bloque de verificacion limpio
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0771 | releer NVS de destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0772 | aceptar maestra restaurada
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0773 | iniciar verificacion local
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0774 | primera coincidencia no abre
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 0775 | segunda coincidencia abre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0776 | clave de boveda conservada
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0777 | clave coincide con origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | restauracion
+
+  CHECK 0778 | montar memorias restauradas
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0779 | numero de cuentas restauradas
+  Esperado: 2
+  Obtenido: 2
+  Resultado: PASS
+
+  CHECK 0780 | leer cuenta actualizada
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0781 | todos los campos y fechas restaurados
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | restauracion
+
+  CHECK 0782 | leer segunda cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0783 | segunda cuenta completa
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | restauracion
+
+  CHECK 0784 | ambas memorias sincronizadas
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-08 | CASO 48 | Restauracion: maestra incorrecta no escribe EEPROM ni configura destino
+
+  CHECK 0785 | inicializar proveedor real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0786 | reiniciar solo NVS del adaptador RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0787 | inicializar autenticacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0788 | crear maestra sintetica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0789 | iniciar verificacion local
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0790 | primera coincidencia no abre
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 0791 | segunda coincidencia abre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0792 | obtener clave de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0793 | crear repositorio de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0794 | guardar cuenta de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0795 | guardar segunda cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0796 | preparar recuperacion real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0797 | copiar 13 grupos
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0798 | obtener grupos del reto
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0799 | confirmar y guardar sobre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0800 | formatear tarjeta RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0801 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0802 | generacion respaldada
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0803 | crear NVS vacia de destino en RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0804 | inicializar destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0805 | rechazar maestra incorrecta
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0806 | ninguna escritura de destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0807 | sin alta ni exito
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0808 | imagen temporal limpia
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0809 | comparacion temporal limpia
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0810 | bloque de verificacion limpio
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-08 | CASO 49 | Restauracion: 13 grupos incorrectos no autorizan escritura
+
+  CHECK 0811 | inicializar proveedor real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0812 | reiniciar solo NVS del adaptador RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0813 | inicializar autenticacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0814 | crear maestra sintetica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0815 | iniciar verificacion local
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0816 | primera coincidencia no abre
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 0817 | segunda coincidencia abre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0818 | obtener clave de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0819 | crear repositorio de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0820 | guardar cuenta de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0821 | guardar segunda cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0822 | preparar recuperacion real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0823 | copiar 13 grupos
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0824 | obtener grupos del reto
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0825 | confirmar y guardar sobre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0826 | formatear tarjeta RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0827 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0828 | generacion respaldada
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0829 | crear NVS vacia de destino en RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0830 | inicializar destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0831 | rechazar clave de recuperacion distinta
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0832 | ninguna escritura de destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0833 | destino no configurado
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-08 | CASO 50 | Restauracion: imagen B corrupta recupera las cuentas confirmadas de A
+
+  CHECK 0834 | inicializar proveedor real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0835 | reiniciar solo NVS del adaptador RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0836 | inicializar autenticacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0837 | crear maestra sintetica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0838 | iniciar verificacion local
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0839 | primera coincidencia no abre
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 0840 | segunda coincidencia abre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0841 | obtener clave de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0842 | crear repositorio de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0843 | guardar cuenta de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0844 | guardar segunda cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0845 | preparar recuperacion real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0846 | copiar 13 grupos
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0847 | obtener grupos del reto
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0848 | confirmar y guardar sobre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0849 | formatear tarjeta RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0850 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0851 | generacion respaldada
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0852 | actualizar registro
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0853 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0854 | generacion respaldada
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS
+
+  CHECK 0855 | crear NVS vacia de destino en RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0856 | inicializar destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0857 | restaurar desde generacion integra
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0858 | seleccionar primera generacion
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0859 | montar con clave conocida del banco
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0860 | leer cuenta de generacion A
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0861 | contenido anterior integro
+  Esperado: cuenta-restaurable
+  Obtenido: cuenta-restaurable
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-08 | CASO 51 | Restauracion: ambas imagenes alteradas no configuran destino
+
+  CHECK 0862 | inicializar proveedor real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0863 | reiniciar solo NVS del adaptador RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0864 | inicializar autenticacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0865 | crear maestra sintetica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0866 | iniciar verificacion local
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0867 | primera coincidencia no abre
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 0868 | segunda coincidencia abre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0869 | obtener clave de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0870 | crear repositorio de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0871 | guardar cuenta de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0872 | guardar segunda cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0873 | preparar recuperacion real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0874 | copiar 13 grupos
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0875 | obtener grupos del reto
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0876 | confirmar y guardar sobre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0877 | formatear tarjeta RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0878 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0879 | generacion respaldada
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0880 | actualizar registro
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0881 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0882 | generacion respaldada
+  Esperado: 4
+  Obtenido: 4
+  Resultado: PASS
+
+  CHECK 0883 | crear NVS vacia de destino en RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0884 | inicializar destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0885 | rechazar ambas generaciones invalidas
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0886 | sin escrituras
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0887 | sin exito publicado
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-08 | CASO 52 | Restauracion: no sobrescribe un destino ya configurado
+
+  CHECK 0888 | inicializar proveedor real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0889 | reiniciar solo NVS del adaptador RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0890 | inicializar autenticacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0891 | crear maestra sintetica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0892 | iniciar verificacion local
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0893 | primera coincidencia no abre
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 0894 | segunda coincidencia abre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0895 | obtener clave de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0896 | crear repositorio de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0897 | guardar cuenta de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0898 | guardar segunda cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0899 | preparar recuperacion real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0900 | copiar 13 grupos
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0901 | obtener grupos del reto
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0902 | confirmar y guardar sobre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0903 | formatear tarjeta RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0904 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0905 | generacion respaldada
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0906 | crear NVS vacia de destino en RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0907 | inicializar destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0908 | configurar destino ocupado
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0909 | rechazar destino ocupado
+  Esperado: 259
+  Obtenido: 259
+  Resultado: PASS
+
+  CHECK 0910 | sin escrituras en las cuentas
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-08 | CASO 53 | Restauracion: fallo de EEPROM no publica credencial ni exito
+
+  CHECK 0911 | inicializar proveedor real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0912 | reiniciar solo NVS del adaptador RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0913 | inicializar autenticacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0914 | crear maestra sintetica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0915 | iniciar verificacion local
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0916 | primera coincidencia no abre
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 0917 | segunda coincidencia abre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0918 | obtener clave de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0919 | crear repositorio de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0920 | guardar cuenta de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0921 | guardar segunda cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0922 | preparar recuperacion real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0923 | copiar 13 grupos
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0924 | obtener grupos del reto
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0925 | confirmar y guardar sobre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0926 | formatear tarjeta RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0927 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0928 | generacion respaldada
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0929 | crear NVS vacia de destino en RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0930 | inicializar destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0931 | propagar fallo de almacenamiento
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0932 | no publicar exito ni maestra
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0933 | repositorio cerrado y WP activo
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0934 | imagen temporal limpia
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0935 | comparacion temporal limpia
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0936 | bloque de verificacion limpio
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-08 | CASO 54 | Sincronizacion: generacion sin cambios no crea un respaldo nuevo
+
+  CHECK 0937 | inicializar proveedor real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0938 | reiniciar solo NVS del adaptador RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0939 | inicializar autenticacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0940 | crear maestra sintetica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0941 | iniciar verificacion local
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0942 | primera coincidencia no abre
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 0943 | segunda coincidencia abre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0944 | obtener clave de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0945 | crear repositorio de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0946 | guardar cuenta de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0947 | guardar segunda cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0948 | preparar recuperacion real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0949 | copiar 13 grupos
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0950 | obtener grupos del reto
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0951 | confirmar y guardar sobre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0952 | formatear tarjeta RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0953 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0954 | generacion respaldada
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0955 | repetir sincronizacion explicita
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0956 | sin generacion nueva
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0957 | generacion conservada
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-08 | CASO 55 | Restauracion: politica actual y reintento tras fallo EEPROM
+
+  CHECK 0958 | inicializar proveedor real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0959 | reiniciar solo NVS del adaptador RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0960 | inicializar autenticacion
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0961 | crear maestra sintetica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0962 | iniciar verificacion local
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0963 | primera coincidencia no abre
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 0964 | segunda coincidencia abre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0965 | obtener clave de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0966 | crear repositorio de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0967 | guardar cuenta de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0968 | guardar segunda cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0969 | preparar recuperacion real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0970 | copiar 13 grupos
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0971 | obtener grupos del reto
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0972 | confirmar y guardar sobre
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0973 | formatear tarjeta RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0974 | sincronizar servicios reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0975 | generacion respaldada
+  Esperado: 3
+  Obtenido: 3
+  Resultado: PASS
+
+  CHECK 0976 | leer configuracion de origen
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0977 | decodificar clave de fixture
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0978 | crear sobre de prueba
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0979 | exportar cuentas reales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0980 | formatear fixture RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0981 | publicar fixture actual
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0982 | crear NVS vacia de destino en RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0983 | inicializar destino
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0984 | primer intento informa fallo EEPROM
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0985 | configuracion actual conservada
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0986 | coste local persistido
+  Esperado: 370000
+  Obtenido: 370000
+  Resultado: PASS
+
+  CHECK 0987 | aun sin credencial final
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 0988 | reanudar con configuracion y medio actuales
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0989 | credencial restaurada usa politica
+  Esperado: 370000
+  Obtenido: 370000
+  Resultado: PASS
+
+  CHECK 0990 | montar cuentas restauradas
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0991 | leer cuenta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0992 | cuenta completa preservada
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS | politica
+CASO_RESULTADO=PASS
+
+P44-01 | CASO 56 | PBKDF2 370000: referencia independiente con clave ficticia
+
+  CHECK 0993 | PSA
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0994 | derivacion real
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0995 | coincide con hashlib.pbkdf2_hmac
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-01 | CASO 57 | Politica: restauracion maestra usa 370000 y persiste
+
+  CHECK 0996 | PSA
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0997 | abrir NVS RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0998 | limpiar fixture
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 0999 | confirmar fixture
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1000 | iniciar
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1001 | crear con politica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1002 | coste exacto
+  Esperado: 370000
+  Obtenido: 370000
+  Resultado: PASS
+
+  CHECK 1003 | primer factor
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1004 | abrir segundo factor
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1005 | primera coincidencia logica
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 1006 | segunda coincidencia logica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1007 | obtener clave
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1008 | misma clave
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+
+  CHECK 1009 | reabrir NVS
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1010 | coste persistido
+  Esperado: 370000
+  Obtenido: 370000
+  Resultado: PASS
+
+  CHECK 1011 | primer factor
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1012 | abrir segundo factor
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1013 | primera coincidencia logica
+  Esperado: 268
+  Obtenido: 268
+  Resultado: PASS
+
+  CHECK 1014 | segunda coincidencia logica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1015 | clave tras reapertura
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1016 | clave persistida
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+P44-01 | CASO 58 | Politica: alta maestra usa 370000 y conserva separacion biometrica
+
+  CHECK 1017 | PSA
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1018 | abrir NVS RAM
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1019 | limpiar fixture
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1020 | confirmar fixture
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1021 | iniciar
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1022 | alta
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1023 | coste fijo
+  Esperado: 370000
+  Obtenido: 370000
+  Resultado: PASS
+
+  CHECK 1024 | primer factor
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1025 | clave biometrica
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1026 | reabrir
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1027 | verificar tras reabrir
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1028 | clave biometrica persistente
+  Esperado: 0
+  Obtenido: 0
+  Resultado: PASS
+
+  CHECK 1029 | misma clave biometrica
+  Esperado: true
+  Obtenido: true
+  Resultado: PASS
+CASO_RESULTADO=PASS
+
+RESUMEN casos=58 comprobaciones=1029 fallos=0 casos_fallidos=0
+RESULTADO_SOFTWARE=PASS HARDWARE_EVALUADO=NO

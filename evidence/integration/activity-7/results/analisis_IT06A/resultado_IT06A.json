@@ -1,0 +1,49 @@
+{
+  "id": "IT-06A",
+  "scenario": "Cierre manual y nueva solicitud de autenticación",
+  "verdict": "APROBADO",
+  "capture_sha256": "886b306a633d5380d2d61f3112c723d63ca8ab5a26e42a5107e71711426d2ad5",
+  "direct_observations": {
+    "regreso_GESTOR_BLOQUEADO": true,
+    "solicitud_CLAVE_MAESTRA_al_acceder": true,
+    "LED_antes_del_cierre": "verde",
+    "LED_despues_del_cierre": "rojo",
+    "direct_observation": "Regresó a GESTOR BLOQUEADO después del cierre, solicito la CLAVE MAESTRA al intentar acceder nuevamente, el color del led antes era verde y después del cierre era rojo"
+  },
+  "digital_checks": {
+    "CERRAR_SESION_selected_complete_line_exact": true,
+    "two_black_display_frames_exact": true,
+    "GESTOR_BLOQUEADO_and_DESBLOQUEAR_selected": true,
+    "CLAVE_MAESTRA_after_second_press": true,
+    "master_password_entry_blank": true,
+    "SW_edges": [
+      {
+        "time_s": 4.030042,
+        "level_after": 0
+      },
+      {
+        "time_s": 4.205006,
+        "level_after": 1
+      },
+      {
+        "time_s": 6.5992935,
+        "level_after": 0
+      },
+      {
+        "time_s": 6.8320265,
+        "level_after": 1
+      }
+    ],
+    "EEPROM_transactions": 0,
+    "OLED_RTC_transactions": 17,
+    "OLED_RTC_address_nacks": 0,
+    "OLED_RTC_write_data_nacks": 0,
+    "LED_evidence_source": "observaciones directas; no capturado eléctricamente"
+  },
+  "limitations": [
+    "Los estados internos se explican a partir del código, no se miden directamente en el bus.",
+    "El LED se verifica mediante observaciones directas.",
+    "La captura no conserva el ajuste de disparo ni identifica el binario instalado.",
+    "El intervalo de inactividad se evalúa por separado en IT-06B."
+  ]
+}

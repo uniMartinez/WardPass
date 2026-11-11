@@ -1,0 +1,23 @@
+{
+  "build_exit": 0,
+  "tests_started": true,
+  "hardware_accessed": false,
+  "scope": "real_extracted_methods_with_controlled_IO_not_full_ProductController",
+  "test_exit": 0,
+  "timed_out": false,
+  "cases": 24,
+  "failures": 0,
+  "inputs_unchanged": true,
+  "artifacts": {
+    "account_view_tests.exe": "f8af57257313c2330c3dd9bc881e91176579a595b0d6fe5fda102ade2e2fb742",
+    "account_view_tests.obj": "55e73d7c4f537bffaa46ff2d761a2db678222d33012e499eb8b87a6b76d2db3e",
+    "build.log": "f8fdf7a60aa54f7fc6ccaf4cae685130dd63f04b9498affcca20538eb3219933",
+    "compile.cmd": "ec22f075aa8274ccdfa2a9e7ba2e587ef9d270d079f7bafac5b098d16257971f",
+    "compile.rsp": "9c8f41b53c65699f14e6aead525ab3eb81c0bfd6624c945124083f6cde72ae99",
+    "inputs-before.json": "2d40fd6f1810bc9c7b1d8c43d562dab2eb85dcb99632744218ffa28c93bb88f6",
+    "tests.log": "d7b419631799e72ddddffcd321330479834c89b5c24d4d73c5d475eda78fd1aa",
+    "generated/account.inc": "e9784742cb6d7f7726a413e338ac753bd350ef95e0c1f76bf1f56dff56e1353a",
+    "generated/product_functions.inc": "5d2940ff2f7df2a58326d3053bdb474a4b8115094fa73276ae1550a8e4252549",
+    "generated/session_timeout.inc": "8535a8811c8e694f58e18a731aa97f3995ffab8b1d4329ed99772fe807921104"
+  }
+}

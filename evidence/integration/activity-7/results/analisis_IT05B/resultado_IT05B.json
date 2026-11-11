@@ -1,0 +1,68 @@
+{
+  "id": "IT-05B",
+  "scenario": "Envío conjunto autorizado USB HID LATAM",
+  "verdict": "APROBADO",
+  "capture_sha256": "cc9570a41459fc7adc6f3dfca2dea13f4230fecfb49328ca10c989ea43a62e7c",
+  "receiver_result_file": "results/recepcion_IT05/IT-05B/20261104T224915.622010Z/resultado.json",
+  "receiver_result_sha256": "4d312d1d87fe7547c2e8a079017e41ec522ea5cb668886a42368fba10542810b",
+  "test_account": "PRUEBA2",
+  "expected_text": "usuario2\tWCP@9rV?mb$H9EVxnkmk",
+  "received_text": "usuario2\tWCP@9rV?mb$H9EVxnkmk",
+  "direct_observations": {
+    "comportamiento_esperado": true,
+    "no_differences_observed": true,
+    "direct_observation": "No apareció ninguna diferencia",
+    "expected_sequence_observed": "Confirmar SI, observar HID COMPLETADO / ESP_OK / PULSE PARA SEGUIR y continuar al menú principal.",
+    "receiver_result_file": "results/recepcion_IT05/IT-05B/20261104T224915.622010Z/resultado.json"
+  },
+  "digital_checks": {
+    "NO_then_SI_selected_complete_lines_exact": true,
+    "HID_COMPLETADO_and_ESP_OK": true,
+    "footer_PULSE_PARA_SEGUIR": true,
+    "returned_to_main_menu": true,
+    "SW_confirmation_and_continue_edges": [
+      {
+        "time_s": 0.164198,
+        "level_after": 1
+      },
+      {
+        "time_s": 3.385075,
+        "level_after": 0
+      },
+      {
+        "time_s": 3.563693,
+        "level_after": 1
+      },
+      {
+        "time_s": 15.442005,
+        "level_after": 0
+      },
+      {
+        "time_s": 15.6177945,
+        "level_after": 1
+      }
+    ],
+    "receiver_exact_text": true,
+    "receiver_replayed_checks_match": true,
+    "received_characters_including_tab": 29,
+    "tabs": 1,
+    "text_producing_key_presses": 29,
+    "modifier_key_presses": 11,
+    "key_presses": 40,
+    "key_releases": 40,
+    "receiver_window_s": 13.283941200003028,
+    "quiet_after_last_event_s": 6.005126200034283,
+    "no_keys_retained_in_window": true,
+    "repeated_presses": 0,
+    "eeprom_transactions": 0,
+    "receiver_program_hashes_match": {
+      "receptor_it05.py": true,
+      "comparacion_hid.py": true
+    }
+  },
+  "limitations": [
+    "El perfil C no captura las líneas USB ni identifica el binario instalado.",
+    "Los tiempos de la adquisición y del receptor no están sincronizados.",
+    "El receptor registra eventos de ventana y no identifica por sí solo su dispositivo de origen."
+  ]
+}

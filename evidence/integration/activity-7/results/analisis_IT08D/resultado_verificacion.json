@@ -1,0 +1,284 @@
+{
+  "id": "IT-08D",
+  "verification_stage_verdict": "APROBADO",
+  "whole_subcase_verdict": "APROBADO",
+  "capture": "logic-analyzer/IT_08D_persistencia_reinicio.sr",
+  "capture_sha256": "b2992b175726b3379c95fa7a7d8c34e2a9ff415b1080c836be0fece3081f31f0",
+  "sample_rate_hz": 8000000,
+  "samples": 1148928512,
+  "duration_s": 143.616064,
+  "expected_fields": {
+    "username": "usuario_it7a",
+    "password": "ClaveIT7@12345678",
+    "url": "ejemplo",
+    "note": "ejemploa"
+  },
+  "complete_line_checks": {
+    "username": {
+      "exact": true,
+      "x": 29,
+      "y": 9,
+      "inverted": true
+    },
+    "password": {
+      "exact": true,
+      "x": 14,
+      "y": 9,
+      "inverted": true
+    },
+    "url": {
+      "exact": true,
+      "x": 3,
+      "y": 9,
+      "inverted": true
+    },
+    "note": {
+      "exact": true,
+      "x": 3,
+      "y": 9,
+      "inverted": true
+    }
+  },
+  "diagnosis": {
+    "EEPROM_primary": "OK",
+    "EEPROM_backup": "OK",
+    "replica_synchronized": true,
+    "CTA": 14,
+    "G_saved_audit_entries": 18,
+    "P_pending_audit_entries": 0,
+    "footer": "CTA 14 G 18 P 0"
+  },
+  "interfaces": {
+    "FPM10A_connected": true,
+    "USB_connected": true,
+    "LATAM": true
+  },
+  "selected_frames": {
+    "username": {
+      "index": 36,
+      "file": "frame_036_66.356919s.png",
+      "start_s": 66.345103625,
+      "end_s": 66.356919125,
+      "data_sha256": "875f4cda6ef8743efce1328d1d1697c2c546959d3e2c7ad02bcc3266eabe1a2a"
+    },
+    "password": {
+      "index": 42,
+      "file": "frame_042_75.389437s.png",
+      "start_s": 75.3776195,
+      "end_s": 75.3894365,
+      "data_sha256": "ce2154df187c0f7e14fd5e153dfb79c59de6c781329929726ed6ed56dd06b16b"
+    },
+    "url": {
+      "index": 57,
+      "file": "frame_057_86.008231s.png",
+      "start_s": 85.99641525,
+      "end_s": 86.00823075,
+      "data_sha256": "b405471cb02ed6997371b980166ed3ae1f2fc20c9a50afa0cad35f781d6c96e7"
+    },
+    "note": {
+      "index": 65,
+      "file": "frame_065_95.498825s.png",
+      "start_s": 95.48700975,
+      "end_s": 95.49882525,
+      "data_sha256": "858e0455232905b01461cdebbef75249fd1de83bd22580784fa54d826f75a207"
+    },
+    "startup_locked": {
+      "index": 2,
+      "file": "frame_002_2.710414s.png",
+      "start_s": 2.6985975,
+      "end_s": 2.71041425,
+      "data_sha256": "098dc12c36754b1df20951b47b92516b04567a846927f9b49ba6b06e41f38281"
+    },
+    "master_requested": {
+      "index": 3,
+      "file": "frame_003_5.783536s.png",
+      "start_s": 5.771718625,
+      "end_s": 5.783536,
+      "data_sha256": "23ca5f0be8ed40a8c86bed8331d90f6493a83c289d624f2b7a614c826cdc0e9a"
+    },
+    "biometric_accepted": {
+      "index": 30,
+      "file": "frame_030_58.081875s.png",
+      "start_s": 58.070058125,
+      "end_s": 58.08187525,
+      "data_sha256": "083ee8e8fae5dd17b09b3408f7131f68a086bffed56d09340e7dddbbfe79c16c"
+    },
+    "main_menu": {
+      "index": 31,
+      "file": "frame_031_58.518794s.png",
+      "start_s": 58.506977125,
+      "end_s": 58.518794125,
+      "data_sha256": "482b59e4cbb4bdf84f27afeacfc75777e254486c2fcaa8fc7e9eb7b4221951b3"
+    },
+    "diagnosis": {
+      "index": 86,
+      "file": "frame_086_116.980148s.png",
+      "start_s": 116.96833275,
+      "end_s": 116.980148375,
+      "data_sha256": "ca2ac0edee51bd250e4cad2ca43fd4fc97db7e5ea71bc15b6cc3da791c5e16df"
+    },
+    "interfaces": {
+      "index": 87,
+      "file": "frame_087_121.300212s.png",
+      "start_s": 121.28839675,
+      "end_s": 121.30021225,
+      "data_sha256": "83f4ba02ae6c7dc71112e66eabd38549996981472c3e326647e15e605906974b"
+    },
+    "final_locked": {
+      "index": 97,
+      "file": "frame_097_138.909267s.png",
+      "start_s": 138.89745175,
+      "end_s": 138.90926725,
+      "data_sha256": "098dc12c36754b1df20951b47b92516b04567a846927f9b49ba6b06e41f38281"
+    }
+  },
+  "EEPROM": {
+    "transactions": 48,
+    "reads": 23,
+    "read_bytes": 11776,
+    "data_write_transactions": 0,
+    "data_written_bytes": 0,
+    "index_slots": {
+      "0x50/0x0000": {
+        "generation": 26,
+        "account_count": 14,
+        "active_mask": 1,
+        "occupied_mask": 16383,
+        "sha256": "6367256be9cc71d0fa691e1536c603d6755c7ffc8bc1f3ca4ee98b21f19702f8"
+      },
+      "0x50/0x0200": {
+        "generation": 25,
+        "account_count": 14,
+        "active_mask": 4097,
+        "occupied_mask": 16383,
+        "sha256": "332b4aaa35137e7a38e48530ea8b2b6349aada766a94b3e10d3b2f28ab8e4953"
+      },
+      "0x51/0x0000": {
+        "generation": 26,
+        "account_count": 14,
+        "active_mask": 1,
+        "occupied_mask": 16383,
+        "sha256": "6367256be9cc71d0fa691e1536c603d6755c7ffc8bc1f3ca4ee98b21f19702f8"
+      },
+      "0x51/0x0200": {
+        "generation": 25,
+        "account_count": 14,
+        "active_mask": 4097,
+        "occupied_mask": 16383,
+        "sha256": "332b4aaa35137e7a38e48530ea8b2b6349aada766a94b3e10d3b2f28ab8e4953"
+      }
+    },
+    "primary_record_hashes": {
+      "0x0600": "1133f905e6424ccbcf9b459638c3ecb174ba61d71d9b3ae6b0ea2970c9f04d7a",
+      "0x0800": "1a73ebcefc468bb3c134f6d9d6a1f49706a107d5a67094e022de31375ec1b8b9",
+      "0x0C00": "d3d82bfd4b9e1cec425dd4e7a9b4c4e7acd5935ffef87aa6f026ff95d087a4ff",
+      "0x1000": "e01cc5b8e17989ec97d12f359f0ff6ec0f134129f48625cf9a05562181245f32",
+      "0x1400": "a7b98c4c494076b917eb5e5cb7c4c568deb8737207b2aea3c0258b16cd889ce2",
+      "0x1800": "da5d215d503b34a4c8f66bb540f0a943fc16036b212e268674187de3d902cf83",
+      "0x1C00": "559723d4438ded65b20526780c6980b633d02d92611a7622a0a3962ab301e50b",
+      "0x2000": "e9670532a96b5dac60ab8dd5f45be1fae1f21ba44d0186d24106e2197abbebb3",
+      "0x2400": "0a069849a46c332b09d4dd8ca893f50e66248c8961e918cfb4dc87340759d95e",
+      "0x2800": "62827c9d9fdb52c2857af4e8227ba6fa021dce27e39151a751ec596504ac0899",
+      "0x2C00": "6d07d27c686a5354b42dafe6a981703a06c7509eff7483389c52a18c63d32434",
+      "0x3000": "e50a1da3778a25b7b4a6105970321e763816baed360b0e2d4e59a95bf0e12e9a",
+      "0x3400": "6db788f6277dc8e38831f902c5a0c36551e2feace25bc2a8f3156f383c302e33",
+      "0x3800": "250336a8837917178d675778f2370bd78e23db3d195efa5389cd79b8cce3aec4"
+    }
+  },
+  "checks": {
+    "four_complete_field_lines": true,
+    "diagnostic_both_EEPROM_OK": true,
+    "diagnostic_replica_synchronized": true,
+    "diagnostic_14_accounts": true,
+    "interfaces_expected": true,
+    "biometric_acceptance_before_menu": true,
+    "consultation_then_diagnosis_then_locked": true,
+    "all_EEPROM_reads_match_restored_image": true,
+    "no_account_writes": true,
+    "all_four_index_slots_read": true,
+    "generation26_and_14_accounts": true,
+    "all_14_primary_records_match_restored_snapshot": true,
+    "captured_boot_then_master_then_biometrics": true,
+    "index_slots_identical_to_IT08C": true,
+    "primary_records_identical_to_IT08C": true,
+    "before_field_lines_exact": true
+  },
+  "channels": {
+    "D0": {
+      "transitions": 1,
+      "initial": 0,
+      "final": 1,
+      "first_change_s": 2.096987125,
+      "last_change_s": 2.096987125
+    },
+    "D1": {
+      "transitions": 3,
+      "initial": 0,
+      "final": 1,
+      "first_change_s": 2.096899125,
+      "last_change_s": 2.09698725
+    },
+    "D2": {
+      "transitions": 213759,
+      "initial": 0,
+      "final": 1,
+      "first_change_s": 2.096971,
+      "last_change_s": 64.970296
+    },
+    "D3": {
+      "transitions": 51067,
+      "initial": 0,
+      "final": 1,
+      "first_change_s": 2.09697,
+      "last_change_s": 64.970303375
+    },
+    "D4": {
+      "transitions": 926869,
+      "initial": 0,
+      "final": 1,
+      "first_change_s": 2.096899125,
+      "last_change_s": 138.9092655
+    },
+    "D5": {
+      "transitions": 133663,
+      "initial": 0,
+      "final": 1,
+      "first_change_s": 2.096899125,
+      "last_change_s": 138.90926725
+    },
+    "D6": {
+      "transitions": 5,
+      "initial": 0,
+      "final": 1,
+      "first_change_s": 2.096991125,
+      "last_change_s": 2.096991625
+    },
+    "D7": {
+      "transitions": 1,
+      "initial": 0,
+      "final": 1,
+      "first_change_s": 2.09700775,
+      "last_change_s": 2.09700775
+    }
+  },
+  "local_enrollment_observations": {
+    "type": "observaciones directas",
+    "primary_enrollment_completed": true,
+    "backup_enrollment_completed": true,
+    "keyboard_layout": "LatinAmericanSpanish",
+    "final_screen": "GESTOR BLOQUEADO",
+    "confirmation": "Ambos enrolamientos terminaron; se seleccionó LATAM y la pantalla final mostró GESTOR BLOQUEADO."
+  },
+  "direct_observations": {
+    "type": "observaciones directas",
+    "confirmation": "El comportamiento coincidió con lo esperado; la adquisición terminó antes y el estado final fue GESTOR BLOQUEADO."
+  },
+  "restoration_result": "results/analisis_IT08C_restauracion/resultado_restauracion.json",
+  "limitations": [
+    "El perfil B no incluye UART FPM10A; el enrolamiento se registra mediante observaciones directas y la aceptacion posterior mediante OLED.",
+    "Las lecturas de registros primarios y cuatro indices no equivalen a volver a leer todos los registros de replica; la imagen completa de ambas se verifico en la captura de restauracion.",
+    "G es el contador de eventos guardados y no la generacion del repositorio; esta se obtuvo de los indices y del respaldo.",
+    "El corte de USB corresponde a las observaciones directas del procedimiento; el perfil B no mide VCC.",
+    "Las transiciones SPI de arranque no se interpretan como comandos SD sin decodificacion."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "IT-03E",
+  "scenario": "Cancelación del borrado de cuenta",
+  "verdict": "APROBADO",
+  "capture_sha256": "ec20e355c27f0a4aaff551d5020264f0f168622b318be0a43182a3daa29d195e",
+  "test_account": "RAPIDA 04/11/26-02",
+  "direct_observations": {
+    "NO_confirmado": true,
+    "regreso_al_menu_principal": true,
+    "cuenta_conservada": true,
+    "cuentas_despues": 15,
+    "direct_observation": "Se seleccionó NO; regreso al menú principal y la cuenta y el recuento de 15 se conservaron"
+  },
+  "digital_checks": {
+    "NO_selected": true,
+    "returned_to_main_menu": true,
+    "counter_15_exact": true,
+    "account_reopened": true,
+    "username_and_password_complete_lines_exact": true,
+    "eeprom_data_written_bytes": 0,
+    "record_reads_same_sha256_as_IT03D": 2
+  }
+}

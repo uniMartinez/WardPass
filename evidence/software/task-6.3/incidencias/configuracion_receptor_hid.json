@@ -1,0 +1,60 @@
+{
+  "incidencia": "Configuracion del receptor HID",
+  "estado_inicial": {
+    "resultado": "NOT_APPROVED",
+    "cuenta": "PRUEBA2",
+    "usuario_esperado": "USUARIO2",
+    "usuario_recibido": "usuario2",
+    "contrasena_coincidente": true,
+    "caracteres_esperados": 29,
+    "caracteres_recibidos": 29
+  },
+  "tratamiento": {
+    "cuenta": "PRUEBA2",
+    "usuario_esperado": "usuario2",
+    "firmware_modificado": false,
+    "receptor_modificado": false
+  },
+  "comprobacion_cierre": {
+    "resultado": "PASS",
+    "distribucion_teclado": "LatinAmericanSpanish",
+    "texto_esperado": "usuario2\tWCP@9rV?mb$H9EVxnkmk",
+    "texto_recibido": "usuario2\tWCP@9rV?mb$H9EVxnkmk",
+    "caracteres_esperados": 29,
+    "caracteres_recibidos": 29,
+    "comprobaciones": [
+      {
+        "nombre": "WINDOWS_LATAM_LAYOUT",
+        "aprobada": true
+      },
+      {
+        "nombre": "EXPECTED_TEXT",
+        "aprobada": true
+      },
+      {
+        "nombre": "NO_ADDITIONAL_CHARACTERS",
+        "aprobada": true
+      },
+      {
+        "nombre": "KEYS_RELEASED",
+        "aprobada": true
+      },
+      {
+        "nombre": "NO_REPEATED_KEYDOWN",
+        "aprobada": true
+      },
+      {
+        "nombre": "RECEIVER_FOCUS_MAINTAINED",
+        "aprobada": true
+      }
+    ],
+    "comprobaciones_aprobadas": 6,
+    "comprobaciones_fallidas": 0,
+    "duracion_observada_s": 3.006436700001359,
+    "teclas_pendientes": 0,
+    "teclas_presionadas_al_final": 0,
+    "eventos_keydown_repetidos": 0,
+    "liberaciones_sin_pulsacion": 0,
+    "datos_ficticios": true
+  }
+}

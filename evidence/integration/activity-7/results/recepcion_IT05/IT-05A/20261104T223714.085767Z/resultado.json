@@ -1,0 +1,25 @@
+{
+  "caso": "IT-05A",
+  "cuenta": "PRUEBA2",
+  "esperado": "",
+  "recibido": "",
+  "duracion_s": 20.03642530005891,
+  "motivo_fin": "VENTANA_COMPLETA",
+  "layout_final": "0000080A",
+  "comprobaciones": {
+    "ventana_completada": true,
+    "texto_exacto": true,
+    "teclado_latinoamericano": true,
+    "teclas_liberadas": true,
+    "sin_repeticion_de_tecla_retenida": true,
+    "eventos_correspondientes_al_caso": true
+  },
+  "resultado_receptor": "PASS",
+  "eventos": [],
+  "teclas_sistema_al_final": [],
+  "alcance": "Eventos recibidos en este cuadro durante la ventana de observación. La acción del prototipo se contrasta con la captura .sr y las observaciones directas. Este programa no identifica el dispositivo USB que originó cada evento.",
+  "archivos_programa_sha256": {
+    "receptor_it05.py": "a80d78167d094ed24a39fecada83a2deec24da086a74643533043093e6d3c764",
+    "comparacion_hid.py": "88d2b9bb560e585d55e9bcac29fc46c8523eeae0cde5dcaa8ded07276c693173"
+  }
+}

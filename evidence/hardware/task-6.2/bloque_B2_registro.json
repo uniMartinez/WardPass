@@ -1,0 +1,16 @@
+{
+  "block": "B2",
+  "scope": "Clic, pulsación larga, doble clic y cancelación en editor de clave, sin FIN ni verificación de contraseña",
+  "status": "COMPLETE_BY_DIRECT_OBSERVATION",
+  "observations": {
+    "editor_opened": "CLAVE MAESTRA",
+    "single_click_result": "Aparece asterisco",
+    "long_press_result": "Desaparece asterisco",
+    "double_click_open_result": "Aparece menú de acciones",
+    "double_click_close_result": "Regresa a clave maestra",
+    "cancel_result": "Regresa a gestor bloqueado"
+  },
+  "verdict": "PASS_BY_DIRECT_OBSERVATION",
+  "evidence_basis": "Seis resultados registrados mediante observación directa en respuesta a la secuencia indicada; sin adquisición directa de pantalla o señales",
+  "scope_limit": "Comprobación funcional de los gestos y de la cancelación. No mide tiempos exactos, rebote ni frecuencia; no se deduce una autenticación correcta o una prueba de credenciales."
+}

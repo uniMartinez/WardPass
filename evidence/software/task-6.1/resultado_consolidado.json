@@ -1,0 +1,324 @@
+{
+  "fecha_utc": "2026-11-03T05:48:06.282723+00:00",
+  "grupo": "all",
+  "acceso_a_hardware": false,
+  "solo_compilacion": false,
+  "incluye_bancos_complementarios": true,
+  "control_negativo_del_reportador": true,
+  "resultados_principales": {
+    "casos": 58,
+    "comprobaciones": 1029,
+    "fallos": 0,
+    "casos_fallidos": 0,
+    "grupos": {
+      "01": [
+        {
+          "nombre": "PBKDF2 HMAC SHA256 coincide con vector conocido",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "HKDF SHA256 coincide con RFC 5869 caso 1",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "clave biometrica permanece separada y estable antes del segundo factor",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "PBKDF2 370000: referencia independiente con clave ficticia",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Politica: restauracion maestra usa 370000 y persiste",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Politica: alta maestra usa 370000 y conserva separacion biometrica",
+          "resultado": "PASS"
+        }
+      ],
+      "02": [
+        {
+          "nombre": "AES GCM rechaza una etiqueta alterada",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "AES GCM recupera el texto y rechaza ciphertext y AAD alterados",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "comparacion constante y borrado seguro manejan datos sensibles",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "AES GCM: el repositorio rechaza registro alterado y limpia su salida",
+          "resultado": "PASS"
+        }
+      ],
+      "06": [
+        {
+          "nombre": "generador respeta limites y categorias",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "canvas uses SSD1306 page order and clips coordinates",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "renderer applies fixed grid and selected row",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "text uses confirmed vertical origins",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "font distinguishes lowercase and renders carousel brackets",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "lowercase glyphs use the seventh raster row",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "uppercase and digit glyphs use six rows",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "symbol glyphs use the 5x7 cell and stay distinct",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "progress footer maps zero half and full values",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "fingerprint phases add procedural detail",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "clear sensitive erases the complete framebuffer",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "animation advances without blocking between intervals",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "ProductController::edit_text: cancelar restaura y terminar conserva",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "ProductController::confirm: NO inicial y SI explicito",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "ProductController::edit_text: argumentos invalidos y buffer lleno con centinelas",
+          "resultado": "PASS"
+        }
+      ],
+      "05": [
+        {
+          "nombre": "paquete FPM10A codifica longitud y checksum",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "FPM10A rechaza encabezado longitud y checksum invalidos",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "FPM10A construye y valida paquetes DATA y END_DATA",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Biometria logica: dos coincidencias, mismo id y ventana de 120 s",
+          "resultado": "PASS"
+        }
+      ],
+      "04": [
+        {
+          "nombre": "geometria EEPROM respeta limites y paginas de 128 bytes",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "puntos de fallo se consumen en el impacto configurado",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "boveda gestiona indices alternos y limite de 31 cuentas",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "boveda recupera un indice A corrupto desde la replica",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "boveda exige confirmacion antes de escribir en modo degradado",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Repositorio: llenar 31 cuentas, rechazar la 32 y releer campos",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Repositorio: actualizar, eliminar y reabrir conserva el estado",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Repositorio: ambos indices primarios corruptos se reparan desde Backup",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Repositorio: lectura y escritura degradada con Primary ausente",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Repositorio: clave incorrecta no formatea ni modifica memorias",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Repositorio: fallo antes del indice conserva la cuenta confirmada",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Repositorio: indice Primary fallido recupera la generacion confirmada en Backup",
+          "resultado": "PASS"
+        }
+      ],
+      "07": [
+        {
+          "nombre": "mapas HID distinguen US y espanol latinoamericano",
+          "resultado": "PASS"
+        }
+      ],
+      "03": [
+        {
+          "nombre": "autenticacion exige dos coincidencias dentro de la ventana",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "autenticacion exige el mismo template id",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "autenticacion rechaza coincidencia fuera de la ventana",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "intentos fallidos sobreviven reinicializacion y activan bloqueo",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Autenticacion: contrasena incorrecta, bloqueo 5 y bloqueo 10",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "ProductController::next_event: limite real de 120 s aislado",
+          "resultado": "PASS"
+        }
+      ],
+      "08": [
+        {
+          "nombre": "RecoveryBackupStore: A/B, secretos, corrupcion y commit interrumpido",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Restauracion: cuentas completas, bloqueo biometrico y reapertura",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Restauracion: maestra incorrecta no escribe EEPROM ni configura destino",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Restauracion: 13 grupos incorrectos no autorizan escritura",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Restauracion: imagen B corrupta recupera las cuentas confirmadas de A",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Restauracion: ambas imagenes alteradas no configuran destino",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Restauracion: no sobrescribe un destino ya configurado",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Restauracion: fallo de EEPROM no publica credencial ni exito",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Sincronizacion: generacion sin cambios no crea un respaldo nuevo",
+          "resultado": "PASS"
+        },
+        {
+          "nombre": "Restauracion: politica actual y reintento tras fallo EEPROM",
+          "resultado": "PASS"
+        }
+      ]
+    }
+  },
+  "bancos_complementarios": [
+    {
+      "banco": "retry_lockout",
+      "casos": 74,
+      "fallos": 0,
+      "resultado": "PASS"
+    },
+    {
+      "banco": "session_led",
+      "casos": 30,
+      "fallos": 0,
+      "resultado": "PASS"
+    },
+    {
+      "banco": "account_edit",
+      "casos": 30,
+      "fallos": 0,
+      "resultado": "PASS"
+    },
+    {
+      "banco": "account_view",
+      "casos": 24,
+      "fallos": 0,
+      "resultado": "PASS"
+    },
+    {
+      "banco": "backup_reminder",
+      "casos": 51,
+      "fallos": 0,
+      "resultado": "PASS"
+    },
+    {
+      "banco": "audit",
+      "casos": 49,
+      "fallos": 0,
+      "resultado": "PASS"
+    },
+    {
+      "banco": "quick_account",
+      "casos": 18,
+      "fallos": 0,
+      "resultado": "PASS"
+    },
+    {
+      "banco": "hid_account_flow",
+      "casos": 14,
+      "fallos": 0,
+      "resultado": "PASS"
+    },
+    {
+      "banco": "hid_transport",
+      "casos": 24,
+      "fallos": 0,
+      "resultado": "PASS"
+    }
+  ],
+  "casos_ejecutados": 372,
+  "codigo_salida": 0,
+  "resultado": "PASS_SOFTWARE",
+  "fuentes_sin_cambios": true
+}

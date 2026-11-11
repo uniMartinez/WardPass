@@ -1,0 +1,51 @@
+{
+  "builds": [
+    {
+      "name": "retry_lockout_tests",
+      "build_exit": 0,
+      "tests_started": true,
+      "expected_cases": 66,
+      "test_exit": 0,
+      "cases": 66,
+      "failures": 0
+    },
+    {
+      "name": "capture_tests",
+      "build_exit": 0,
+      "tests_started": true,
+      "expected_cases": 8,
+      "test_exit": 0,
+      "cases": 8,
+      "failures": 0
+    }
+  ],
+  "tests_started": true,
+  "expected_cases": 74,
+  "hardware_accessed": false,
+  "inputs_unchanged": true,
+  "provider_sha256": "563d368366624ce1d3e97d696363ad2dbf4d86967e0dd476bcb318ae041961c0",
+  "artifacts": {
+    "capture_function.inc": "ce398b1112e13c7c336a8fb966060c91ba0ce11808e2ccaf42845631c372135c",
+    "capture_tests-build.log": "b94f2078401cf04fdf4720a9f4e8cf7946fc2ef8a34885fd061976d2dcd8502b",
+    "capture_tests-tests.log": "78246ba1696172edf7a8ac26c250d728c5e323259a93d40bb58181e58adb500c",
+    "capture_tests.cmd": "29a06e92b57e962ffe622c4dbff2072e5f826445b25df0e632271c1eb6e2e68d",
+    "capture_tests.exe": "5c734bc8ce1943bd36b99a0db06f78e6bca8ec2ebe3088f2a01f021b7cf6f75e",
+    "capture_tests.rsp": "c2077e8e6cadf1a2e2baca6183f2c7f694c2f2808ff6ee3f307623b16a37ebf2",
+    "inputs-after.json": "7f5b2e8e8e04bfeca9f4c9ed2983f8dc6ac8f18968e87317ca2cc2b12065f749",
+    "inputs-before.json": "7f5b2e8e8e04bfeca9f4c9ed2983f8dc6ac8f18968e87317ca2cc2b12065f749",
+    "product_functions.inc": "63d1348e34c40b52d639f177c4009f34e805060388800e056c405e1acc343c7c",
+    "retry_lockout_tests-build.log": "94496c5fcb7baf6c6f275b473b03545b8480d2abdf6b3ea91684dee25224e699",
+    "retry_lockout_tests-tests.log": "2af27815b849db559b59800ef81a67022f904c82f334004ec14ee1aa058dbf7d",
+    "retry_lockout_tests.cmd": "341b5958586aaddca5b6253aa088cd4e59114969ca0375b66f62ec60cd31711c",
+    "retry_lockout_tests.exe": "1f633975a2052ef622e429e76dd4aaabbbb6b936e44289b855c3535286c0d593",
+    "retry_lockout_tests.rsp": "4f66ad70f2e7cec82c99fd36afb0d78a60ddd82b9b114aeb0078a198af5d2d45",
+    "capture_tests-obj/capture_tests.obj": "e32fec1c40eb6c712e7f0766b70736e0d455b08556fecf0b878e9c48fed71bb2",
+    "retry_lockout_tests-obj/authentication_service.obj": "3650ea6caae811e05c6e770f001cc507d190eeba1e2134fb66587adc0d23ecb4",
+    "retry_lockout_tests-obj/biometric_authentication_service.obj": "e651efadad34d738bb01571f18d75c24fb4f49b8087a1d6dcf6a7ff7e30462e5",
+    "retry_lockout_tests-obj/clock.obj": "7962c831e4a7e2ebbc297cd8e8b664c41a296dd9530a79c6727ac5217441dd47",
+    "retry_lockout_tests-obj/crypto_service.obj": "003063927d9bfc253bac23338ca570858dc10d056e330e049ab96d5f988a9473",
+    "retry_lockout_tests-obj/platform.obj": "8598801769f7204d0c8c83f2e5df5b99f30ce22d10b6961455d172603b9fe35a",
+    "retry_lockout_tests-obj/retry_lockout_tests.obj": "75a16cd15dd08513d082a2aaf21720190c2d6a2ac8220a1667c0c9ec0cfa78ec",
+    "retry_lockout_tests-obj/rtc_lockout_timer.obj": "92b7318d2e94bd8a7020954bfade3cb1877048f24e2826ea73357d556a47fcd0"
+  }
+}

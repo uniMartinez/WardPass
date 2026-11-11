@@ -1,0 +1,59 @@
+{
+  "id": "IT-06",
+  "state": "COMPLETED",
+  "verdict": "APROBADO",
+  "functional_subcases": 2,
+  "approved_subcases": 2,
+  "profile": "C",
+  "subcases": [
+    {
+      "id": "IT-06A",
+      "scenario": "Cierre manual y nueva solicitud de autenticación",
+      "verdict": "APROBADO",
+      "capture_file": "logic-analyzer/IT_06A_cierre_manual.sr",
+      "capture_sha256": "886b306a633d5380d2d61f3112c723d63ca8ab5a26e42a5107e71711426d2ad5",
+      "result_file": "results/analisis_IT06A/resultado_IT06A.json",
+      "result_sha256": "65592d245ef672d17d4f6bd4285f6825a11c9085ea36f018f2bd6d5421cc4250",
+      "original_capture_hash_verified": true
+    },
+    {
+      "id": "IT-06B",
+      "scenario": "Bloqueo por inactividad y nueva solicitud de autenticación",
+      "verdict": "APROBADO",
+      "capture_file": "logic-analyzer/IT_06B_bloqueo_inactvidad.sr",
+      "capture_sha256": "b7088ace53c976f29743f07ef43f646b3b8f2fbb693ea28d61109a50f53a082a",
+      "result_file": "results/analisis_IT06B/resultado_IT06B.json",
+      "result_sha256": "723b12c0f65d2e0ee1fc5b18799f1d8861445e5074e21af288c39085cefce384",
+      "original_capture_hash_verified": true
+    }
+  ],
+  "scope": "Cierre manual, bloqueo automático por inactividad y solicitud de autenticación posterior en ambos recorridos.",
+  "idle_timing": {
+    "reference": "Última transición física de CLK/DT antes del envío de ANADIR",
+    "last_encoder_transition_s": 1.314277,
+    "ANADIR_frame_completed_s": 1.327511,
+    "first_black_frame_started_s": 121.3338475,
+    "GESTOR_BLOQUEADO_frame_completed_s": 121.3712955,
+    "last_encoder_to_first_black_frame_s": 120.0195705,
+    "last_encoder_to_locked_frame_completed_s": 120.0570185,
+    "ANADIR_completed_to_locked_completed_s": 120.0437845,
+    "firmware_timeout_ms": 120000,
+    "event_receive_wait_ms": 100,
+    "configured_FreeRTOS_tick_hz": 100,
+    "sampling_interval_s": 5e-7,
+    "physical_clock_calibration_available": false,
+    "internal_expiry_tick_measured": false,
+    "interpretation": "Intervalos externos próximos a 120 s. Incluyen detección y transmisión de pantalla; no representan una lectura exacta del instante interno de vencimiento."
+  },
+  "LED_evidence": {
+    "source": "observaciones directas",
+    "before": "verde",
+    "after": "rojo"
+  },
+  "limits": [
+    "La medición de inactividad es externa e incluye actualización de pantalla.",
+    "No se mide directamente el instante interno de vencimiento ni la eliminación de claves en RAM.",
+    "El LED no está conectado al analizador.",
+    "La captura no identifica el binario instalado ni conserva el ajuste del disparo."
+  ]
+}

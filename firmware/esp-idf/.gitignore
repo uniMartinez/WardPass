@@ -1,0 +1,17 @@
+# Salidas regenerables de ESP-IDF.
+build/
+build-*/
+build_*/
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# Configuración local de editores.
+.vscode/
+.idea/
+
+# Cachés locales.
+__pycache__/
+*.pyc
+.venv/
+.venv-*/

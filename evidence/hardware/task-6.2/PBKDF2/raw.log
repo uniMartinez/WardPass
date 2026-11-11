@@ -1,0 +1,10 @@
+{"type":"ready","bank":"PBKDF2_370000","elf":"5044e06ec72d660e6a242bd8d932069f7d739780d645c42a3082a89d30838301","mac":"a0:f2:62:ec:a6:2c","cpu_mhz":240,"profile":"C370","sha_hw":true,"app_opt":"-O2","crypto_opt":"-O2"}
+{"type":"begin","route":"PSA","cpu_mhz":240,"configurations":[370000],"repetitions":3,"profile":"C370","sha_hw":true,"app_opt":"-O2","crypto_opt":"-O2"}
+{"type":"kat","route":"PSA","pass":true,"error":0}
+{"type":"sample_start","round":1,"iterations":370000}
+{"type":"sample","round":1,"route":"PSA","iterations":370000,"elapsed_us":31547738,"error":0,"output_hex":"8d2fd21f29d19699fece5f421003177945af85faeb73bc18a964941dec1fca29","output_ok":true}
+{"type":"sample_start","round":2,"iterations":370000}
+{"type":"sample","round":2,"route":"PSA","iterations":370000,"elapsed_us":31551173,"error":0,"output_hex":"8d2fd21f29d19699fece5f421003177945af85faeb73bc18a964941dec1fca29","output_ok":true}
+{"type":"sample_start","round":3,"iterations":370000}
+{"type":"sample","round":3,"route":"PSA","iterations":370000,"elapsed_us":31544142,"error":0,"output_hex":"8d2fd21f29d19699fece5f421003177945af85faeb73bc18a964941dec1fca29","output_ok":true}
+{"type":"done","valid":true,"its_calls":0,"samples":3}

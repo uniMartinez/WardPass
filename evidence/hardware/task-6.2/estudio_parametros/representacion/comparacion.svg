@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="570" viewBox="0 0 930 570">
+<rect width="930" height="570" fill="white"/>
+<g font-family="Arial, sans-serif" font-size="15" fill="#171717">
+<text x="465" y="30" text-anchor="middle" font-size="22">PBKDF2 PSA a 240 MHz: SHA y optimización</text>
+<circle cx="105" cy="65" r="5" fill="#175c9e"/>
+<text x="117" y="70">Perfil A</text>
+<circle cx="315" cy="65" r="5" fill="#ac352f"/>
+<text x="327" y="70">Perfil B</text>
+<circle cx="525" cy="65" r="5" fill="#23794b"/>
+<text x="537" y="70">Perfil C</text>
+<circle cx="735" cy="65" r="5" fill="#7c4596"/>
+<text x="747" y="70">Perfil D</text>
+<line x1="100" y1="450.0" x2="830" y2="450.0" stroke="#dddddd"/>
+<text x="88" y="455.0" text-anchor="end">0</text>
+<line x1="100" y1="380.0" x2="830" y2="380.0" stroke="#dddddd"/>
+<text x="88" y="385.0" text-anchor="end">12</text>
+<line x1="100" y1="310.0" x2="830" y2="310.0" stroke="#dddddd"/>
+<text x="88" y="315.0" text-anchor="end">24</text>
+<line x1="100" y1="240.0" x2="830" y2="240.0" stroke="#dddddd"/>
+<text x="88" y="245.0" text-anchor="end">36</text>
+<line x1="100" y1="170.0" x2="830" y2="170.0" stroke="#dddddd"/>
+<text x="88" y="175.0" text-anchor="end">48</text>
+<line x1="100" y1="100.0" x2="830" y2="100.0" stroke="#dddddd"/>
+<text x="88" y="105.0" text-anchor="end">60</text>
+<text x="100.0" y="478" text-anchor="middle">100.000</text>
+<text x="209.5" y="478" text-anchor="middle">175.000</text>
+<text x="392.0" y="478" text-anchor="middle">300.000</text>
+<text x="830.0" y="478" text-anchor="middle">600.000</text>
+<path d="M 100 100 V 450 H 830" fill="none" stroke="#171717"/>
+<text x="465" y="514" text-anchor="middle">Iteraciones</text>
+<text x="27" y="285" text-anchor="middle" transform="rotate(-90 27 285)">Tiempo de derivación (s)</text>
+<polyline points="100.0,398.6324113888889 209.5,360.1064044444445 392.0,295.9165911111111 830.0,141.81530888888886" fill="none" stroke="#175c9e" stroke-width="2"/>
+<line x1="100.0" y1="398.6403525" x2="100.0" y2="398.62818416666664" stroke="#175c9e" stroke-width="2"/>
+<path d="M 95.0 398.6403525 H 105.0 M 95.0 398.62818416666664 H 105.0" fill="none" stroke="#175c9e"/>
+<circle cx="100.0" cy="398.6324113888889" r="4" fill="#175c9e"/>
+<line x1="209.5" y1="360.11479083333336" x2="209.5" y2="360.09473" stroke="#175c9e" stroke-width="2"/>
+<path d="M 204.5 360.11479083333336 H 214.5 M 204.5 360.09473 H 214.5" fill="none" stroke="#175c9e"/>
+<circle cx="209.5" cy="360.1064044444445" r="4" fill="#175c9e"/>
+<line x1="392.0" y1="295.9337625" x2="392.0" y2="295.88423166666666" stroke="#175c9e" stroke-width="2"/>
+<path d="M 387.0 295.9337625 H 397.0 M 387.0 295.88423166666666 H 397.0" fill="none" stroke="#175c9e"/>
+<circle cx="392.0" cy="295.9165911111111" r="4" fill="#175c9e"/>
+<line x1="830.0" y1="141.87839249999996" x2="830.0" y2="141.75826666666666" stroke="#175c9e" stroke-width="2"/>
+<path d="M 825.0 141.87839249999996 H 835.0 M 825.0 141.75826666666666 H 835.0" fill="none" stroke="#175c9e"/>
+<circle cx="830.0" cy="141.81530888888886" r="4" fill="#175c9e"/>
+<polyline points="100.0,393.9322847222222 209.5,351.8824369444444 392.0,281.7995997222222 830.0,113.60064805555555" fill="none" stroke="#ac352f" stroke-width="2"/>
+<line x1="100.0" y1="393.93245" x2="100.0" y2="393.9321933333333" stroke="#ac352f" stroke-width="2"/>
+<path d="M 95.0 393.93245 H 105.0 M 95.0 393.9321933333333 H 105.0" fill="none" stroke="#ac352f"/>
+<circle cx="100.0" cy="393.9322847222222" r="4" fill="#ac352f"/>
+<line x1="209.5" y1="351.8824525" x2="209.5" y2="351.88241166666666" stroke="#ac352f" stroke-width="2"/>
+<path d="M 204.5 351.8824525 H 214.5 M 204.5 351.88241166666666 H 214.5" fill="none" stroke="#ac352f"/>
+<circle cx="209.5" cy="351.8824369444444" r="4" fill="#ac352f"/>
+<line x1="392.0" y1="281.799625" x2="392.0" y2="281.7995841666667" stroke="#ac352f" stroke-width="2"/>
+<path d="M 387.0 281.799625 H 397.0 M 387.0 281.7995841666667 H 397.0" fill="none" stroke="#ac352f"/>
+<circle cx="392.0" cy="281.7995997222222" r="4" fill="#ac352f"/>
+<line x1="830.0" y1="113.60065583333329" x2="830.0" y2="113.60063833333334" stroke="#ac352f" stroke-width="2"/>
+<path d="M 825.0 113.60065583333329 H 835.0 M 825.0 113.60063833333334 H 835.0" fill="none" stroke="#ac352f"/>
+<circle cx="830.0" cy="113.60064805555555" r="4" fill="#ac352f"/>
+<polyline points="100.0,402.5691025 209.5,367.00430555555556 392.0,307.72263944444444 830.0,165.43911500000002" fill="none" stroke="#23794b" stroke-width="2"/>
+<line x1="100.0" y1="402.5735183333333" x2="100.0" y2="402.56081333333333" stroke="#23794b" stroke-width="2"/>
+<path d="M 95.0 402.5735183333333 H 105.0 M 95.0 402.56081333333333 H 105.0" fill="none" stroke="#23794b"/>
+<circle cx="100.0" cy="402.5691025" r="4" fill="#23794b"/>
+<line x1="209.5" y1="367.00469833333335" x2="209.5" y2="367.00357833333334" stroke="#23794b" stroke-width="2"/>
+<path d="M 204.5 367.00469833333335 H 214.5 M 204.5 367.00357833333334 H 214.5" fill="none" stroke="#23794b"/>
+<circle cx="209.5" cy="367.00430555555556" r="4" fill="#23794b"/>
+<line x1="392.0" y1="307.72306333333336" x2="392.0" y2="307.7222875" stroke="#23794b" stroke-width="2"/>
+<path d="M 387.0 307.72306333333336 H 397.0 M 387.0 307.7222875 H 397.0" fill="none" stroke="#23794b"/>
+<circle cx="392.0" cy="307.72263944444444" r="4" fill="#23794b"/>
+<line x1="830.0" y1="165.44447000000002" x2="830.0" y2="165.4303533333333" stroke="#23794b" stroke-width="2"/>
+<path d="M 825.0 165.44447000000002 H 835.0 M 825.0 165.4303533333333 H 835.0" fill="none" stroke="#23794b"/>
+<circle cx="830.0" cy="165.43911500000002" r="4" fill="#23794b"/>
+<polyline points="100.0,394.26152583333334 209.5,352.45893555555557 392.0,282.7883944444444 830.0,115.5787177777778" fill="none" stroke="#7c4596" stroke-width="2"/>
+<line x1="100.0" y1="394.2617125" x2="100.0" y2="394.2614208333333" stroke="#7c4596" stroke-width="2"/>
+<path d="M 95.0 394.2617125 H 105.0 M 95.0 394.2614208333333 H 105.0" fill="none" stroke="#7c4596"/>
+<circle cx="100.0" cy="394.26152583333334" r="4" fill="#7c4596"/>
+<line x1="209.5" y1="352.458955" x2="209.5" y2="352.4589083333333" stroke="#7c4596" stroke-width="2"/>
+<path d="M 204.5 352.458955 H 214.5 M 204.5 352.4589083333333 H 214.5" fill="none" stroke="#7c4596"/>
+<circle cx="209.5" cy="352.45893555555557" r="4" fill="#7c4596"/>
+<line x1="392.0" y1="282.78842166666664" x2="392.0" y2="282.78838083333335" stroke="#7c4596" stroke-width="2"/>
+<path d="M 387.0 282.78842166666664 H 397.0 M 387.0 282.78838083333335 H 397.0" fill="none" stroke="#7c4596"/>
+<circle cx="392.0" cy="282.7883944444444" r="4" fill="#7c4596"/>
+<line x1="830.0" y1="115.57872750000001" x2="830.0" y2="115.57871" stroke="#7c4596" stroke-width="2"/>
+<path d="M 825.0 115.57872750000001 H 835.0 M 825.0 115.57871 H 835.0" fill="none" stroke="#7c4596"/>
+<circle cx="830.0" cy="115.5787177777778" r="4" fill="#7c4596"/>
+<text x="465" y="548" text-anchor="middle">Media de 3 muestras y rango mínimo–máximo. Líneas entre medias medidas.</text>
+</g></svg>

@@ -1,0 +1,24 @@
+{
+  "build_exit": 0,
+  "tests_started": true,
+  "expected_cases": 30,
+  "hardware_accessed": false,
+  "scope": "extracted_edit_methods_real_reminder_controlled_IO_not_full_product",
+  "test_exit": 0,
+  "timed_out": false,
+  "cases": 30,
+  "failures": 0,
+  "inputs_unchanged": true,
+  "artifacts": {
+    "account.inc": "f893103eddb8c84c411688d6db9946fc71f76342024314625df73efd6aaf9785",
+    "account_edit_tests.exe": "28c0452efce5a8ba5afd906dd44da6dcb331b8b4eabdea3d436b5077cc617968",
+    "backup_reminder.obj": "d80b97b9364eec65a75b41af4b7dc37346b9ff53be85a456f2957dabc2e65d40",
+    "build.log": "b33c5c387120b14479451b0ce13b3614c5e82fed8d8d60aa7c6bacbaa0ed9382",
+    "compile.cmd": "302aadcbc0638c6c187bc27d07ac79b6e2ba04b6e858839979a626b074210ee0",
+    "compile.rsp": "9159f892a76a89675067528b11664f1d39a56ac6845047c60053c8aa1676f38f",
+    "edit_tests.obj": "68222f74e6ffbf7d56a1a72fb526d31d2794af4e5c80e27d480ffa1e6f57d50a",
+    "inputs-before.json": "477d8e499e20f56a2c9d416b465cb47b71e23a8f28f1a1a3eb39b02db0cb3795",
+    "product_functions.inc": "9af98573247f12657c21dbd9bc2713387973301bf95522b8616f8284724d9931",
+    "tests.log": "7aa7e40ab83090b68fed7ec7020b7b0f266783c0bccc2bd2478bd52345828448"
+  }
+}

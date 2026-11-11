@@ -1,0 +1,10 @@
+menu "Soporte de pruebas de WardPass"
+
+config VAULT_TEST_HOOKS
+    bool "Habilitar puntos internos de inyeccion de fallos"
+    default n
+    help
+        Habilita puntos controlados para pruebas de recuperacion. Debe
+        permanecer deshabilitado en compilaciones normales y de produccion.
+
+endmenu

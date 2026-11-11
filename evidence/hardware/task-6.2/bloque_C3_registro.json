@@ -1,0 +1,32 @@
+{
+  "block": "C3",
+  "scope": "Avance del RTC mediante dos marcas de eventos de auditoría y sus tiempos monotónicos en el mismo arranque",
+  "status": "COMPLETE_BY_DIRECT_OBSERVATIONS",
+  "observations": {
+    "first_event": {
+      "record_header": "LOG 1/64 GUARD",
+      "event": "SESION ABIERTA",
+      "result": "ESP_OK",
+      "rtc_page_text": "FECHA RTC LOCAL",
+      "rtc_datetime_literal": "02/11/2026 00:17:21",
+      "rtc_datetime_iso_local": "2026-11-02T00:17:21",
+      "timezone_not_encoded_in_display": true,
+      "boot_number": 45,
+      "monotonic_ms": 2221288
+    },
+    "second_event": {
+      "record_header": "LOG 1/64 GUARD",
+      "event": "SESION ABIERTA",
+      "result": "ESP_OK",
+      "rtc_page_text": "FECHA RTC LOCAL",
+      "rtc_datetime_literal": "02/11/2026 00:35:46",
+      "rtc_datetime_iso_local": "2026-11-02T00:35:46",
+      "timezone_not_encoded_in_display": true,
+      "boot_number": 45,
+      "monotonic_ms": 3325469
+    }
+  },
+  "verdict": "PASS_BY_DIRECT_OBSERVATIONS",
+  "scope_limit": "Comprobación funcional del RTC utilizado al fechar eventos a través del firmware y la auditoría; no mide alimentación, deriva prolongada, retención de pila ni todas las funciones del temporizador",
+  "evidence_basis": "Dos marcas guardadas de eventos mediante observación directa y comparación aritmética local"
+}

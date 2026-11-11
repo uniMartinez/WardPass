@@ -1,0 +1,23 @@
+{
+  "id": "IT-03F",
+  "scenario": "Borrado confirmado de cuenta ficticia",
+  "verdict": "APROBADO",
+  "capture_sha256": "d52a1343220d18ecbb869ef138f2e8a14cc9666d5b64b20722096d8d73e2b096",
+  "deleted_account": "RAPIDA 04/11/26-02",
+  "direct_observations": {
+    "comportamiento_esperado": true,
+    "cuentas_antes": 15,
+    "cuentas_despues": 14,
+    "direct_observation": "El recuento paso de 15 a 14"
+  },
+  "digital_checks": {
+    "SI_selected": true,
+    "deleted_notice_and_ESP_OK": true,
+    "new_index_count": 14,
+    "replicated_index_readbacks_match": 2,
+    "only_target_occupied_bit_removed": true,
+    "remaining_records_unchanged": 14,
+    "normal_username_complete_line_exact": true
+  },
+  "deletion_scope": "Eliminación lógica mediante índice; no se presenta como sobreescritura física del registro."
+}

@@ -1,0 +1,26 @@
+{
+  "incidencia": "Consolidacion de resultados",
+  "estado_inicial": {
+    "casos_ejecutados": 372,
+    "casos_principales": 58,
+    "comprobaciones_principales": 1029,
+    "casos_complementarios": 314,
+    "fallos_de_caso": 0,
+    "banco": "backup_reminder",
+    "casos_observados": 51,
+    "resultado_consolidado": "NO_APROBADO"
+  },
+  "tratamiento": {
+    "conteo_esperado_backup_reminder": 51,
+    "fuentes_modificadas": false
+  },
+  "comprobacion_cierre": {
+    "casos_ejecutados": 372,
+    "casos_principales": 58,
+    "casos_complementarios": 314,
+    "fallos": 0,
+    "resultado": "APROBADO",
+    "fuentes_sin_cambios": true,
+    "evidencia": "software/task-6.1/resultado_consolidado.json"
+  }
+}

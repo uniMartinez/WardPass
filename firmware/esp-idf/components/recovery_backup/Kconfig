@@ -1,0 +1,35 @@
+menu "Vault recovery microSD"
+
+    choice VAULT_RECOVERY_SDSPI_PROFILE
+        prompt "Perfil SDSPI de recuperacion del producto"
+        default VAULT_RECOVERY_SDSPI_PRODUCT
+        help
+            Selecciona el mapa GPIO que ProductController puede activar solo
+            despues de una solicitud local explicita. El perfil de desarrollo
+            GPIO5/7/9/3 no se ofrece aqui porque colisiona con el bus OLED/RTC,
+            el LED verde y WP de la EEPROM secundaria del mapa actual.
+            El perfil de producto queda habilitado de forma predeterminada;
+            esto no inicializa la tarjeta ni escribe en ella al arrancar.
+
+        config VAULT_RECOVERY_SDSPI_DISABLED
+            bool "Deshabilitado"
+            help
+                Compila los flujos y contratos de recuperacion, pero no permite
+                inicializar SDSPI desde ProductController.
+
+        config VAULT_RECOVERY_SDSPI_PRODUCT
+            bool "Producto: SCLK40 MOSI41 MISO42 CS39"
+            help
+                Habilita el perfil de producto documentado. El cableado debe
+                validarse en el hardware final.
+    endchoice
+
+    config VAULT_RECOVERY_DIAGNOSTICS
+        bool "Diagnostico temporal de restauracion por OLED"
+        default n
+        help
+            Muestra solamente etapas y codigos de error de restauracion y de
+            las ranuras A/B. No muestra claves ni contenido de cuentas y no
+            modifica validaciones, seleccion, escrituras ni reintentos.
+
+endmenu

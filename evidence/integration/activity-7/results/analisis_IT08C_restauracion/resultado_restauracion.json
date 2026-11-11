@@ -1,0 +1,189 @@
+{
+  "id": "IT-08C",
+  "capture_role": "RESTORATION_BEFORE_ENROLLMENT",
+  "restoration_stage_verdict": "APROBADO",
+  "whole_subcase_verdict": null,
+  "state": "RESTORATION_VERIFIED_AWAITING_LOCAL_ENROLLMENT_AND_ACCOUNT_CHECKS",
+  "capture": "logic-analyzer/IT_08C_restauracion.sr",
+  "capture_sha256": "9cecb71bb6a74dd2fe1761e3d0309a0d5502ce1cddbc82f9da6083bf2d26750d",
+  "initialization_capture": "logic-analyzer/IT_08C_inicio.sr",
+  "initialization_capture_sha256": "90504ed691e86e99506c6adf7f71d01a3641efa9df57d3367195f130995c9347",
+  "sample_rate_hz": 8000000,
+  "samples": 1165166080,
+  "duration_s": 145.64576,
+  "stored_transitions": 10218037,
+  "SPI": {
+    "commands": 578,
+    "command_counts": {
+      "13": 289,
+      "17": 256,
+      "18": 33
+    },
+    "embedded_CMD12": 33,
+    "read_blocks": 520,
+    "written_blocks": 0
+  },
+  "EEPROM": {
+    "0x50": {
+      "name": "principal",
+      "write_transactions": 1024,
+      "write_data_bytes": 65536,
+      "read_transactions": 132,
+      "read_data_bytes": 67584,
+      "unique_written_bytes": 65536,
+      "unique_verified_after_write_bytes": 65536,
+      "written_image_sha256": "3c443dd4e14596c95135b52552a9a5f36218733aaed376869ce2ac1372391897",
+      "all_writes_match_reference": true,
+      "all_data_write_acks": true,
+      "all_reads_match_reference": true,
+      "all_reads_match_preceding_writes": true,
+      "first_write_s": 86.9728805,
+      "last_write_s": 99.383609875,
+      "first_read_s": 99.3899635,
+      "last_read_s": 105.66874125,
+      "full_verification_first_s": 105.38286,
+      "address_probes": 0,
+      "address_probe_nacks": 0
+    },
+    "0x51": {
+      "name": "respaldo",
+      "write_transactions": 1024,
+      "write_data_bytes": 65536,
+      "read_transactions": 132,
+      "read_data_bytes": 67584,
+      "unique_written_bytes": 65536,
+      "unique_verified_after_write_bytes": 65536,
+      "written_image_sha256": "3c443dd4e14596c95135b52552a9a5f36218733aaed376869ce2ac1372391897",
+      "all_writes_match_reference": true,
+      "all_data_write_acks": true,
+      "all_reads_match_reference": true,
+      "all_reads_match_preceding_writes": true,
+      "first_write_s": 68.562527625,
+      "last_write_s": 80.97340325,
+      "first_read_s": 80.979846875,
+      "last_read_s": 105.763945125,
+      "full_verification_first_s": 86.972768875,
+      "address_probes": 0,
+      "address_probe_nacks": 0
+    }
+  },
+  "selected_slot": "A",
+  "generation": 26,
+  "account_count": 14,
+  "selected_image_sha256": "3c443dd4e14596c95135b52552a9a5f36218733aaed376869ce2ac1372391897",
+  "slot_A": {
+    "metadata": {
+      "generation": 26,
+      "slot": "A",
+      "iterations": 370000,
+      "image_sha256": "3c443dd4e14596c95135b52552a9a5f36218733aaed376869ce2ac1372391897",
+      "wrapper_sha256": "2206430e7e80ac9576037b5c8585adcafc09bebfa1657c5ef8d5774603f9e1e3",
+      "header_sha256": "63086928604c2d6db6d66814332018d5ff8a4fd6e05e8ecfd39287801ba8c0ec",
+      "crc32_ok": true
+    },
+    "checks": {
+      "header_crc32": true,
+      "image_hash": true,
+      "wrapper_hash": true,
+      "reserved_zero": true,
+      "commit_magic": true,
+      "commit_generation": true,
+      "commit_inverse": true,
+      "commit_slot": true,
+      "commit_header_hash": true,
+      "commit_image_hash": true,
+      "commit_crc32": true,
+      "commit_reserved_zero": true
+    },
+    "all_checks": true
+  },
+  "slot_B": {
+    "metadata": {
+      "generation": 21,
+      "slot": "B",
+      "iterations": 370000,
+      "image_sha256": "067a3b62efd8df0c6911124b33ba9662b43749e45daa159fcfbbdac65f428675",
+      "wrapper_sha256": "2206430e7e80ac9576037b5c8585adcafc09bebfa1657c5ef8d5774603f9e1e3",
+      "header_sha256": "1acef4fbf60bd26ddb565b23b0c36504f51ab8d2adeb04a13c991919d4ea427f",
+      "crc32_ok": true
+    },
+    "checks": {
+      "header_crc32": true,
+      "image_hash": true,
+      "wrapper_hash": true,
+      "reserved_zero": true,
+      "commit_magic": true,
+      "commit_generation": true,
+      "commit_inverse": true,
+      "commit_slot": true,
+      "commit_header_hash": true,
+      "commit_image_hash": true,
+      "commit_crc32": true,
+      "commit_reserved_zero": true
+    },
+    "all_checks": true
+  },
+  "repository_indices": [
+    {
+      "address_hex": "0x0000",
+      "generation": 26,
+      "account_count": 14,
+      "sha256": "6367256be9cc71d0fa691e1536c603d6755c7ffc8bc1f3ca4ee98b21f19702f8"
+    },
+    {
+      "address_hex": "0x0200",
+      "generation": 25,
+      "account_count": 14,
+      "sha256": "332b4aaa35137e7a38e48530ea8b2b6349aada766a94b3e10d3b2f28ab8e4953"
+    }
+  ],
+  "checks": {
+    "SD_commands_crc7": true,
+    "SD_data_crc16": true,
+    "SD_no_writes": true,
+    "SD_no_write_commands": true,
+    "both_slot_structures_valid": true,
+    "all_512_slot_blocks_match_IT07": true,
+    "selected_A_generation26": true,
+    "selected_image_matches_reference": true,
+    "repository_generation26_and_count14": true,
+    "both_EEPROM_fully_written_verified": true,
+    "both_EEPROM_images_equal_selected_SD": true,
+    "EEPROM_data_acks_ok": true,
+    "EEPROM_all_reads_equal_preceding_writes": true,
+    "backup_precedes_primary": true,
+    "OLED_expected": true
+  },
+  "OLED_checks": {
+    "restored": true,
+    "biometrics_not_copied": true,
+    "enroll_requested": true,
+    "continue_notice": true
+  },
+  "selected_frames": [
+    {
+      "index": 0,
+      "file": "frame_000_2.958486s.png",
+      "start_s": 2.94667,
+      "end_s": 2.9584855,
+      "data_sha256": "5b68222c7a3abb1053eaff3b00eed531082971dc43e2f9a43807d6cc011548af"
+    },
+    {
+      "index": 4,
+      "file": "frame_004_137.413017s.png",
+      "start_s": 137.40119775,
+      "end_s": 137.413017,
+      "data_sha256": "3c55280fe206d44fba544f2054115884e3aee6ee2a6a7c4567efca79b4b87bbc"
+    }
+  ],
+  "direct_observations": {
+    "type": "observaciones directas",
+    "confirmation": "La OLED mostró DATOS RESTAURADO, HUELLAS NO COPIADAS, ENROLE ESTE EQUIPO y PULSE PARA SEGUIR."
+  },
+  "limitations": [
+    "No se verifica externamente el HMAC ni se extraen claves. Se comparan bytes, CRC, hashes, estructura y resultado del servicio.",
+    "Las escrituras de configuracion NVS y la biometria en flash no forman parte del perfil B.",
+    "Esta captura termina antes del enrolamiento y de la consulta de cuentas, que continuan dentro de IT-08C.",
+    "Los intervalos sin trafico no constituyen una medicion aislada de PBKDF2."
+  ]
+}

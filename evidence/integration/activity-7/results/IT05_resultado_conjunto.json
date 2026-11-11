@@ -1,0 +1,84 @@
+{
+  "id": "IT-05",
+  "state": "COMPLETED",
+  "verdict": "APROBADO",
+  "functional_subcases": 5,
+  "approved_subcases": 5,
+  "profile": "C",
+  "keyboard_map": "LatinAmericanSpanish",
+  "test_account": "PRUEBA2",
+  "scope": "Cancelación, envío conjunto, usuario con VOLVER, contraseña por separado y envío encadenado con autorización posterior.",
+  "subcases": [
+    {
+      "id": "IT-05A",
+      "scenario": "Cancelación con NO",
+      "verdict": "APROBADO",
+      "capture_sha256": "a7f0abba331d6c95d2ac0472aa16f5ba61963b80dea7a5e540ed7b29b1806a69",
+      "result_file": "results/analisis_IT05A/resultado_IT05A.json",
+      "result_sha256": "59a313c538a10f52d4651f2a0c35a4780db47b37659174fc196afa0d03cf6530",
+      "receiver_result_file": "results/recepcion_IT05/IT-05A/20261104T223714.085767Z/resultado.json",
+      "receiver_result_sha256": "837c3ebfb55bb5d20c8888ed6fcd86f5f3227438cf3bb7ab80494d35c86380ae",
+      "received_characters": 0,
+      "received_keyboard_events": 0,
+      "original_hashes_verified": true
+    },
+    {
+      "id": "IT-05B",
+      "scenario": "Envío conjunto",
+      "verdict": "APROBADO",
+      "capture_sha256": "cc9570a41459fc7adc6f3dfca2dea13f4230fecfb49328ca10c989ea43a62e7c",
+      "result_file": "results/analisis_IT05B/resultado_IT05B.json",
+      "result_sha256": "e2f977478f85d3c864ae0b35f254ffea9d065e2a0102844595507ede9354a066",
+      "receiver_result_file": "results/recepcion_IT05/IT-05B/20261104T224915.622010Z/resultado.json",
+      "receiver_result_sha256": "4d312d1d87fe7547c2e8a079017e41ec522ea5cb668886a42368fba10542810b",
+      "received_characters": 29,
+      "received_keyboard_events": 80,
+      "original_hashes_verified": true
+    },
+    {
+      "id": "IT-05C",
+      "scenario": "Usuario y VOLVER",
+      "verdict": "APROBADO",
+      "capture_sha256": "61255062204b68c673d902be922c7191d6d13878550daf54bb62e24a7ba9db80",
+      "result_file": "results/analisis_IT05C/resultado_IT05C.json",
+      "result_sha256": "39843d9834c06f5ca1133e100aa1b0e878bbdd260d67ed47f0060232b62e2f5b",
+      "receiver_result_file": "results/recepcion_IT05/IT-05C/20261104T225949.942429Z/resultado.json",
+      "receiver_result_sha256": "d8a6dae389ef257ddb534e22a8f385ea6a63fdcc4dc7f6a9cb6b39cdec9c5438",
+      "received_characters": 8,
+      "received_keyboard_events": 16,
+      "original_hashes_verified": true
+    },
+    {
+      "id": "IT-05D",
+      "scenario": "Contraseña por separado",
+      "verdict": "APROBADO",
+      "capture_sha256": "92bbcfb3aa5fdf7e3265147c10c58f03baf21d58a3ea5c88b0c704093298f1e2",
+      "result_file": "results/analisis_IT05D/resultado_IT05D.json",
+      "result_sha256": "8b9a6818ff9363af4d4ebfaa386c6476d036e4755b5cd845fd9d27f7593e794d",
+      "receiver_result_file": "results/recepcion_IT05/IT-05D/20261104T230807.510512Z/resultado.json",
+      "receiver_result_sha256": "2bb1d4e80b0e77a58350d4e8d41f9f4301d8992f692375e597371c497b8f6ef2",
+      "received_characters": 20,
+      "received_keyboard_events": 62,
+      "original_hashes_verified": true
+    },
+    {
+      "id": "IT-05E",
+      "scenario": "Usuario y autorización posterior de contraseña",
+      "verdict": "APROBADO",
+      "capture_sha256": "1e4279ff6055d39dfb8b97a5f233d53f9f3b33612c487680a842ba00d7fca969",
+      "result_file": "results/analisis_IT05E/resultado_IT05E.json",
+      "result_sha256": "8b2b821bbf4ff7d32c503c461ac6b62c77b3b5e801d257ffbdce942f42b852cb",
+      "receiver_result_file": "results/recepcion_IT05/IT-05E/20261104T232315.175034Z/resultado.json",
+      "receiver_result_sha256": "d6c39a7b8362fb02a9e6c50c504a2211860289de131f4f01b043c54d35f6dfbd",
+      "received_characters": 28,
+      "received_keyboard_events": 78,
+      "original_hashes_verified": true
+    }
+  ],
+  "evidence": "Capturas de encoder e I2C, registros de eventos del receptor y observaciones directas.",
+  "limits": [
+    "No es captura eléctrica USB.",
+    "No hay sincronización entre el reloj del receptor y el del analizador.",
+    "La ausencia de eventos adicionales se refiere a las ventanas observadas."
+  ]
+}

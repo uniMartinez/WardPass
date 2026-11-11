@@ -1,0 +1,437 @@
+(footprint "MicroSD_Module_42x23.5_1x06_P2.54mm"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Generic 42x23.5mm microSD style module footprint; 1x06 edge holes, P2.54mm, D1.00mm, OD1.70mm, four NPTH mounting holes")
+	(tags "module microsd 42x23.5mm 2.54mm through hole mounting")
+	(property "Reference" "U**"
+		(at 0 -13 0)
+		(layer "F.SilkS")
+		(uuid "4df2d45b-d478-4eb8-82ac-e8860fdb5e4e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "MicroSD_Module_42x23.5_1x06_P2.54mm"
+		(at 0 13 0)
+		(layer "F.Fab")
+		(uuid "67f89aeb-4f35-4277-8fea-6e2ba4135cb3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2f60fd28-6a02-41fa-88af-2430357a447b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0aea4863-cea4-4c3b-a67e-fd6dd0143a6e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "771c017e-416c-429f-b6d9-b6f59d242cd0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole exclude_from_pos_files exclude_from_bom)
+	(fp_line
+		(start -21.15 -11.9)
+		(end 21.15 -11.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "832963d8-fe86-4e88-9bde-d65c9a00692d")
+	)
+	(fp_line
+		(start -21.15 11.9)
+		(end -21.15 -11.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "30ac23da-2200-4317-871f-6dcd102eaa78")
+	)
+	(fp_line
+		(start 15.525 -7.825)
+		(end 18.275 -7.825)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "96326cbd-3333-4416-8a63-cde00fcbc79d")
+	)
+	(fp_line
+		(start 15.525 7.775)
+		(end 15.525 -7.825)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8dabd66b-f4f9-45a2-9c33-af7cfb8d8fa7")
+	)
+	(fp_line
+		(start 18.275 -7.825)
+		(end 18.275 7.775)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fcf08752-5c11-4718-a5bc-da901dc89cdc")
+	)
+	(fp_line
+		(start 18.275 7.775)
+		(end 15.525 7.775)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e64a8abc-3999-4315-8c59-dcbd2d820bae")
+	)
+	(fp_line
+		(start 21.15 -11.9)
+		(end 21.15 11.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ba4f0f6e-bb36-4aba-9077-ae0355fb884f")
+	)
+	(fp_line
+		(start 21.15 11.9)
+		(end -21.15 11.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "64d45a5f-bb0f-41bf-b4a3-ec654c5c02c2")
+	)
+	(fp_line
+		(start -21.5 -12.25)
+		(end 21.5 -12.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c2357df8-12d2-4f66-8b3d-9abd2765a1de")
+	)
+	(fp_line
+		(start -21.5 12.25)
+		(end -21.5 -12.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7593f172-6507-4ca0-9540-471c27743ac3")
+	)
+	(fp_line
+		(start 21.5 -12.25)
+		(end 21.5 12.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "935d2f02-0eac-46da-a0a7-79daa69c94fe")
+	)
+	(fp_line
+		(start 21.5 12.25)
+		(end -21.5 12.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "fcb7fd7a-1d36-47b7-ac09-83c02d8cbd93")
+	)
+	(fp_line
+		(start -21 -11.75)
+		(end 21 -11.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c0d98a61-5be9-4b05-8e97-9fb518e716b3")
+	)
+	(fp_line
+		(start -21 11.75)
+		(end -21 -11.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ae43651b-a16c-4a96-95e5-a545354d2eb9")
+	)
+	(fp_line
+		(start 15.675 -7.645)
+		(end 18.125 -7.645)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2c7b7710-c3e0-43ef-bbfb-a5170f956114")
+	)
+	(fp_line
+		(start 15.675 7.595)
+		(end 15.675 -7.645)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a1d2fb0e-e39a-4888-8387-a71e8d40ed98")
+	)
+	(fp_line
+		(start 18.125 -7.645)
+		(end 18.125 7.595)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "47746f73-ab85-4fcc-b04c-7146f7af8c7f")
+	)
+	(fp_line
+		(start 18.125 7.595)
+		(end 15.675 7.595)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e07f912b-57a6-43d6-a6eb-82c4f08be53f")
+	)
+	(fp_line
+		(start 21 -11.75)
+		(end 21 11.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "66e0e862-0c4b-4edf-a919-6c895811d9ef")
+	)
+	(fp_line
+		(start 21 11.75)
+		(end -21 11.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0f146519-b5dd-4b3d-ba62-88e165e517e5")
+	)
+	(fp_text user "VCC"
+		(at 14.15 3.84 0)
+		(layer "F.Fab")
+		(uuid "2a2bd61a-d31e-43ad-8f4d-010d88b36977")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "3f479e32-54b9-46ae-9c7a-de0073ddd268")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "SCK"
+		(at 14.15 -3.78 0)
+		(layer "F.Fab")
+		(uuid "5a018566-1473-428e-ac03-afc0daea5a9f")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "MOSI"
+		(at 14.15 -1.24 0)
+		(layer "F.Fab")
+		(uuid "62634952-0c7e-4fb2-ab8f-90ad5a9a2c05")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "MISO"
+		(at 14.15 1.3 0)
+		(layer "F.Fab")
+		(uuid "774bde05-60f6-4a97-91f2-be60bbc51436")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "CS"
+		(at 14.7 -6.3 0)
+		(layer "F.Fab")
+		(uuid "ad13bbbf-06ab-4e8d-bcbb-e7c87b061e60")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "GND"
+		(at 14.15 6.38 0)
+		(layer "F.Fab")
+		(uuid "b6952ec0-d27e-40f9-8a20-18aca8a7c326")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+			(justify right)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at -19 -9.75)
+		(size 2 2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "e838a8fa-ec3b-4d63-bed0-e5cce74130ed")
+	)
+	(pad "" np_thru_hole circle
+		(at -19 9.75)
+		(size 2 2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "53d95756-23a0-4aa6-9f46-81df87cc3778")
+	)
+	(pad "" np_thru_hole circle
+		(at 19 -9.75)
+		(size 2 2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "266e738b-49e4-4bb7-8681-19bdbdf73755")
+	)
+	(pad "" np_thru_hole circle
+		(at 19 9.75)
+		(size 2 2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "25de4889-cf42-425c-b486-2115782f33b1")
+	)
+	(pad "1" thru_hole oval
+		(at 16.9 -6.32)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "89f378ed-57cc-4d81-9c77-152f090b05a5")
+	)
+	(pad "2" thru_hole oval
+		(at 16.9 -3.78)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "72375012-3eca-4823-837c-9a96e9fe7353")
+	)
+	(pad "3" thru_hole oval
+		(at 16.9 -1.24)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1fcc62f1-461a-41c0-a2b4-8ba897f9d649")
+	)
+	(pad "4" thru_hole oval
+		(at 16.9 1.3)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5f7b2b19-873f-4bea-91f3-aa0db558ec53")
+	)
+	(pad "5" thru_hole rect
+		(at 16.9 3.84)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6c2bbaf1-cf69-4946-8e92-cbe36953fa1c")
+	)
+	(pad "6" thru_hole oval
+		(at 16.9 6.38)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f3bfff83-2fad-418d-a791-8e76ccc14d24")
+	)
+	(model "${KICAD8_3DMODEL_DIR}/MicroSD_Module_42x23.5mm.step/MicroSD-MicroSD.step"
+		(offset
+			(xyz -21 -11.5 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
